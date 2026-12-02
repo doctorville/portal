@@ -211,11 +211,12 @@
   function render(svc) {
     var g = $('#grid'); g.innerHTML = '';
     C.services.forEach(function (s) {
-      var on = (s.mode === 'external' || s.mode === 'post') ? true : !!svc[s.key];
+      var has = !!svc[s.svcKey || s.key];
+      var on = (s.mode === 'external' || s.mode === 'post' || s.fallback === 'external') ? true : has;
       var el = document.createElement('div');
       el.className = 'svc' + (on ? '' : ' off');
       el.innerHTML = '<span class="tag"></span><h3></h3><p></p><button class="go"></button>';
-      el.querySelector('.tag').textContent = s.mode === 'open' ? '포털 로그인 사용자' : s.mode === 'external' ? '외부 모듈 · 별도 로그인' : s.mode === 'post' ? '등록 사용자 자동 로그인' : (on ? '사용 가능' : '권한 없음');
+      el.querySelector('.tag').textContent = s.mode === 'open' ? '포털 로그인 사용자' : s.mode === 'external' ? '외부 모듈 · 별도 로그인' : s.mode === 'post' ? '등록 사용자 자동 로그인' : (s.fallback === 'external' ? (has ? '관리자 자동 로그인' : '별도 로그인') : (on ? '사용 가능' : '권한 없음'));
       el.querySelector('h3').textContent = s.name;
       el.querySelector('p').textContent = s.desc;
       var b = el.querySelector('.go');
@@ -233,11 +234,13 @@
     if (s.mode === 'open') { window.open(s.url, '_blank'); return; }
     // 외부 모듈(SSO 미연동): 사이트로 이동만 하고 로그인은 사이트에서
     if (s.mode === 'external') { window.open(s.url, '_blank', 'noopener'); return; }
+    // 자동 로그인 권한이 없는 사람은 사이트로 이동만 (사이트 자체 로그인)
+    if (s.fallback === 'external' && !(ME && ME.services && ME.services[s.svcKey || s.key])) { window.open(s.url, '_blank', 'noopener'); return; }
     var w = window.open('about:blank', '_blank');
     btn.disabled = true;
     // 세미나 관리자(별도 Supabase): 포털 서버가 1회용 로그인 주소를 만들어 줌 (# 뒤 토큰, 관리자 화면이 읽자마자 삭제)
     if (s.mode === 'seminar') {
-      P.call('handoff-seminar', {}).then(function (r) {
+      P.call('handoff-seminar', { target: s.target || '' }).then(function (r) {
         if (r.status === 401) throw Object.assign(new Error('login'), { status: 401 });
         if (!r.ok || !r.json || !r.json.url) throw new Error((r.json && r.json.message) || ('요청 실패 ' + r.status));
         if (w) w.location.href = r.json.url; else location.href = r.json.url;
