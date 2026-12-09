@@ -1,0 +1,6 @@
+# 개인정보 원본은 Google Drive에만 저장 — 절대 커밋하지 않음
+raw/
+out/
+*.csv
+advisor_state.json
+advisor_details.json

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>오정인 업무 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--navy:#0f2747;--navy2:#1b3a66;--blue:#2563eb;--sky:#e8f0fe;--line:#dfe5ef;--bg:#f4f6fa;--ink:#1c2533;--mute:#6b7689;
+--ok:#16a34a;--okbg:#e7f6ec;--warn:#d97706;--warnbg:#fff4e0;--err:#dc2626;--errbg:#fdeaea;--off:#94a3b8}
+*{box-sizing:border-box}body{margin:0;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:var(--navy);color:#fff;padding:18px 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.3px}header .sub{opacity:.75;font-size:12.5px;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy2);display:flex;gap:2px;padding:0 20px;overflow-x:auto}
+nav a{color:#cbd8ee;text-decoration:none;padding:11px 14px;font-size:13.5px;white-space:nowrap;border-bottom:3px solid transparent}
+nav a.on,nav a:hover{color:#fff;border-bottom-color:#60a5fa}
+main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
+section{margin-bottom:30px;scroll-margin-top:52px}
+h2{font-size:16px;margin:0 0 12px;color:var(--navy);display:flex;align-items:center;gap:8px}
+h2 small{font-weight:500;color:var(--mute);font-size:12.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+.kpi .lbl{color:var(--mute);font-size:12.5px}.kpi .val{font-size:26px;font-weight:700;color:var(--navy);margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:13px;color:var(--mute);font-weight:500;margin-left:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--sky);color:var(--navy);font-weight:600;font-size:12.5px;position:sticky;top:0}
+tbody tr:hover{background:#fafbfd}.scroll{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-err{background:var(--errbg);color:var(--err)}.b-off{background:#eef1f5;color:var(--off)}.b-info{background:var(--sky);color:var(--blue)}
+.alerts .a{display:flex;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:6px;font-size:13px}
+.alerts .warn{background:var(--warnbg)}.alerts .error{background:var(--errbg)}.alerts .area{font-weight:700;min-width:64px}
+.note{color:var(--mute);font-size:12px;margin-top:6px}.mute{color:var(--mute)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-head button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .dh{background:var(--sky);color:var(--navy);font-weight:600;text-align:center;padding:6px;font-size:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .d{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;font-size:11.5px;background:#fff}
+.cal .d.o{background:#f8f9fb;color:#b4bcc9}.cal .d.t{background:#eef4ff}.cal .n{font-weight:600;margin-bottom:3px}
+.ev{border-radius:4px;padding:2px 5px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
+.ev.mail{background:#dbeafe;color:#1e3a8a}.ev.works{background:#dcfce7;color:#14532d}.ev.manual{background:#f1f5f9;color:#334155}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:var(--mute)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters select,.filters input{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}
+.bar{height:8px;background:#e5eaf2;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+#gate{display:none;max-width:480px;margin:80px auto;text-align:center}#gate a{color:var(--blue)}
+a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underline}
+#advReqRows td,#advPerRows td{white-space:nowrap}
+@media(max-width:720px){.g2{grid-template-columns:1fr}main{padding:14px}.cal .d{min-height:70px}}
+</style>
+</head>
+<body>
+<header><div><h1>오정인 업무 대시보드</h1><div class="sub">엠서클 닥터빌 콘텐츠운영팀 · 예약 업무·메일·일정·남도처·심사청구·자문위원 통합 현황</div></div>
+<div class="sub" id="gen"></div></header>
+<nav id="nav"><a href="#overview">개요</a><a href="#tasks">예약 업무</a><a href="#mail">메일 요약</a><a href="#calendar">달력</a><a href="#namdo">남도처</a><a href="#hira">심사청구 콘텐츠</a><a href="#advisor">자문위원</a></nav>
+<div id="gate" class="card"><h2 style="justify-content:center">포털 로그인이 필요합니다</h2><p class="mute">닥터빌 업무 포털에 로그인한 뒤 다시 열어 주세요.</p><p><a id="gateLink" href="../">업무 포털로 이동</a></p></div>
+<main id="app">
+<section id="overview"><h2>개요 <small id="ovsub"></small></h2>
+<div class="grid g4" id="kpis"></div>
+<div class="card alerts" style="margin-top:14px"><h2 style="font-size:14px">확인 필요 <small id="alertCount"></small></h2><div id="alerts"></div></div></section>
+
+<section id="tasks"><h2>예약 업무 현황 <small>예약 설정으로 진행되는 업무 전체</small></h2>
+<div class="card" style="padding:0"><div class="scroll" style="border:0"><table><thead><tr><th>업무</th><th>일정(KST)</th><th>상태</th><th>최근 실행</th><th>다음 실행</th><th>결과 확인</th><th>비고</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
+
+<section id="mail"><h2>네이버웍스 미확인 메일 요약 <small>예약 업무 '미확인 메일 요약 및 구글 캘린더 자동 등록' 결과</small></h2>
+<div class="grid g2"><div class="card"><h2 style="font-size:14px">최신 요약</h2><div id="mailLatest"></div></div>
+<div class="card"><h2 style="font-size:14px">미확인 메일·일정 등록 추이</h2><div id="mailTrend"></div></div></div>
+<div class="card" style="margin-top:14px;padding:0"><div class="scroll" style="border:0"><table><thead><tr><th>요약일</th><th>발송</th><th>미확인 메일</th><th>일정 등록(메일·웍스)</th><th>실행 메모</th></tr></thead><tbody id="mailRows"></tbody></table></div></div></section>
+
+<section id="calendar"><h2>달력 <small>구글 캘린더(ojungin@gmail.com · 업무)와 같은 일정</small></h2>
+<div class="card"><div class="cal-head"><div><button id="prevM">◀</button> <b id="calTitle" style="margin:0 8px"></b> <button id="nextM">▶</button> <button id="todayM">오늘</button></div>
+<div class="legend"><span><i style="background:#dbeafe"></i>메일 자동등록</span><span><i style="background:#dcfce7"></i>웍스 캘린더 동기화</span><span><i style="background:#f1f5f9"></i>직접 등록</span></div></div>
+<div class="cal" id="cal"></div><div class="note" id="calNote"></div>
+<h2 style="font-size:14px;margin-top:16px">다가오는 일정 (14일)</h2><div id="upcoming"></div></div></section>
+
+<section id="namdo"><h2>남도처 업무 <small>수신/발송 내역 · 관리대장 반영 확인</small></h2>
+<div class="grid g4" id="namdoKpi"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2 style="font-size:14px">미회신 요청</h2><div id="namdoPending"></div></div>
+<div class="card"><h2 style="font-size:14px">관리대장(구글 시트) 요청 현황 <small id="sheetUpd"></small></h2><div id="namdoSheet"></div></div></div>
+<div class="card" style="margin-top:14px;padding:0"><div class="scroll" style="border:0"><table><thead><tr><th>일시</th><th>구분</th><th>발신</th><th>제목</th><th>유형</th><th>요지</th></tr></thead><tbody id="namdoRows"></tbody></table></div></div></section>
+
+<section id="hira"><h2>심사청구 콘텐츠 자동생성 점검 <small>HIRA 보험인정기준 주간 모니터링 → Drive 'HIRA 고시 모니터링'</small></h2>
+<div class="grid g2"><div class="card"><div id="hiraLatest"></div></div>
+<div class="card" style="padding:0"><div class="scroll" style="border:0"><table><thead><tr><th>실행 주(월)</th><th>Drive 폴더</th><th>블로그 docx</th><th>썸네일</th><th>판정</th></tr></thead><tbody id="hiraRows"></tbody></table></div></div></div></section>
+
+<section id="advisor"><h2>자문위원 등록 요청 <small>요청 메일(대웅) ↔ 등록 회신 메일 기준</small></h2>
+<div class="grid g4" id="advKpi"></div>
+<div class="card" style="margin-top:14px"><h2 style="font-size:14px">자문 ID별 현황</h2><div id="advByConsult"></div></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2 style="font-size:14px">요청 메일별 (요청 → 등록)</h2>
+<div class="filters"><select id="fReqId"><option value="">전체 자문 ID</option></select><select id="fReqSt"><option value="">전체 상태</option></select></div>
+<div class="scroll"><table><thead><tr><th>요청일</th><th>ID</th><th>유형</th><th>요청자</th><th>등록(회신)일</th><th>상태</th><th>인원</th></tr></thead><tbody id="advReqRows"></tbody></table></div></div>
+<div class="card"><h2 style="font-size:14px">자문위원별 로그 <small>(이름·메일 마스킹 — 원본은 Google Drive)</small></h2>
+<div class="filters"><select id="fPerId"><option value="">전체 자문 ID</option></select><input id="fPerQ" placeholder="근무처 검색"></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>이름</th><th>메일</th><th>근무처</th><th>요청일</th><th>등록일</th><th>상태</th></tr></thead><tbody id="advPerRows"></tbody></table></div>
+<div class="note" id="advCov"></div></div></div></section>
+</main>
+<script src="../portal-session.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function badge(t){var c='b-info';if(/정상|완료|승인|생성/.test(t))c='b-ok';if(/주의|확인중|예외|대상 없음|보류|미확인/.test(t))c='b-warn';if(/실패|미회신|미저장|불가|반려/.test(t))c='b-err';if(/중지/.test(t))c='b-off';return '<span class="badge '+c+'">'+esc(t)+'</span>'}
+function kpi(l,v,s){return '<div class="card kpi"><div class="lbl">'+esc(l)+'</div><div class="val">'+v+(s?'<small>'+esc(s)+'</small>':'')+'</div></div>'}
+function tbl(h,rows){return '<table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
+// 포털 로그인 확인(같은 도메인 세션) — 세션이 없으면 안내
+try{var S=window.PortalSession;if(S&&!S.load()){ $('#app').style.display='none';$('#nav').style.display='none';$('#gate').style.display='block';
+  $('#gateLink').href=S.PORTAL_URL+'?next='+encodeURIComponent(location.href);return;}}catch(e){}
+fetch('data.json?_='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(e){$('#app').innerHTML='<div class="card">데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'});
+
+function render(D){
+$('#gen').textContent='데이터 기준 '+D.generatedAt+' (매일 08:00 갱신)';
+var A=D.advisors,N=D.namdo,M=D.mail,H=D.hira;
+var bad=D.tasks.filter(function(t){return t.health==='주의'||t.health==='실패'}).length;
+var lm=M.summaries[0]||{};
+$('#kpis').innerHTML=kpi('예약 업무',D.tasks.filter(function(t){return t.enabled}).length,'개 운영 · 주의 '+bad)
+ +kpi('최근 미확인 메일',lm.unread!=null?lm.unread:'-','건 ('+(lm.date||'')+')')
+ +kpi('남도처 미회신 요청',N.pending.length,'건')
+ +kpi('자문위원 대기(30일)',A.requests.filter(function(r){return (r.status==='미회신'||r.status==='회신(확인중)')&&r.ageHours<720}).length,'건 요청')
+ +kpi('심사청구 최근 생성',H.latest?(H.latest.docx!=null?H.latest.docx:'?'):'-','건 ('+(H.latest?H.latest.date:'')+')');
+$('#alertCount').textContent=D.alerts.length+'건';
+$('#alerts').innerHTML=D.alerts.length?D.alerts.map(function(a){return '<div class="a '+a.level+'"><span class="area">'+esc(a.area)+'</span><span>'+esc(a.text)+'</span></div>'}).join(''):'<div class="mute">확인이 필요한 항목이 없습니다.</div>';
+// 예약 업무
+$('#taskRows').innerHTML=D.tasks.map(function(t){return '<tr><td><b>'+esc(t.name)+'</b>'+(t.needsDevice?' <span class="badge b-info">PC·Chrome 필요</span>':'')+'</td><td>'+esc(t.schedule)+'</td><td>'+badge(t.health)+'</td><td>'+esc(t.lastRun)+'<div class="note">'+esc(t.lastStatus)+'</div></td><td>'+esc(t.nextRun)+'</td><td>'+esc(t.output)+'</td><td>'+t.notes.map(esc).join('<br>')+'</td></tr>'}).join('');
+// 메일
+var L=M.latest||{};
+$('#mailLatest').innerHTML=lm.date?('<div style="font-size:15px;font-weight:600">'+esc(lm.date)+'('+esc(lm.dow)+') '+esc(lm.sentAt)+' 발송</div><div style="margin:8px 0">미확인 메일 <b>'+lm.unread+'</b>건 · 일정 등록 <b>'+lm.registered+'</b>건'+(lm.regMail!=null?' (메일 '+lm.regMail+' · 웍스 '+lm.regWorks+')':'')+'</div>'
+ +(lm.warning?'<div class="alerts"><div class="a warn">'+esc(lm.warning)+'</div></div>':'')
+ +(L.urgent&&L.urgent.length?'<h2 style="font-size:13px;margin-top:10px">즉시 대응 필요</h2>'+tbl(['발신','제목','요청','기한'],L.urgent.map(function(u){return '<tr><td>'+esc(u.from)+'</td><td>'+esc(u.subject)+'</td><td>'+esc(u.request)+'</td><td>'+esc(u.deadline)+'</td></tr>'})):'')
+ +(L.partners&&L.partners.length?'<h2 style="font-size:13px;margin-top:10px">협력사·외부</h2><ul>'+L.partners.map(function(p){return '<li>'+esc(typeof p==='string'?p:(p.subject||''))+'</li>'}).join('')+'</ul>':'')
+ +(L.notRegistered?'<div class="note">'+esc(L.notRegistered)+'</div>':'')+(L.note?'<div class="note">'+esc(L.note)+'</div>':'')):'<div class="mute">요약 메일 없음</div>';
+var tr=M.summaries.slice(0,15).reverse(),mx=Math.max.apply(null,tr.map(function(s){return s.unread}).concat([1]));
+$('#mailTrend').innerHTML='<table><tbody>'+tr.map(function(s){return '<tr><td style="width:90px">'+s.date.slice(5)+'('+s.dow+')</td><td><div class="bar"><i style="width:'+(s.unread/mx*100)+'%"></i></div></td><td style="width:60px;text-align:right">'+s.unread+'건</td><td style="width:70px;text-align:right">'+(s.registered?'<span class="badge b-ok">일정 '+s.registered+'</span>':(s.warning?'<span class="badge b-err">등록실패</span>':'<span class="badge b-off">0</span>'))+'</td></tr>'}).join('')+'</tbody></table>';
+$('#mailRows').innerHTML=M.summaries.map(function(s){return '<tr><td>'+s.date+'('+s.dow+')</td><td>'+s.sentAt+'</td><td>'+s.unread+'</td><td>'+s.registered+(s.regMail!=null?' ('+s.regMail+'·'+s.regWorks+')':'')+'</td><td>'+(s.warning?badge('주의')+' '+esc(s.warning):'<span class="mute">정상</span>')+'</td></tr>'}).join('');
+// 달력
+var EV=D.calendar.events,today=new Date(D.generatedAt.replace(' ','T')+':00+09:00'),cur=new Date(today.getFullYear(),today.getMonth(),1);
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function onDay(e,ds){var s=e.start.slice(0,10),en=e.end?e.end.slice(0,10):s;return ds>=s&&ds<=en}
+function drawCal(){var y=cur.getFullYear(),m=cur.getMonth();$('#calTitle').textContent=y+'년 '+(m+1)+'월';
+ var first=new Date(y,m,1),st=new Date(y,m,1-first.getDay()),h=['일','월','화','수','목','금','토'].map(function(x){return '<div class="dh">'+x+'</div>'}).join('');
+ for(var i=0;i<42;i++){var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i),ds=ymd(d);
+  var es=EV.filter(function(e){return onDay(e,ds)}).sort(function(a,b){return a.start<b.start?-1:1});
+  h+='<div class="d'+(d.getMonth()!==m?' o':'')+(ds===ymd(today)?' t':'')+'"><div class="n">'+d.getDate()+'</div>'+es.map(function(e){return '<div class="ev '+e.source+'" title="'+esc(e.title+(e.location?' @ '+e.location:''))+'">'+(e.allDay?'':e.start.slice(11,16)+' ')+esc(e.title)+'</div>'}).join('')+'</div>'}
+ $('#cal').innerHTML=h;
+ var rg=D.calendar.range||[];$('#calNote').textContent='동기화 범위: '+(rg[0]||'')+' ~ '+(rg[1]||'')+' · 개인 일정(가족·생일 등)은 표시하지 않습니다.';}
+$('#prevM').onclick=function(){cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);drawCal()};$('#nextM').onclick=function(){cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);drawCal()};$('#todayM').onclick=function(){cur=new Date(today.getFullYear(),today.getMonth(),1);drawCal()};drawCal();
+var t0=ymd(today),t14=ymd(new Date(today.getTime()+14*864e5));
+var up=EV.filter(function(e){return (e.end||e.start).slice(0,10)>=t0&&e.start.slice(0,10)<=t14}).sort(function(a,b){return a.start<b.start?-1:1});
+$('#upcoming').innerHTML=up.length?tbl(['일시','일정','장소','출처'],up.map(function(e){return '<tr><td>'+e.start.replace('T',' ')+(e.end&&e.allDay&&e.end!==e.start?' ~ '+e.end:'')+'</td><td>'+esc(e.title)+'</td><td>'+esc(e.location)+'</td><td>'+({mail:'메일 자동등록',works:'웍스 동기화',manual:'직접 등록'}[e.source]||'')+'</td></tr>'})):'<div class="mute">없음</div>';
+// 남도처
+$('#namdoKpi').innerHTML=kpi('수신',N.counts['수신'],'건')+kpi('발송',N.counts['발송'],'건')+kpi('미회신 요청',N.pending.length,'건')+kpi('관리대장 미반영',N.unsynced.length,'건');
+$('#namdoPending').innerHTML=N.pending.length?tbl(['수신일','제목','요지','경과'],N.pending.map(function(p){return '<tr><td>'+esc(p.date)+'</td><td>'+esc(p.subject)+'</td><td>'+esc(p.summary)+'</td><td>'+badge(p.hours+'시간')+'</td></tr>'})):'<div class="mute">미회신 요청 없음</div>';
+$('#sheetUpd').innerHTML='최종 갱신 '+esc(N.sheet.lastUpdated)+(N.sheet.url?' · <a class="lnk" target="_blank" href="'+N.sheet.url+'">시트 열기</a>':'');
+$('#namdoSheet').innerHTML=(N.sheet.requests.length?tbl(['No','접수','구분','방향','거래처','상태','회신'],N.sheet.requests.map(function(r){return '<tr><td>'+esc(r.no)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.direction)+'</td><td>'+esc(r.client)+'</td><td>'+badge(r.status)+'</td><td>'+esc(r.resNo)+' '+esc(r.resDate)+'</td></tr>'})):'<div class="mute">등록된 요청 없음</div>')
+ +(N.unsynced.length?'<div class="alerts" style="margin-top:8px">'+N.unsynced.map(function(u){return '<div class="a warn">관리대장 미반영: '+esc(u.date)+' '+esc(u.subject)+'</div>'}).join('')+'</div>':'');
+$('#namdoRows').innerHTML=N.mails.map(function(m){return '<tr><td>'+esc(m.date)+'</td><td>'+(m.direction==='발송'?'<span class="badge b-info">발송</span>':'<span class="badge b-off">수신</span>')+'</td><td>'+esc(m.from)+'<div class="note">'+esc(m.org)+'</div></td><td>'+esc(m.subject)+'</td><td>'+esc(m.kind)+'</td><td>'+esc(m.summary)+'</td></tr>'}).join('');
+// HIRA
+var hl=H.latest||{};
+$('#hiraLatest').innerHTML='<div class="lbl mute">최근 실행 주</div><div style="font-size:22px;font-weight:700;color:var(--navy);margin:4px 0">'+esc(hl.date||'-')+' '+badge(hl.status||'-')+'</div>'
+ +'<div>블로그형 워드 <b>'+(hl.docx!=null?hl.docx:'?')+'</b>건 · 썸네일 <b>'+(hl.png!=null?hl.png:'?')+'</b>건</div>'
+ +(H.missing.length?'<div class="alerts" style="margin-top:10px"><div class="a warn">결과 폴더가 없는 주차: '+H.missing.map(esc).join(', ')+' — 해당 주 실행 기록·Drive 업로드 확인 필요</div></div>':'')
+ +'<div class="note"><a class="lnk" target="_blank" href="'+H.rootUrl+'">Drive 폴더 열기</a> · 대상 고시가 없는 주는 블로그가 생성되지 않을 수 있습니다.</div>';
+$('#hiraRows').innerHTML=H.weeks.map(function(w){return '<tr><td>'+w.date+'</td><td>'+(w.folderUrl?'<a class="lnk" target="_blank" href="'+w.folderUrl+'">'+esc(w.folder)+'</a>':'<span class="mute">없음</span>')+'</td><td>'+(w.docx!=null?w.docx:'-')+'</td><td>'+(w.png!=null?w.png:'-')+'</td><td>'+badge(w.status)+'</td></tr>'}).join('');
+// 자문위원
+var R=A.requests,P=A.persons,C=A.coverage;
+var pend=R.filter(function(r){return r.status==='미회신'||r.status==='회신(확인중)'}).length;
+$('#advKpi').innerHTML=kpi('요청 메일',C.requests,'건 ('+C.oldest+'~)')+kpi('등록 완료(회신)',R.filter(function(r){return /완료/.test(r.status)}).length,'건')+kpi('대기·확인중(30일)',R.filter(function(r){return (r.status==='미회신'||r.status==='회신(확인중)')&&r.ageHours<720}).length,'건 · 전체 '+pend)+kpi('명단 로그',P.length,'명 · '+C.parsed+'/'+C.requests+' 요청 반영');
+$('#advByConsult').innerHTML=tbl(['자문 ID','자문명','요청','완료','대기','명단(완료/전체)','기간'],A.byConsult.map(function(b){return '<tr><td><b>'+esc(b.consultId)+'</b></td><td>'+esc(b.title||'')+'</td><td>'+b.requests+'</td><td>'+b.done+'</td><td>'+(b.pending?badge(b.pending+'건'):'0')+'</td><td>'+(b.persons?b.personsDone+' / '+b.persons:'<span class="mute">명단 수집 중</span>')+'</td><td>'+b.firstDate+' ~ '+b.lastDate+'</td></tr>'}));
+var ids=A.byConsult.map(function(b){return b.consultId}),sts=[];R.forEach(function(r){if(sts.indexOf(r.status)<0)sts.push(r.status)});
+ids.forEach(function(i){$('#fReqId').insertAdjacentHTML('beforeend','<option>'+esc(i)+'</option>');$('#fPerId').insertAdjacentHTML('beforeend','<option>'+esc(i)+'</option>')});
+sts.forEach(function(s){$('#fReqSt').insertAdjacentHTML('beforeend','<option>'+esc(s)+'</option>')});
+function drawReq(){var i=$('#fReqId').value,s=$('#fReqSt').value;$('#advReqRows').innerHTML=R.filter(function(r){return(!i||(r.consultId||'기타')===i)&&(!s||r.status===s)}).map(function(r){return '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.consultId||'-')+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.requester)+'</td><td>'+esc(r.replyDate||'-')+'</td><td>'+badge(r.status)+'</td><td>'+(r.persons!=null?r.persons+'명':'<span class="mute">-</span>')+'</td></tr>'}).join('')}
+function drawPer(){var i=$('#fPerId').value,q=$('#fPerQ').value.trim();$('#advPerRows').innerHTML=P.filter(function(p){return(!i||p.consultId===i)&&(!q||p.hospital.indexOf(q)>=0)}).map(function(p){return '<tr><td>'+esc(p.consultId)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.email)+'</td><td>'+esc(p.hospital)+'</td><td>'+esc(p.reqDate.slice(0,10))+'</td><td>'+esc(p.regDate?p.regDate.slice(0,10):'-')+'</td><td>'+badge(p.status)+(p.note?'<div class="note">'+esc(p.note)+'</div>':'')+'</td></tr>'}).join('')||'<tr><td colspan="7" class="mute">해당 없음</td></tr>'}
+['#fReqId','#fReqSt'].forEach(function(s){$(s).onchange=drawReq});$('#fPerId').onchange=drawPer;$('#fPerQ').oninput=drawPer;drawReq();drawPer();
+$('#advCov').textContent='명단 반영 '+C.parsed+'/'+C.requests+'건 — 이전 요청 메일 '+C.remaining+'건은 매일 갱신 때 순차적으로 명단을 읽어 채웁니다. 등록일은 오정인 팀장 회신 메일(완료) 기준입니다.';
+// nav 활성화
+var secs=[].slice.call(document.querySelectorAll('section'));window.addEventListener('scroll',function(){var y=window.scrollY+80,on=secs[0].id;secs.forEach(function(s){if(s.offsetTop<=y)on=s.id});[].forEach.call(document.querySelectorAll('nav a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+on)})});
+}
+})();
+</script>
+</body>
+</html>
