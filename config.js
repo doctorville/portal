@@ -6,6 +6,8 @@ window.PORTAL_CONFIG = {
   // mode: open(포털 로그인 사용자 전원) · nhost/ops/seminar/supabase(자동 로그인) · external(외부 모듈, 사이트 자체 로그인) · post(앱 자체 사용자 확인 후 자동 로그인)
   services: [
     { key: 'proposal', name: '제안서 생성기', desc: '기관별 맞춤 제안서·웹브로셔·PPT 자동 생성', url: 'https://doctorville.github.io/drville-proposal/', mode: 'open' },
+    // 배너 생성기: 제안서 생성기와 같은 '포털 로그인 사용자' 권한(proposal)을 공유. AI 프록시도 같은 권한으로 확인
+    { key: 'banner', svcKey: 'proposal', name: '배너광고 디자인 생성기', desc: '닥터빌·팜빌 지면 규격·템플릿 기반 배너 시안 생성·편집·PNG 내보내기', url: 'https://doctorville.github.io/dv-pv-design-archive/', mode: 'open' },
     { key: 'dash', name: '닥터빌 · 팜빌 운영 대시보드', desc: '매출·회원·세미나·광고 지표', url: 'https://doctorville.github.io/doctorville_dash/', mode: 'nhost' },
     { key: 'monthly', name: '팀워크 · 주간 업무 보고', desc: '주간보고·목표·인수인계', url: 'https://doctorville.github.io/monthly/', mode: 'nhost' },
     { key: 'ops', name: '사업부 업무·위험 모니터', desc: '주요업무·KPI·위험신호·요약보고', url: 'https://doctorville-ops-monitor.vercel.app/', mode: 'ops' },
