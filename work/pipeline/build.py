@@ -334,10 +334,12 @@ def main():
     parts = {}
     last = mail['summaries'][0] if mail['summaries'] else None
     notes, h = [], None
-    if last and last['warning']:
+    if last and last['warning'] and last['date'] > CFG.get('mailWarningResolvedUntil', ''):
         h = '주의'; notes.append(f"{last['date']} 요약: {last['warning']}")
         fails = [s for s in mail['summaries'][:5] if s['warning']]
         if len(fails) >= 3: notes.append(f'최근 5회 중 {len(fails)}회 캘린더 등록 실패')
+    if last and last['warning'] and not h and CFG.get('mailWarningResolvedNote'):
+        notes.append('해결됨: ' + CFG['mailWarningResolvedNote'])
     parts['mail'] = {'health': h, 'notes': notes,
                      'output': f"최근 요약 {last['date']} · 미확인 {last['unread']}건 · 일정등록 {last['registered']}건" if last else '요약 메일 없음'}
     notes, h = [], None
@@ -376,7 +378,7 @@ def main():
     alerts = []
     for tk in tasks:
         if tk['health'] in ('주의', '실패'):
-            alerts.append({'level': 'warn' if tk['health'] == '주의' else 'error', 'area': '예약업무', 'text': f"{tk['name']}: {' / '.join(tk['notes'][:2])}"})
+            alerts.append({'level': 'warn' if tk['health'] == '주의' else 'error', 'area': '예약업무', 'text': f"{tk['name'].lstrip('└ ')}: {' / '.join(tk['notes'][:2])}"})
     for p in namdo['pending']:
         alerts.append({'level': 'error' if p['hours'] > 24 else 'warn', 'area': '남도처', 'text': f"미회신 요청 {p['date']} — {p['subject']} ({p['hours']}시간 경과)"})
     for r in adv['requests']:

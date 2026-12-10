@@ -23,5 +23,7 @@
    "key": "dash",
    "name": "└ 대시보드 갱신(이 페이지)"
   }
- ]
+ ],
+ "mailWarningResolvedUntil": "2026-12-10",
+ "mailWarningResolvedNote": "12/10 구글 캘린더 커넥터로 미등록 일정 10건 재등록 완료"
 }
