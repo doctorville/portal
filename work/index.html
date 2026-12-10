@@ -41,6 +41,7 @@ tbody tr:hover{background:#fafbfd}.scroll{max-height:440px;overflow:auto;border:
 .ev.mail{background:#dbeafe;color:#1e3a8a}.ev.works{background:#dcfce7;color:#14532d}.ev.manual{background:#f1f5f9;color:#334155}
 .legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:var(--mute)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters select,.filters input{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .bar{height:8px;background:#e5eaf2;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
 
 .hbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
@@ -79,6 +80,10 @@ a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underli
 <section id="mail"><h2>네이버웍스 미확인 메일 요약 <small>예약 업무 '미확인 메일 요약 및 구글 캘린더 자동 등록' 결과</small></h2>
 <div class="grid g2"><div class="card"><h2 style="font-size:14px">최신 요약</h2><div id="mailLatest"></div></div>
 <div class="card"><h2 style="font-size:14px">미확인 메일·일정 등록 추이</h2><div id="mailTrend"></div></div></div>
+<div class="card" style="margin-top:14px"><h2 style="font-size:14px">미확인 메일 간략 내용 <small id="unreadAs"></small></h2>
+<div class="filters" id="unreadChips"></div>
+<div class="scroll"><table><thead><tr><th>분류</th><th>수신</th><th>발신</th><th>제목</th><th>간략 내용</th><th>기한·조치</th></tr></thead><tbody id="unreadRows"></tbody></table></div>
+<div class="note">이름은 가운데 글자 마스킹 · 계약 조건·금액·연락처 등 민감 정보는 요약에서 제외 · 확인을 위해 열어본 메일은 다시 '읽지 않음'으로 되돌립니다.</div></div>
 <div class="card" style="margin-top:14px;padding:0"><div class="scroll" style="border:0"><table><thead><tr><th>요약일</th><th>발송</th><th>미확인 메일</th><th>일정 등록(메일·웍스)</th><th>실행 메모</th></tr></thead><tbody id="mailRows"></tbody></table></div></div></section>
 
 <section id="calendar"><h2>달력 <small>구글 캘린더(ojungin@gmail.com · 업무)와 같은 일정</small></h2>
@@ -138,7 +143,7 @@ var A=D.advisors,N=D.namdo,M=D.mail,H=D.hira;
 var bad=D.tasks.filter(function(t){return t.health==='주의'||t.health==='실패'}).length;
 var lm=M.summaries[0]||{};
 $('#kpis').innerHTML=kpi('예약 업무',D.tasks.filter(function(t){return t.enabled}).length,'개 운영 · 주의 '+bad)
- +kpi('최근 미확인 메일',lm.unread!=null?lm.unread:'-','건 ('+(lm.date||'')+')')
+ +kpi('현재 미확인 메일',(M.unread&&M.unread.asOf)?M.unread.items.length:(lm.unread!=null?lm.unread:'-'),'건 · 즉시대응 '+((M.unread&&M.unread.counts['즉시 대응'])||0))
  +kpi('남도처 미회신 요청',N.pending.length,'건')
  +kpi('자문위원 대기(30일)',A.requests.filter(function(r){return (r.status==='미회신'||r.status==='회신(확인중)')&&r.ageHours<720}).length,'건 요청')
  +kpi('심사청구 최근 생성',H.latest?(H.latest.docx!=null?H.latest.docx:'?'):'-','건 ('+(H.latest?H.latest.date:'')+')');
@@ -156,6 +161,15 @@ $('#mailLatest').innerHTML=lm.date?('<div style="font-size:15px;font-weight:600"
 var tr=M.summaries.slice(0,15).reverse(),mx=Math.max.apply(null,tr.map(function(s){return s.unread}).concat([1]));
 $('#mailTrend').innerHTML='<table><tbody>'+tr.map(function(s){return '<tr><td style="width:90px">'+s.date.slice(5)+'('+s.dow+')</td><td><div class="bar"><i style="width:'+(s.unread/mx*100)+'%"></i></div></td><td style="width:60px;text-align:right">'+s.unread+'건</td><td style="width:70px;text-align:right">'+(s.registered?'<span class="badge b-ok">일정 '+s.registered+'</span>':(s.warning?'<span class="badge b-err">등록실패</span>':'<span class="badge b-off">0</span>'))+'</td></tr>'}).join('')+'</tbody></table>';
 $('#mailRows').innerHTML=M.summaries.map(function(s){return '<tr><td>'+s.date+'('+s.dow+')</td><td>'+s.sentAt+'</td><td>'+s.unread+'</td><td>'+s.registered+(s.regMail!=null?' ('+s.regMail+'·'+s.regWorks+')':'')+'</td><td>'+(s.warning?badge('주의')+' '+esc(s.warning):'<span class="mute">정상</span>')+'</td></tr>'}).join('');
+// 미확인 메일 목록
+var UN=(M.unread||{items:[],counts:{}}),ucat='';
+var CATC={'즉시 대응':'b-err','협력사·외부':'b-warn','내부 공유':'b-info','팀원 진행':'b-ok','기타':'b-off'};
+$('#unreadAs').textContent=UN.asOf?('기준 '+UN.asOf+' · 현재 '+UN.items.length+'건'):'';
+function drawUn(){$('#unreadChips').innerHTML=['전체'].concat(Object.keys(CATC).filter(function(k){return UN.counts[k]})).map(function(k){var on=(k==='전체'&&!ucat)||k===ucat;return '<button class="chip'+(on?' on':'')+'" data-k="'+esc(k)+'">'+esc(k)+' '+(k==='전체'?UN.items.length:UN.counts[k])+'</button>'}).join('');
+ [].forEach.call(document.querySelectorAll('#unreadChips .chip'),function(b){b.onclick=function(){ucat=b.dataset.k==='전체'?'':b.dataset.k;drawUn()}});
+ var rows=UN.items.filter(function(m){return !ucat||m.category===ucat});
+ $('#unreadRows').innerHTML=rows.length?rows.map(function(m){return '<tr><td><span class="badge '+(CATC[m.category]||'b-off')+'">'+esc(m.category)+'</span></td><td style="white-space:nowrap">'+esc(m.received.slice(5))+'<div class="note">'+esc(m.folder)+'</div></td><td style="white-space:nowrap">'+esc(m.from)+'<div class="note">'+esc(m.org)+'</div></td><td>'+esc(m.subject)+'</td><td>'+esc(m.summary)+'</td><td>'+(m.deadline?'<b>'+esc(m.deadline)+'</b><br>':'')+esc(m.action)+'</td></tr>'}).join(''):'<tr><td colspan="6" class="mute">미확인 메일이 없습니다.</td></tr>'}
+drawUn();
 // 달력
 var EV=D.calendar.events,today=new Date(D.generatedAt.replace(' ','T')+':00+09:00'),cur=new Date(today.getFullYear(),today.getMonth(),1);
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}

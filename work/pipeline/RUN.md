@@ -7,7 +7,7 @@
 ## 절대 규칙
 - **개인정보(자문위원 이름·메일·근무처 원본, 남도처 거래처 상세)는 GitHub에 올리지 않는다.** 저장소에는 `build.py`가 마스킹한 `work/data.json`만 커밋한다. `raw/`, `out/*.csv`, `advisor_state.json`은 커밋 금지. 마스킹 규칙: 이름 가운데 글자, 메일 @ 앞 3글자.
 - 원본 로그는 Google Drive(doctorville123@gmail.com) 폴더 **"오정인 업무 대시보드 로그"**(folderId `1XTID-uEQFD1-OLAkNKTePnNLBQEAmJzg`)에만 저장한다. 공유 설정은 바꾸지 않는다.
-- 메일은 읽음 처리·회신·전달·삭제하지 않는다. 메일 발송은 A5의 본인 앞 요약 메일 1통만 허용.
+- 메일은 읽음 처리·회신·전달·삭제하지 않는다(본문 확인으로 읽음이 된 메일은 C2-1 규칙대로 즉시 '읽지 않음'으로 되돌린다). 메일 발송은 A5의 본인 앞 요약 메일 1통만 허용.
 - 구글 캘린더 쓰기는 A3·A4의 일정 추가(ojungin@gmail.com의 "업무" 캘린더, calendarId `ojungin@gmail.com`)만 허용. 참석자 초대 금지, 기존 일정 수정·삭제 금지. doctorville123 등 다른 계정·캘린더에는 절대 등록하지 않는다.
 - 다른 예약 업무는 수정하지 않는다. 작업 디렉터리 `/tmp/wd` (raw, out). 스크립트는 `portal/work/pipeline/`.
 
@@ -92,6 +92,14 @@
 ## C2. 일일 메일요약 → raw/mail_summaries.json, raw/mail_latest.json
 - `mail_search`(query "일일 메일요약", folderId 1, 최근 45일, count 100). 각 메일 `{"mailId","date":receivedTime 앞 16자,"subject":<mark> 제거,"warning": 미리보기에 '⚠'로 시작하는 문장이 있으면 그 문장(사람 이름 제외), 없으면 ""}`.
 - Part A를 오늘 수행했다면 A6에서 만든 `mail_latest.json`을 그대로 쓴다. 아니면 가장 최근 요약 메일 1통만 `mail_read` → `mail_latest.json`: `{"mailId","date","urgent":[{"from":"소속(이름 쓰지 말 것)","subject","request","deadline"}],"partners":["제목 요약"…],"notRegistered":"등록하지 못한 일정 요약 한 줄","note":""}`. 비밀번호·계정·금액·전화번호는 옮기지 않는다.
+
+## C2-1. 미확인 메일 간략 내용 → raw/unread_mails.json (매일·수동 모두)
+- `mail_list_folders`로 unreadMailCount가 있는 폴더(보낸메일함·임시보관함·휴지통·스팸 제외)만 `mail_list_folder_messages`(isRead false, count 50)로 조회하고 status "Unread"만 남긴다. 최근 14일 이내, 최대 40건(최신순). "[일일 메일요약]" 제외.
+- 각 메일 한 줄 요약: 제목·미리보기로 충분하면 그대로, 부족하면 `mail_read`로 본문 확인. **`mail_read`로 연 메일은 즉시 `mail_mark_status`(readStatus false)로 '읽지 않음'으로 되돌린다**(이 용도 외 mail_mark_status 사용 금지). 결과가 파일로 저장되면 python으로 HTML을 제거해 읽는다.
+- 형태: `{"asOf":"YYYY-MM-DD HH:MM","items":[{"mailId","folder":폴더명,"received":"YYYY-MM-DD HH:MM","fromName","fromOrg","subject","category","summary","deadline","action"}]}`
+  - category: "즉시 대응"(팀장님께 직접 요청·기한) / "협력사·외부" / "내부 공유" / "팀원 진행" / "기타"(뉴스·알림·광고·보안링크·인증번호)
+  - summary: 핵심 1~2문장. **사람 이름은 쓰지 말고 역할로**(예: 배너 세팅 담당, 발신자). 메일주소·전화번호·비밀번호·계좌·금액·계약 조건은 넣지 않는다. 구두 합의 언급이 있으면 "기록화 필요"를 붙인다.
+  - deadline: 명시된 기한(없으면 ""), action: 팀장님 조치 한 줄(없으면 "참고" 또는 "").
 
 ## C3. 구글 캘린더 → raw/calendar.json
 - `list_events`(calendarId `ojungin@gmail.com`, startTime=이번 달 1일 00:00, endTime=+45일, orderBy startTime, pageSize 250, 다음 페이지까지).

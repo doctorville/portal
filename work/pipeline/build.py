@@ -116,6 +116,23 @@ def task_rows(triggers, ctx, t):
 # ---------- 메일 요약 ----------
 SUBJ = re.compile(r'(\d{4}-\d{2}-\d{2})\((.)\).*?읽지 않은 메일\s*(\d+)건\s*/\s*일정 등록\s*(\d+)건(?:\(메일\s*(\d+)·웍스\s*(\d+)\))?')
 
+CAT_ORDER = {'즉시 대응': 0, '협력사·외부': 1, '내부 공유': 2, '팀원 진행': 3, '기타': 4}
+
+def unread_section(u):
+    items = []
+    for m in (u or {}).get('items', []):
+        org = m.get('fromOrg', '')
+        name = m.get('fromName', '')
+        sender = mask_name(name) if re.fullmatch(r'[가-힣]{2,4}', (name or '').strip()) else name  # 사람 이름(한글 2~4자)만 마스킹
+        items.append({'received': m.get('received', ''), 'folder': m.get('folder', ''), 'from': sender, 'org': org,
+                      'subject': mask_text(strip(m.get('subject', ''))), 'category': m.get('category', '기타'),
+                      'summary': mask_text(m.get('summary', '')), 'deadline': m.get('deadline', ''), 'action': mask_text(m.get('action', ''))})
+    items.sort(key=lambda x: x['received'], reverse=True)
+    items.sort(key=lambda x: CAT_ORDER.get(x['category'], 9))
+    cnt = {}
+    for i in items: cnt[i['category']] = cnt.get(i['category'], 0) + 1
+    return {'asOf': (u or {}).get('asOf', ''), 'items': items, 'counts': cnt}
+
 def mail_section(summ, latest, t):
     rows, seen = [], set()
     for m in sorted(summ, key=lambda x: x['date'], reverse=True):
@@ -325,6 +342,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     t = now()
     mail = mail_section(load(raw, 'mail_summaries.json', []), load(raw, 'mail_latest.json', {}), t)
+    mail['unread'] = unread_section(load(raw, 'unread_mails.json', {}))
     cal = cal_section(load(raw, 'calendar.json', {}))
     namdo, ncsv = namdo_section(load(raw, 'namdo_mails.json', []), load(raw, 'namdo_sheet.json', {}), t)
     hira = hira_section(load(raw, 'hira.json', {}), prev.get('hira'), t)
