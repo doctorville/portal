@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-10 09:15",
+ "generatedAt": "2026-12-10 09:33",
  "tasks": [
+  {
+   "id": "trig_01AwsMXJMm7BCCK6tYpZ5yxB",
+   "name": "오정인 업무 대시보드 수동 갱신",
+   "schedule": "수동",
+   "enabled": true,
+   "lastRun": "2026-12-10 09:23",
+   "lastStatus": "SUCCEEDED",
+   "nextRun": "",
+   "needsDevice": true,
+   "health": "정상",
+   "notes": [],
+   "output": "필요할 때 지금 실행 — 상단 ⚡ 버튼 안내"
+  },
   {
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE",
    "name": "오정인 통합 업무 매일 실행(메일요약·남도처·대시보드)",
@@ -28,7 +41,7 @@
    "notes": [
     "해결됨: 12/10 구글 캘린더 커넥터로 미등록 일정 10건 재등록 완료"
    ],
-   "output": "최근 요약 2026-12-09 · 미확인 58건 · 일정등록 0건"
+   "output": "최근 요약 2026-12-10 · 미확인 1건 · 일정등록 0건"
   },
   {
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE:namdo",
@@ -40,12 +53,9 @@
    "nextRun": "2026-12-11 07:46",
    "needsDevice": true,
    "sub": true,
-   "health": "주의",
-   "notes": [
-    "관리대장 미반영 요청 메일 1건",
-    "미회신 요청 1건"
-   ],
-   "output": "관리대장 최종 갱신 2026-12-08 · 요청 1행"
+   "health": "정상",
+   "notes": [],
+   "output": "관리대장 최종 갱신 2026-12-10 · 요청 3행"
   },
   {
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE:dash",
@@ -59,20 +69,7 @@
    "sub": true,
    "health": "정상",
    "notes": [],
-   "output": "자문 요청 4/79건 명단 반영"
-  },
-  {
-   "id": "trig_01AwsMXJMm7BCCK6tYpZ5yxB",
-   "name": "오정인 업무 대시보드 수동 갱신",
-   "schedule": "수동",
-   "enabled": true,
-   "lastRun": "",
-   "lastStatus": "",
-   "nextRun": "",
-   "needsDevice": true,
-   "health": "정상",
-   "notes": [],
-   "output": "필요할 때 지금 실행 — 상단 ⚡ 버튼 안내"
+   "output": "자문 요청 10/79건 명단 반영"
   },
   {
    "id": "trig_01T5gzt7dusegcZYcXgkJLVL",
@@ -103,20 +100,20 @@
    "output": ""
   }
  ],
- "alerts": [
-  {
-   "level": "warn",
-   "area": "예약업무",
-   "text": "남도처 관리대장 등록: 관리대장 미반영 요청 메일 1건 / 미회신 요청 1건"
-  },
-  {
-   "level": "warn",
-   "area": "남도처",
-   "text": "미회신 요청 2026-12-09 17:55 — [요청] 남도처 이관 승인 요청 (고객관리대행서비스) (15시간 경과)"
-  }
- ],
+ "alerts": [],
  "mail": {
   "summaries": [
+   {
+    "date": "2026-12-10",
+    "dow": "목",
+    "sentAt": "08:51",
+    "unread": 1,
+    "registered": 0,
+    "regMail": 0,
+    "regWorks": 0,
+    "warning": "⚠ 구글 캘린더 등록 실패: Chrome 확장(Claude in Chrome)이 연결되지 않아 구글 캘린더 등록을 시도하지 못함",
+    "mailId": 7611
+   },
    {
     "date": "2026-12-09",
     "dow": "수",
@@ -268,7 +265,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 실패: Chrome에 ojun***@gmail.com 미로그인",
+    "warning": "⚠ 구글 캘린더 등록 실패: Chrome에 ojun***@gmail.com이 로그인되어 있지 않음",
     "mailId": 6644
    },
    {
@@ -279,7 +276,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 0건: Chrome 계정이 doctorville123으로 로그인됨",
+    "warning": "⚠ 구글 캘린더 등록 0건: Chrome의 구글 캘린더가 다른 계정(doctorville123)으로 로그인됨",
     "mailId": 6585
    },
    {
@@ -290,7 +287,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 보류: Chrome 계정 불일치",
+    "warning": "⚠ 구글 캘린더 등록 보류: Chrome에 로그인된 구글 계정이 doctorville123",
     "mailId": 6526
    },
    {
@@ -395,6 +392,17 @@
    {
     "date": "2026-11-04",
     "dow": "수",
+    "sentAt": "09:57",
+    "unread": 21,
+    "registered": 0,
+    "regMail": null,
+    "regWorks": null,
+    "warning": "",
+    "mailId": 5855
+   },
+   {
+    "date": "2026-11-04",
+    "dow": "수",
     "sentAt": "09:55",
     "unread": 31,
     "registered": 2,
@@ -405,19 +413,20 @@
    }
   ],
   "latest": {
-   "mailId": 7559,
-   "date": "2026-12-09",
+   "mailId": 7611,
+   "date": "2026-12-10",
    "urgent": [],
-   "notRegistered": "12/7~12/9 미등록 일정 10건(메일 4·웍스 6)은 12/10 09:05 구글 캘린더 커넥터로 재등록 완료",
-   "note": "12/11부터 통합 업무가 Chrome 없이 커넥터로 등록"
+   "partners": [],
+   "notRegistered": "웍스 캘린더 일정 7건 Chrome 미연결로 등록 실패(12/10 팜빌 활성화 회의·엠서클 홍보 미팅, 12/15 주간 업무 보고(반복)·닥터빌 TF 운영회의, 12/16 케어허브 회의, 12/18 팜빌 라이브세미나, 12/24 연차)",
+   "note": "미확인 메일 1건(뉴스 다이제스트) — 즉시 대응·협력사 건 없음"
   },
-  "todaySent": false
+  "todaySent": true
  },
  "calendar": {
   "calendarName": "업무",
   "range": [
    "2026-12-01",
-   "2027-01-10"
+   "2027-01-24"
   ],
   "events": [
    {
@@ -457,7 +466,7 @@
     "start": "2026-12-01T13:00",
     "end": "2026-12-01T15:00",
     "allDay": false,
-    "location": "본관 8층 CONFERENCE2",
+    "location": "[본관]8층CONFERENCE2(최대17인,모니터O)",
     "source": "works"
    },
    {
@@ -489,7 +498,7 @@
     "start": "2026-12-02T09:30",
     "end": "2026-12-02T10:30",
     "allDay": false,
-    "location": "본관 6층 미팅룸 D1",
+    "location": "[본관]6층 미팅룸 D1 (최대 8명, TV)",
     "source": "works"
    },
    {
@@ -585,7 +594,7 @@
     "start": "2026-12-09T09:00",
     "end": "2026-12-09T15:00",
     "allDay": false,
-    "location": "5층 Luminous Room",
+    "location": "5층Luminous Room(루미너스)(10명)",
     "source": "works"
    },
    {
@@ -811,11 +820,52 @@
     "allDay": false,
     "location": "",
     "source": "manual"
+   },
+   {
+    "title": "[회의] 주간 업무 보고",
+    "start": "2027-01-12T09:00",
+    "end": "2027-01-12T11:00",
+    "allDay": false,
+    "location": "",
+    "source": "works"
+   },
+   {
+    "title": "브랜드존 퀴즈 등록 1주일",
+    "start": "2027-01-15T08:30",
+    "end": "2027-01-15T10:30",
+    "allDay": false,
+    "location": "",
+    "source": "manual"
+   },
+   {
+    "title": "[회의] 주간 업무 보고",
+    "start": "2027-01-19T09:00",
+    "end": "2027-01-19T11:00",
+    "allDay": false,
+    "location": "",
+    "source": "works"
+   },
+   {
+    "title": "브랜드존 퀴즈 등록 1주일",
+    "start": "2027-01-22T08:30",
+    "end": "2027-01-22T10:30",
+    "allDay": false,
+    "location": "",
+    "source": "manual"
    }
   ]
  },
  "namdo": {
   "mails": [
+   {
+    "date": "2026-12-10 08:57",
+    "direction": "발송",
+    "from": "오*인",
+    "org": "엠서클",
+    "subject": "RE: [요청] 남도처 이관 승인 요청 (고객관리대행서비스)",
+    "kind": "회신",
+    "summary": "이관 1처·재이관 1처 승인"
+   },
    {
     "date": "2026-12-09 17:55",
     "direction": "수신",
@@ -823,7 +873,7 @@
     "org": "대웅제약 영업지원팀",
     "subject": "[요청] 남도처 이관 승인 요청 (고객관리대행서비스)",
     "kind": "요청",
-    "summary": "이관(제약→남도처) 1처 + 재이관 승인 요청"
+    "summary": "이관(제약→남도처) 1처 + 재이관(남도처→제약) 1처 승인 요청"
    },
    {
     "date": "2026-12-08 17:15",
@@ -895,7 +945,7 @@
     "org": "대웅제약 영업지원팀",
     "subject": "[요청] 26.11월 엠서클 고객관리대행 서비스 수수료 확인 요청 건",
     "kind": "정산",
-    "summary": "11월 수수료 정산 확인 요청(RAW 차이 12월 정리 요청)"
+    "summary": "11월 수수료 정산 확인 요청(RAW 데이터 차이 12월 중 정리 요청)"
    },
    {
     "date": "2026-11-26 09:21",
@@ -904,30 +954,13 @@
     "org": "엠서클",
     "subject": "[닥터빌] '남도처' 콘텐츠 운영 업무 이관에 따른 업무 프로세스 및 자문 요청의 건",
     "kind": "발송",
-    "summary": "남도처 콘텐츠 업무 이관 프로세스 자문 요청"
+    "summary": "남도처 콘텐츠 운영 업무 이관에 따른 프로세스·자문 요청"
    }
   ],
-  "pending": [
-   {
-    "date": "2026-12-09 17:55",
-    "subject": "[요청] 남도처 이관 승인 요청 (고객관리대행서비스)",
-    "summary": "이관(제약→남도처) 1처 + 재이관 승인 요청",
-    "hours": 15
-   }
-  ],
-  "unsynced": [
-   {
-    "date": "2026-12-09 17:55",
-    "direction": "수신",
-    "from": "변*욱",
-    "org": "대웅제약 영업지원팀",
-    "subject": "[요청] 남도처 이관 승인 요청 (고객관리대행서비스)",
-    "kind": "요청",
-    "summary": "이관(제약→남도처) 1처 + 재이관 승인 요청"
-   }
-  ],
+  "pending": [],
+  "unsynced": [],
   "sheet": {
-   "lastUpdated": "2026-12-08",
+   "lastUpdated": "2026-12-10",
    "requests": [
     {
      "no": "REQ-001",
@@ -939,6 +972,28 @@
      "status": "승인 완료",
      "resNo": "RES-001",
      "resDate": "2026-12-08 16:16"
+    },
+    {
+     "no": "REQ-002-1",
+     "date": "2026-12-09 17:55",
+     "type": "이관",
+     "direction": "제약 → 남도처",
+     "client": "다산*******과의원",
+     "count": "1",
+     "status": "승인 완료",
+     "resNo": "RES-002",
+     "resDate": "2026-12-10 08:57"
+    },
+    {
+     "no": "REQ-002-2",
+     "date": "2026-12-09 17:55",
+     "type": "재이관",
+     "direction": "남도처 → 제약",
+     "client": "서울*림내과",
+     "count": "1",
+     "status": "승인 완료",
+     "resNo": "RES-002",
+     "resDate": "2026-12-10 08:57"
     }
    ],
    "responses": [
@@ -948,13 +1003,20 @@
      "reqNo": "REQ-001",
      "result": "승인",
      "followup": "대웅 측 재이관 처리 결과 확인"
+    },
+    {
+     "no": "RES-002",
+     "date": "2026-12-10 08:57",
+     "reqNo": "REQ-002",
+     "result": "승인",
+     "followup": "대웅 측 서비스 신청서 회신 확인"
     }
    ],
    "url": "https://docs.google.com/spreadsheets/d/100HNUprPz4ZMUuyF43aLNVP4UjjzfmcYu96gL9CigOM/edit"
   },
   "counts": {
    "수신": 8,
-   "발송": 2
+   "발송": 3
   }
  },
  "hira": {
@@ -964,7 +1026,7 @@
     "folder": "2026-12-07",
     "folderUrl": "https://drive.google.com/drive/folders/1l8l_-mMB1JSJfJLYy6erR-DHsMxNBkfp",
     "docx": 2,
-    "png": 3,
+    "png": 4,
     "status": "콘텐츠 생성"
    },
    {
@@ -1048,7 +1110,7 @@
    "folder": "2026-12-07",
    "folderUrl": "https://drive.google.com/drive/folders/1l8l_-mMB1JSJfJLYy6erR-DHsMxNBkfp",
    "docx": 2,
-   "png": 3,
+   "png": 4,
    "status": "콘텐츠 생성"
   },
   "missing": [],
@@ -1079,7 +1141,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-09 13:38",
     "status": "등록완료",
-    "ageHours": 43,
+    "ageHours": 44,
     "parsed": true,
     "persons": 14,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1093,7 +1155,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-08 10:01",
     "status": "등록완료",
-    "ageHours": 47,
+    "ageHours": 48,
     "parsed": true,
     "persons": 1,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1108,8 +1170,9 @@
     "replyDate": "2026-12-07 12:27",
     "status": "등록완료(예외있음)",
     "ageHours": 160,
-    "parsed": false,
-    "persons": null
+    "parsed": true,
+    "persons": 17,
+    "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
    },
    {
     "mailId": 7289,
@@ -1135,8 +1198,9 @@
     "replyDate": "2026-12-02 08:49",
     "status": "등록완료",
     "ageHours": 209,
-    "parsed": false,
-    "persons": null
+    "parsed": true,
+    "persons": 7,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
    },
    {
     "mailId": 6812,
@@ -1147,9 +1211,10 @@
     "requester": "김*민",
     "replyDate": "2026-11-25 10:27",
     "status": "등록완료(예외있음)",
-    "ageHours": 374,
-    "parsed": false,
-    "persons": null
+    "ageHours": 375,
+    "parsed": true,
+    "persons": 22,
+    "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
    },
    {
     "mailId": 6806,
@@ -1160,9 +1225,10 @@
     "requester": "김*민",
     "replyDate": "2026-11-24 17:05",
     "status": "등록완료(예외있음)",
-    "ageHours": 376,
-    "parsed": false,
-    "persons": null
+    "ageHours": 377,
+    "parsed": true,
+    "persons": 61,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
    },
    {
     "mailId": 6692,
@@ -1174,8 +1240,9 @@
     "replyDate": "2026-11-25 09:34",
     "status": "등록완료(예외있음)",
     "ageHours": 409,
-    "parsed": false,
-    "persons": null
+    "parsed": true,
+    "persons": 33,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
    },
    {
     "mailId": 6467,
@@ -1187,8 +1254,9 @@
     "replyDate": "2026-11-17 16:45",
     "status": "회신(확인중)",
     "ageHours": 549,
-    "parsed": false,
-    "persons": null
+    "parsed": true,
+    "persons": 7,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
    },
    {
     "mailId": 6461,
@@ -1238,7 +1306,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-13 17:08",
     "status": "등록완료",
-    "ageHours": 643,
+    "ageHours": 644,
     "parsed": false,
     "persons": null
    },
@@ -1264,7 +1332,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-11 18:29",
     "status": "등록완료",
-    "ageHours": 689,
+    "ageHours": 690,
     "parsed": false,
     "persons": null
    },
@@ -1342,7 +1410,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-28 14:25",
     "status": "등록완료",
-    "ageHours": 1047,
+    "ageHours": 1048,
     "parsed": false,
     "persons": null
    },
@@ -1368,7 +1436,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-21 09:17",
     "status": "등록완료",
-    "ageHours": 1201,
+    "ageHours": 1202,
     "parsed": false,
     "persons": null
    },
@@ -1381,7 +1449,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-21 09:20",
     "status": "등록완료",
-    "ageHours": 1249,
+    "ageHours": 1250,
     "parsed": false,
     "persons": null
    },
@@ -1420,7 +1488,7 @@
     "requester": "이*아",
     "replyDate": "2026-08-19 09:25",
     "status": "등록완료(예외있음)",
-    "ageHours": 2712,
+    "ageHours": 2713,
     "parsed": false,
     "persons": null
    },
@@ -1498,7 +1566,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-29 11:01",
     "status": "등록완료",
-    "ageHours": 3214,
+    "ageHours": 3215,
     "parsed": false,
     "persons": null
    },
@@ -1537,7 +1605,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-24 18:49",
     "status": "등록완료",
-    "ageHours": 3328,
+    "ageHours": 3329,
     "parsed": false,
     "persons": null
    },
@@ -1550,7 +1618,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-24 18:49",
     "status": "등록완료",
-    "ageHours": 3332,
+    "ageHours": 3333,
     "parsed": false,
     "persons": null
    },
@@ -1576,7 +1644,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-09 14:36",
     "status": "회수완료",
-    "ageHours": 3695,
+    "ageHours": 3696,
     "parsed": false,
     "persons": null
    },
@@ -1641,7 +1709,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-02 16:28",
     "status": "회수완료",
-    "ageHours": 3857,
+    "ageHours": 3858,
     "parsed": false,
     "persons": null
    },
@@ -1667,7 +1735,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-26 16:30",
     "status": "회신(확인중)",
-    "ageHours": 4001,
+    "ageHours": 4002,
     "parsed": false,
     "persons": null
    },
@@ -1706,7 +1774,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-23 11:24",
     "status": "등록완료",
-    "ageHours": 4080,
+    "ageHours": 4081,
     "parsed": false,
     "persons": null
    },
@@ -1719,7 +1787,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-22 13:24",
     "status": "등록완료",
-    "ageHours": 4101,
+    "ageHours": 4102,
     "parsed": false,
     "persons": null
    },
@@ -1758,7 +1826,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4192,
+    "ageHours": 4193,
     "parsed": false,
     "persons": null
    },
@@ -1784,7 +1852,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4193,
+    "ageHours": 4194,
     "parsed": false,
     "persons": null
    },
@@ -1810,7 +1878,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-18 09:17",
     "status": "등록완료",
-    "ageHours": 4200,
+    "ageHours": 4201,
     "parsed": false,
     "persons": null
    },
@@ -2005,7 +2073,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-02 17:43",
     "status": "등록완료",
-    "ageHours": 4584,
+    "ageHours": 4585,
     "parsed": false,
     "persons": null
    },
@@ -2083,7 +2151,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-21 14:05",
     "status": "등록완료(예외있음)",
-    "ageHours": 4868,
+    "ageHours": 4869,
     "parsed": false,
     "persons": null
    }
@@ -2299,6 +2367,193 @@
     "type": "등록"
    },
    {
+    "consultId": "43",
+    "name": "김*원",
+    "email": "heyjo***@naver.com",
+    "hospital": "전북대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "",
+    "status": "확인필요",
+    "note": "통합회원 등록 필요",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "정*상",
+    "email": "j08***@ymc.yu.ac.kr",
+    "hospital": "영남대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "최*희",
+    "email": "jumd***@hanmail.net",
+    "hospital": "춘천성심병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "정*창",
+    "email": "yum***@yu.ac.kr",
+    "hospital": "영남대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*오",
+    "email": "soborigi***@gmail.com",
+    "hospital": "영남대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*현",
+    "email": "ruach0***@gmail.com",
+    "hospital": "삼성서울병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "강*혁",
+    "email": "schbraunw***@gmail.com",
+    "hospital": "삼성서울병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*우",
+    "email": "isvky***@naver.com",
+    "hospital": "삼성서울병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "하*호",
+    "email": "hjh440***@gmail.com",
+    "hospital": "삼성서울병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*현",
+    "email": "leesu9***@gmail.com",
+    "hospital": "중앙보훈병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "양*성",
+    "email": "ksk***@naver.com",
+    "hospital": "용인세브란스병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*현",
+    "email": "lovem***@gmail.com",
+    "hospital": "이화의대부속목동병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*석",
+    "email": "leehyoungseok0***@gmail.com",
+    "hospital": "인하대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "송*은",
+    "email": "mandye***@naver.com",
+    "hospital": "예수병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "오*식",
+    "email": "hazeln***@naver.com",
+    "hospital": "예수병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*수",
+    "email": "mins***@naver.com",
+    "hospital": "세종충남대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*석",
+    "email": "mahl***@naver.com",
+    "hospital": "세종충남대병원",
+    "reqDate": "2026-12-03 17:23",
+    "regDate": "2026-12-07 12:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
     "consultId": "41",
     "name": "김*윤",
     "email": "ketch***@naver.com",
@@ -2330,6 +2585,1436 @@
     "status": "등록완료",
     "note": "",
     "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*한",
+    "email": "kyh9***@hanmail.net",
+    "hospital": "의료법인안은의료재단부평세림병원",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "황*권",
+    "email": "ledroit***@naver.com",
+    "hospital": "의료법인안은의료재단부평세림병원",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "정*상",
+    "email": "j08***@ymc.yu.ac.kr",
+    "hospital": "영남대학교의료원",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "다른 통합회원 아이디로 확인",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*훈",
+    "email": "nakho***@gmail.com",
+    "hospital": "분당서울대학교병원",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*욱",
+    "email": "dreffect***@gmail.com",
+    "hospital": "분당서울대학교병원",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "한*욱",
+    "email": "blueic***@hanmail.net",
+    "hospital": "다솜가정의원",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*경",
+    "email": "kiky982***@naver.com",
+    "hospital": "박소아과",
+    "reqDate": "2026-12-01 16:12",
+    "regDate": "2026-12-02 08:49",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "강*욱",
+    "email": "acess***@hanmail.net",
+    "hospital": "대구보훈병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "권*근",
+    "email": "cyc***@naver.com",
+    "hospital": "충북대병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "권*민",
+    "email": "hmk***@snu.ac.kr",
+    "hospital": "보라매병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "권*진",
+    "email": "cnu***@naver.com",
+    "hospital": "충남대병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*중",
+    "email": "kmj8***@naver.com",
+    "hospital": "서울성모병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*민",
+    "email": "bellok***@gmail.com",
+    "hospital": "서울대병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "김*배",
+    "email": "jbki***@office.khu.ac.kr",
+    "hospital": "경희대",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "통합계정 확인 불가(신규가입·통합회원 전환 필요)",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "박*윤",
+    "email": "syoon***@hotmail.com",
+    "hospital": "서울성모병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "박*욱",
+    "email": "thecarjwp***@gmail.com",
+    "hospital": "용인세브란스병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "신*용",
+    "email": "theshi***@naver.com",
+    "hospital": "서울성모병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "양*모",
+    "email": "ymyan***@hanmail.net",
+    "hospital": "청주성모",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*신",
+    "email": "conan2***@naver.com",
+    "hospital": "경희대병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*익",
+    "email": "genot***@daum.net",
+    "hospital": "청주성모",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*화",
+    "email": "jeenhw***@naver.com",
+    "hospital": "동탄성심병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "이*훈",
+    "email": "zeki***@hanmail.net",
+    "hospital": "중앙보훈병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "정*현",
+    "email": "dr***@naver.com",
+    "hospital": "용인세브란스병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "정*영",
+    "email": "hy1238***@empas.com",
+    "hospital": "보라매병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "차*주",
+    "email": "cypr***@gmail.com",
+    "hospital": "중앙보훈병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "천*영",
+    "email": "arka***@hanmail.net",
+    "hospital": "동탄성심병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "최*",
+    "email": "coolni***@gmail.com",
+    "hospital": "서울성모병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "최*길",
+    "email": "gil***@daum.net",
+    "hospital": "충북대병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "43",
+    "name": "최*혁",
+    "email": "ryanc7***@gmail.com",
+    "hospital": "동탄성심병원",
+    "reqDate": "2026-11-24 18:56",
+    "regDate": "2026-11-25 10:27",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*희",
+    "email": "chanhee***@naver.com",
+    "hospital": "영남대학교의료원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "검색 불가(미가입·통합회원 미전환)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*윤",
+    "email": "med***@gmail.com",
+    "hospital": "고대안산병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "검색 불가(미가입·통합회원 미전환)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "백*열",
+    "email": "megaroad1***@gmail.com",
+    "hospital": "영훈의료재단",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "검색 불가(미가입·통합회원 미전환)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "범*욱",
+    "email": "raci***@naver.com",
+    "hospital": "영훈의료재단",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "검색 불가(미가입·통합회원 미전환)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*회",
+    "email": "sal***@naver.com",
+    "hospital": "(의)한마음의료재단여수제일병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "검색 불가(미가입·통합회원 미전환)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "조*환",
+    "email": "cardio.jh***@gmail.com",
+    "hospital": "중앙대광명병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*리",
+    "email": "dr***@newyjh.com",
+    "hospital": "서울효천의료재단에이치플러스양지병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*희",
+    "email": "lynhea***@naver.com",
+    "hospital": "유성선병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "남*",
+    "email": "nam***@naver.com",
+    "hospital": "중앙대광명병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*준",
+    "email": "o2***@daum.net",
+    "hospital": "구포성심병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*철",
+    "email": "pigpoo***@hanmail.net",
+    "hospital": "한양대학교구리병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*우",
+    "email": "wooasl***@gmail.om",
+    "hospital": "서울대치탑의원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "고*홍",
+    "email": "keh7***@nate.com",
+    "hospital": "고을홍내과",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "임*중",
+    "email": "littlee***@hanmail.net",
+    "hospital": "임세중내과",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*남",
+    "email": "so***@naver.com",
+    "hospital": "한사랑의원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "양*우",
+    "email": "cosmohospi***@naver.com",
+    "hospital": "코스모내과의원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*호",
+    "email": "rock86***@naver.com",
+    "hospital": "유성서울연합의원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "조*영",
+    "email": "leewar***@hanmail.net",
+    "hospital": "송도화담외과,가정의학과의원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "배*미",
+    "email": "mischel***@naver.com",
+    "hospital": "서울배내과",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "라*천",
+    "email": "flowne***@naver.com",
+    "hospital": "금호퍼스트내과",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*",
+    "email": "inpar***@gmail.com",
+    "hospital": "청도대남병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "권*성",
+    "email": "jkwun0***@gmail.com",
+    "hospital": "분당서울대학교병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "윤*정",
+    "email": "miso***@gmail.com",
+    "hospital": "노원을지대학교병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "신*용",
+    "email": "theshi***@naver.com",
+    "hospital": "가톨릭대학교서울성모병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "서*성",
+    "email": "seohose***@naver.com",
+    "hospital": "영훈의료재단",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*진",
+    "email": "watermusi***@hanmail.net",
+    "hospital": "영훈의료재단",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*주",
+    "email": "vivian***@daum.net",
+    "hospital": "유성선병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "권*성",
+    "email": "hamohamo1***@gmail.com",
+    "hospital": "한양대학교구리병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "고*호",
+    "email": "ksh***@hanyang.ac.kr",
+    "hospital": "한양대학교구리병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "원*덕",
+    "email": "hidma***@hanmail.net",
+    "hospital": "한양대학교구리병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "고*웅",
+    "email": "pakky***@naver.com",
+    "hospital": "한양대학교구리병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*석",
+    "email": "med***@hanmail.net",
+    "hospital": "(의)한마음의료재단여수제일병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "조*철",
+    "email": "zzug***@naver.com",
+    "hospital": "(의)한마음의료재단여수제일병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "조*석",
+    "email": "mol***@naver.com",
+    "hospital": "광주굿모닝병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*성",
+    "email": "kyokiori2***@naver.com",
+    "hospital": "목포한국병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*호",
+    "email": "psh2***@daum.net",
+    "hospital": "목포한국병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*호",
+    "email": "ljh_0***@hanmail.net",
+    "hospital": "목포한국병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*훈",
+    "email": "sunghun9***@naver.com",
+    "hospital": "광주한국병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*구",
+    "email": "dil***@naver.com",
+    "hospital": "의료법인신생의료재단센트럴병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "조*정",
+    "email": "ounjung***@daum.net",
+    "hospital": "중앙대광명병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "손*희",
+    "email": "smw5***@gmail.com",
+    "hospital": "중앙대광명병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*오",
+    "email": "chlqu***@empal.com",
+    "hospital": "인당의료재단부민병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*택",
+    "email": "be***@hanmail.net",
+    "hospital": "노원을지대학교병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "배*훈",
+    "email": "bae***@naver.com",
+    "hospital": "중앙대광명병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*남",
+    "email": "kinoes***@naver.com",
+    "hospital": "의료법인혜명심의료재단(울산병원)",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "장*화",
+    "email": "jmh5***@naver.com",
+    "hospital": "중앙대광명병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*우",
+    "email": "jongwooki***@gmail.com",
+    "hospital": "인제대학교상계백병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "한*원",
+    "email": "sah1p***@gmail.com",
+    "hospital": "인제대학교상계백병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "백*삼",
+    "email": "moon***@naver.com",
+    "hospital": "인제대학교상계백병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "노*웅",
+    "email": "nomga***@hanmail.net",
+    "hospital": "용인세브란스병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*관",
+    "email": "minuso***@naver.com",
+    "hospital": "용인세브란스병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*호",
+    "email": "sosho***@naver.com",
+    "hospital": "성모원탑병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "홍*진",
+    "email": "gem***@naver.com",
+    "hospital": "담우의료재단",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*명",
+    "email": "cardio***@gmail.com",
+    "hospital": "삼육서울병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*오",
+    "email": "hypnotica1***@gmail.com",
+    "hospital": "삼육서울병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*",
+    "email": "pjun***@gmail.com",
+    "hospital": "삼육서울병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "하*형",
+    "email": "cshd***@naver.com",
+    "hospital": "연세에스병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*수",
+    "email": "zzangch***@naver.com",
+    "hospital": "연세에스병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*진",
+    "email": "ysjlu***@hanmail.net",
+    "hospital": "의료법인신생의료재단센트럴병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "윤*관",
+    "email": "m4***@newyjh.com",
+    "hospital": "서울효천의료재단에이치플러스양지병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "한*민",
+    "email": "hansm1***@naver.com",
+    "hospital": "인천세종병원",
+    "reqDate": "2026-11-24 16:55",
+    "regDate": "2026-11-24 17:05",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "신*상",
+    "email": "sinj***@hanmail.net",
+    "hospital": "속편한신내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "기등록(5/31)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "손*리",
+    "email": "sonyo***@naver.com",
+    "hospital": "서울정형외과/신경과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "기등록(6/2)",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*철",
+    "email": "kyuchel***@naver.com",
+    "hospital": "포천속편한내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "통합회원 계정 없음",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*언",
+    "email": "256k***@gmail.com",
+    "hospital": "이광언내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*리",
+    "email": "brk1***@naver.com",
+    "hospital": "맑은샘내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*선",
+    "email": "doma***@nate.com",
+    "hospital": "선내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "봉*민",
+    "email": "bongar***@naver.com",
+    "hospital": "봉정민내과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*우",
+    "email": "neph2***@naver.com",
+    "hospital": "상우내과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "노*영",
+    "email": "syro***@naver.com",
+    "hospital": "노숙영앤유신경과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*웅",
+    "email": "mdck***@naver.com",
+    "hospital": "최광웅내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "민*철",
+    "email": "min.punct***@gmail.com",
+    "hospital": "현대성심의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*훈",
+    "email": "younghoon8***@gmail.com",
+    "hospital": "성모부부내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "정*형",
+    "email": "comus***@naver.com",
+    "hospital": "삼성가정의학과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "장*현",
+    "email": "bible***@naver.com",
+    "hospital": "장편한내과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "여*엽",
+    "email": "43dan***@hanmail.net",
+    "hospital": "속편해진내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*영",
+    "email": "grass8***@naver.com",
+    "hospital": "최우영내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "장*준",
+    "email": "oraban***@naver.com",
+    "hospital": "포항속내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "정*일",
+    "email": "1026***@hanmail.net",
+    "hospital": "(사)한국건강관리협회대구지부",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "윤*은",
+    "email": "ytjddm***@naver.com",
+    "hospital": "경산혜인내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*대",
+    "email": "hans2***@naver.com",
+    "hospital": "좋은날내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "송*룡",
+    "email": "woori8***@daum.net",
+    "hospital": "우리내과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "황*용",
+    "email": "jangbareu***@gmail.com",
+    "hospital": "장바른내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "나*훈",
+    "email": "okn***@naver.com",
+    "hospital": "연세속시원연합내과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*훈",
+    "email": "bluensky2***@hanmail.net",
+    "hospital": "경주속내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*영",
+    "email": "syki***@hanmail.net",
+    "hospital": "깨끗한속내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*찬",
+    "email": "aeinstei***@naver.com",
+    "hospital": "영남속연합내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "강*찬",
+    "email": "thejoeun0***@gmail.com",
+    "hospital": "더조은내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*민",
+    "email": "cyphe***@hanmail.net",
+    "hospital": "서울박내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*상",
+    "email": "7jisa***@naver.com",
+    "hospital": "위편한내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*민",
+    "email": "9901***@hanmail.net",
+    "hospital": "아산가정의학과의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*수",
+    "email": "pssdo***@daum.net",
+    "hospital": "박성수내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "제*경",
+    "email": "newlea***@nate.com",
+    "hospital": "연세화랑의원",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*경",
+    "email": "ekung***@naver.com",
+    "hospital": "중앙내과",
+    "reqDate": "2026-11-23 08:05",
+    "regDate": "2026-11-25 09:34",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*균",
+    "email": "skcli***@hanmail.net",
+    "hospital": "한양의원",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "비회원",
+    "type": "재등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*진",
+    "email": "chj***@hanmail.net",
+    "hospital": "태영성모의원",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "2026-11-17 16:45",
+    "status": "등록완료",
+    "note": "기등록(11/10)",
+    "type": "재등록"
+   },
+   {
+    "consultId": "39",
+    "name": "조*후",
+    "email": "do***@naver.com",
+    "hospital": "연세위드내과",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "2026-11-17 16:45",
+    "status": "등록완료",
+    "note": "기등록(11/13)",
+    "type": "재등록"
+   },
+   {
+    "consultId": "39",
+    "name": "공*택",
+    "email": "drk***@naver.com",
+    "hospital": "검암우리손내과",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "2026-11-17 16:45",
+    "status": "등록완료",
+    "note": "신규 등록",
+    "type": "재등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*경",
+    "email": "jooimcli***@naver.com",
+    "hospital": "주내과",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "2026-11-17 16:45",
+    "status": "등록완료",
+    "note": "기등록(11/4)",
+    "type": "재등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*훈",
+    "email": "simjangcli***@naver.com",
+    "hospital": "휴심&장내과의원",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "2026-11-17 16:45",
+    "status": "등록완료",
+    "note": "기등록(11/13)",
+    "type": "재등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*은",
+    "email": "joh7***@naver.com",
+    "hospital": "스마일내과의원",
+    "reqDate": "2026-11-17 12:34",
+    "regDate": "2026-11-17 16:45",
+    "status": "등록완료",
+    "note": "기등록(11/13)",
+    "type": "재등록"
    }
   ],
   "byConsult": [
@@ -2350,19 +4035,19 @@
     "requests": 5,
     "done": 5,
     "pending": 0,
-    "persons": 14,
-    "personsDone": 14,
+    "persons": 53,
+    "personsDone": 51,
     "firstDate": "2026-11-13",
     "lastDate": "2026-12-08"
    },
    {
     "consultId": "39",
-    "title": "",
+    "title": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문",
     "requests": 58,
     "done": 45,
     "pending": 13,
-    "persons": 0,
-    "personsDone": 0,
+    "persons": 108,
+    "personsDone": 101,
     "firstDate": "2026-05-22",
     "lastDate": "2026-12-01"
    },
@@ -2391,17 +4076,11 @@
   ],
   "coverage": {
    "requests": 79,
-   "parsed": 4,
-   "remaining": 75,
+   "parsed": 10,
+   "remaining": 69,
    "oldest": "2026-05-21"
   },
   "unparsed": [
-   7302,
-   7165,
-   6812,
-   6806,
-   6692,
-   6467,
    6461,
    6430,
    6388,
