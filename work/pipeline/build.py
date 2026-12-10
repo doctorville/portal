@@ -22,6 +22,8 @@ import csv, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
+CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json'), encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')) else {}
+ACK = CFG.get('hiraAck', {})
 OWNER = 'ojungin@mcircle.biz'
 EXC = re.compile(r'한\s*분|두\s*분은|일부|불가|안\s*되었|안되었|필요합|필요\s|없는 것|미가입|비회원|확인이\s*안')
 
@@ -44,16 +46,18 @@ def strip(s): return re.sub(r'<[^>]+>', '', s or '').strip()
 
 # ---------- 마스킹 ----------
 def mask_name(n):
+    # 규칙: 이름 가운데 글자 마스킹 (홍길동→홍*동, 남궁민수→남**수, 2글자는 끝 글자)
     n = (n or '').strip()
     if len(n) <= 1: return n
     if len(n) == 2: return n[0] + '*'
     return n[0] + '*' * (len(n) - 2) + n[-1]
 
 def mask_email(e):
+    # 규칙: 메일주소 @ 앞 3글자 마스킹 (3글자 이하면 전부)
     e = (e or '').strip()
     if '@' not in e: return mask_name(e) if e else ''
     u, d = e.split('@', 1)
-    return (u[:2] if len(u) > 2 else u[:1]) + '***@' + d
+    return (u[:-3] if len(u) > 3 else '') + '***@' + d
 
 def mask_text(t):
     t = re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+', lambda m: mask_email(m.group(0)), t or '')
@@ -203,6 +207,9 @@ def hira_section(h, prev, t):
         png = sum(1 for x in files if x['title'].endswith('.png')) if files is not None else hist.get(ds, {}).get('png')
         rec = h.get('repoArchive', {}).get(f['name']) if f else None
         if rec: docx = max(docx or 0, rec.get('docx', 0)); png = max(png or 0, rec.get('png', 0))
+        if not f and ds in ACK:
+            weeks.append({'date': ds, 'folder': '', 'folderUrl': '', 'docx': None, 'png': None, 'status': '오류(수정 완료)', 'note': ACK[ds]})
+            d += timedelta(days=7); continue
         status = '미저장' if not f else ('콘텐츠 생성' if docx else ('생성 대상 없음/미확인' if docx == 0 else '저장됨(파일 미확인)'))
         weeks.append({'date': ds, 'folder': f['name'] if f else '', 'folderUrl': f"https://drive.google.com/drive/folders/{f['id']}" if f else '',
                       'docx': docx, 'png': png, 'status': status})
@@ -323,35 +330,48 @@ def main():
     hira = hira_section(load(raw, 'hira.json', {}), prev.get('hira'), t)
     adv, acsv = advisor_section(load(raw, 'advisor_search.json', []), load(raw, 'advisor_details.json', {}), t)
 
-    trig = load(raw, 'triggers.json', [])
+    trig = [tr for tr in load(raw, 'triggers.json', []) if tr['id'] not in CFG.get('retiredTriggers', [])]
+    parts = {}
+    last = mail['summaries'][0] if mail['summaries'] else None
+    notes, h = [], None
+    if last and last['warning']:
+        h = '주의'; notes.append(f"{last['date']} 요약: {last['warning']}")
+        fails = [s for s in mail['summaries'][:5] if s['warning']]
+        if len(fails) >= 3: notes.append(f'최근 5회 중 {len(fails)}회 캘린더 등록 실패')
+    parts['mail'] = {'health': h, 'notes': notes,
+                     'output': f"최근 요약 {last['date']} · 미확인 {last['unread']}건 · 일정등록 {last['registered']}건" if last else '요약 메일 없음'}
+    notes, h = [], None
+    if namdo['unsynced']: h = '주의'; notes.append(f"관리대장 미반영 요청 메일 {len(namdo['unsynced'])}건")
+    if namdo['pending']: notes.append(f"미회신 요청 {len(namdo['pending'])}건")
+    parts['namdo'] = {'health': h, 'notes': notes, 'output': f"관리대장 최종 갱신 {namdo['sheet']['lastUpdated']} · 요청 {len(namdo['sheet']['requests'])}행"}
+    parts['dash'] = {'health': None, 'notes': [], 'output': f"자문 요청 {adv['coverage']['parsed']}/{adv['coverage']['requests']}건 명단 반영"}
+    lw = hira['latest']; notes, h = [], None
+    if lw and lw['status'] == '미저장': h = '주의'; notes.append(f"{lw['date']} 주차 결과 폴더 없음")
+    if hira['missing']: notes.append('결과 없는 주차: ' + ', '.join(hira['missing']))
+    hira_ctx = {'health': h, 'notes': notes,
+                'output': f"최근 {lw['date']} · 블로그 docx {lw['docx'] if lw['docx'] is not None else '?'}건" if lw else ''}
     ctx = {}
     for tr in trig:
         n = tr['name']
-        if '메일 요약' in n:
-            last = mail['summaries'][0] if mail['summaries'] else None
-            notes = []
-            h = None
-            if last and last['warning']: h = '주의'; notes.append(f"{last['date']} 요약: {last['warning']}")
-            fails = [s for s in mail['summaries'][:5] if s['warning']]
-            if len(fails) >= 3: notes.append(f'최근 5회 중 {len(fails)}회 캘린더 등록 실패 — Chrome 확장·ojungin@gmail.com 로그인 확인 필요')
-            ctx[tr['id']] = {'health': h, 'notes': notes,
-                             'output': f"최근 요약 {last['date']} · 미확인 {last['unread']}건 · 일정등록 {last['registered']}건" if last else '요약 메일 없음'}
-        elif '남도처' in n:
-            notes, h = [], None
-            if namdo['unsynced']: h = '주의'; notes.append(f"관리대장 미반영 요청 메일 {len(namdo['unsynced'])}건")
-            if namdo['pending']: notes.append(f"미회신 요청 {len(namdo['pending'])}건")
-            ctx[tr['id']] = {'health': h, 'notes': notes, 'output': f"관리대장 최종 갱신 {namdo['sheet']['lastUpdated']} · 요청 {len(namdo['sheet']['requests'])}행"}
-        elif 'HIRA' in n or '심사청구' in n:
-            notes, h = [], None
-            lw = hira['latest']
-            if lw and lw['status'] == '미저장': h = '주의'; notes.append(f"{lw['date']} 주차 결과 폴더 없음")
-            if hira['missing']: notes.append('결과 없는 주차: ' + ', '.join(hira['missing']))
-            ctx[tr['id']] = {'health': h, 'notes': notes,
-                             'output': f"최근 {lw['date']} · 블로그 docx {lw['docx'] if lw['docx'] is not None else '?'}건" if lw else ''}
-    tasks = task_rows(trig, ctx, t)
-    tasks.append({'id': 'dashboard', 'name': '업무 대시보드 갱신(이 페이지)', 'schedule': '매일 07:5x', 'enabled': True,
-                  'lastRun': t.strftime('%Y-%m-%d %H:%M'), 'lastStatus': 'SUCCEEDED', 'nextRun': '', 'needsDevice': False,
-                  'health': '정상', 'notes': [], 'output': f"자문 요청 {adv['coverage']['parsed']}/{adv['coverage']['requests']}건 명단 파싱"})
+        if 'HIRA' in n or '심사청구' in n: ctx[tr['id']] = hira_ctx
+        elif '메일 요약' in n and '통합' not in n: ctx[tr['id']] = parts['mail']
+        elif '남도처' in n and '통합' not in n: ctx[tr['id']] = parts['namdo']
+    tasks = []
+    for row, tr in zip(task_rows(trig, ctx, t), trig):
+        tasks.append(row)
+        if '통합' in tr['name']:
+            row['output'] = '아래 3개 업무를 순서대로 처리'
+            for p in CFG.get('combinedParts', []):
+                c = parts.get(p['key'], {})
+                tasks.append({'id': tr['id'] + ':' + p['key'], 'name': p['name'], 'schedule': '평일만' if p.get('weekdaysOnly') else '매일',
+                              'enabled': tr.get('enabled', False), 'lastRun': row['lastRun'], 'lastStatus': row['lastStatus'],
+                              'nextRun': row['nextRun'], 'needsDevice': p['key'] == 'namdo', 'sub': True,
+                              'health': c.get('health') or ('정상' if row['health'] == '정상' else row['health']),
+                              'notes': c.get('notes', []), 'output': c.get('output', '')})
+    if not any('통합' in tr['name'] for tr in trig):
+        tasks.append({'id': 'dashboard', 'name': '업무 대시보드 갱신(이 페이지)', 'schedule': '매일 07:46', 'enabled': True,
+                      'lastRun': t.strftime('%Y-%m-%d %H:%M'), 'lastStatus': 'SUCCEEDED', 'nextRun': '', 'needsDevice': False,
+                      'health': '정상', 'notes': [], 'output': parts['dash']['output']})
 
     alerts = []
     for tk in tasks:

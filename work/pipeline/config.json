@@ -1,0 +1,27 @@
+{
+ "hiraAck": {
+  "2026-11-16": "오류로 미생성 — 수정 완료",
+  "2026-11-23": "오류로 미생성 — 수정 완료",
+  "2026-11-30": "오류로 미생성 — 수정 완료"
+ },
+ "retiredTriggers": [
+  "trig_01AW5DpB9bApgYunQa7JfSoY",
+  "trig_01QGMcPABsWK5vqf1YxgdnsQ",
+  "trig_01K5VY13M5BfQgbWzoEeDa1p"
+ ],
+ "combinedParts": [
+  {
+   "key": "mail",
+   "name": "└ 미확인 메일 요약·구글 캘린더 등록",
+   "weekdaysOnly": true
+  },
+  {
+   "key": "namdo",
+   "name": "└ 남도처 관리대장 등록"
+  },
+  {
+   "key": "dash",
+   "name": "└ 대시보드 갱신(이 페이지)"
+  }
+ ]
+}

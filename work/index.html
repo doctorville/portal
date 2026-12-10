@@ -101,7 +101,7 @@ a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underli
 'use strict';
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function badge(t){var c='b-info';if(/정상|완료|승인|생성/.test(t))c='b-ok';if(/주의|확인중|예외|대상 없음|보류|미확인/.test(t))c='b-warn';if(/실패|미회신|미저장|불가|반려/.test(t))c='b-err';if(/중지/.test(t))c='b-off';return '<span class="badge '+c+'">'+esc(t)+'</span>'}
+function badge(t){var c='b-info';if(/정상|완료|승인|생성/.test(t))c='b-ok';if(/오류\(수정 완료\)/.test(t))c='b-info';if(/주의|확인중|예외|대상 없음|보류|미확인/.test(t))c='b-warn';if(/실패|미회신|미저장|불가|반려/.test(t))c='b-err';if(/중지/.test(t))c='b-off';return '<span class="badge '+c+'">'+esc(t)+'</span>'}
 function kpi(l,v,s){return '<div class="card kpi"><div class="lbl">'+esc(l)+'</div><div class="val">'+v+(s?'<small>'+esc(s)+'</small>':'')+'</div></div>'}
 function tbl(h,rows){return '<table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
 // 포털 로그인 확인(같은 도메인 세션) — 세션이 없으면 안내
@@ -110,7 +110,7 @@ try{var S=window.PortalSession;if(S&&!S.load()){ $('#app').style.display='none';
 fetch('data.json?_='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(e){$('#app').innerHTML='<div class="card">데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'});
 
 function render(D){
-$('#gen').textContent='데이터 기준 '+D.generatedAt+' (매일 08:00 갱신)';
+$('#gen').textContent='데이터 기준 '+D.generatedAt+' (매일 07:46 갱신)';
 var A=D.advisors,N=D.namdo,M=D.mail,H=D.hira;
 var bad=D.tasks.filter(function(t){return t.health==='주의'||t.health==='실패'}).length;
 var lm=M.summaries[0]||{};
@@ -122,7 +122,7 @@ $('#kpis').innerHTML=kpi('예약 업무',D.tasks.filter(function(t){return t.ena
 $('#alertCount').textContent=D.alerts.length+'건';
 $('#alerts').innerHTML=D.alerts.length?D.alerts.map(function(a){return '<div class="a '+a.level+'"><span class="area">'+esc(a.area)+'</span><span>'+esc(a.text)+'</span></div>'}).join(''):'<div class="mute">확인이 필요한 항목이 없습니다.</div>';
 // 예약 업무
-$('#taskRows').innerHTML=D.tasks.map(function(t){return '<tr><td><b>'+esc(t.name)+'</b>'+(t.needsDevice?' <span class="badge b-info">PC·Chrome 필요</span>':'')+'</td><td>'+esc(t.schedule)+'</td><td>'+badge(t.health)+'</td><td>'+esc(t.lastRun)+'<div class="note">'+esc(t.lastStatus)+'</div></td><td>'+esc(t.nextRun)+'</td><td>'+esc(t.output)+'</td><td>'+t.notes.map(esc).join('<br>')+'</td></tr>'}).join('');
+$('#taskRows').innerHTML=D.tasks.map(function(t){return '<tr'+(t.sub?' style="background:#fafbfd"':'')+'><td>'+(t.sub?'<span style="padding-left:14px">'+esc(t.name)+'</span>':'<b>'+esc(t.name)+'</b>')+(t.needsDevice?' <span class="badge b-info">PC·Chrome 필요</span>':'')+'</td><td>'+esc(t.schedule)+'</td><td>'+badge(t.health)+'</td><td>'+esc(t.lastRun)+'<div class="note">'+esc(t.lastStatus)+'</div></td><td>'+esc(t.nextRun)+'</td><td>'+esc(t.output)+'</td><td>'+t.notes.map(esc).join('<br>')+'</td></tr>'}).join('');
 // 메일
 var L=M.latest||{};
 $('#mailLatest').innerHTML=lm.date?('<div style="font-size:15px;font-weight:600">'+esc(lm.date)+'('+esc(lm.dow)+') '+esc(lm.sentAt)+' 발송</div><div style="margin:8px 0">미확인 메일 <b>'+lm.unread+'</b>건 · 일정 등록 <b>'+lm.registered+'</b>건'+(lm.regMail!=null?' (메일 '+lm.regMail+' · 웍스 '+lm.regWorks+')':'')+'</div>'
@@ -161,7 +161,7 @@ $('#hiraLatest').innerHTML='<div class="lbl mute">최근 실행 주</div><div st
  +'<div>블로그형 워드 <b>'+(hl.docx!=null?hl.docx:'?')+'</b>건 · 썸네일 <b>'+(hl.png!=null?hl.png:'?')+'</b>건</div>'
  +(H.missing.length?'<div class="alerts" style="margin-top:10px"><div class="a warn">결과 폴더가 없는 주차: '+H.missing.map(esc).join(', ')+' — 해당 주 실행 기록·Drive 업로드 확인 필요</div></div>':'')
  +'<div class="note"><a class="lnk" target="_blank" href="'+H.rootUrl+'">Drive 폴더 열기</a> · 대상 고시가 없는 주는 블로그가 생성되지 않을 수 있습니다.</div>';
-$('#hiraRows').innerHTML=H.weeks.map(function(w){return '<tr><td>'+w.date+'</td><td>'+(w.folderUrl?'<a class="lnk" target="_blank" href="'+w.folderUrl+'">'+esc(w.folder)+'</a>':'<span class="mute">없음</span>')+'</td><td>'+(w.docx!=null?w.docx:'-')+'</td><td>'+(w.png!=null?w.png:'-')+'</td><td>'+badge(w.status)+'</td></tr>'}).join('');
+$('#hiraRows').innerHTML=H.weeks.map(function(w){return '<tr><td>'+w.date+'</td><td>'+(w.folderUrl?'<a class="lnk" target="_blank" href="'+w.folderUrl+'">'+esc(w.folder)+'</a>':'<span class="mute">없음</span>')+'</td><td>'+(w.docx!=null?w.docx:'-')+'</td><td>'+(w.png!=null?w.png:'-')+'</td><td>'+badge(w.status)+(w.note?'<div class="note">'+esc(w.note)+'</div>':'')+'</td></tr>'}).join('');
 // 자문위원
 var R=A.requests,P=A.persons,C=A.coverage;
 var pend=R.filter(function(r){return r.status==='미회신'||r.status==='회신(확인중)'}).length;

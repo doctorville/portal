@@ -1,37 +1,66 @@
 {
- "generatedAt": "2026-12-10 08:50",
+ "generatedAt": "2026-12-10 09:10",
  "tasks": [
   {
-   "id": "trig_01AW5DpB9bApgYunQa7JfSoY",
-   "name": "네이버웍스 미확인 메일 요약 및 구글 캘린더 자동 등록(메일+웍스 캘린더)",
-   "schedule": "평일 08:50",
+   "id": "trig_01VE46cMXhsP3MDW9AZWczcE",
+   "name": "오정인 통합 업무 매일 실행(메일요약·남도처·대시보드)",
+   "schedule": "매일 07:46",
    "enabled": true,
-   "lastRun": "2026-12-09 09:15",
-   "lastStatus": "SUCCEEDED",
-   "nextRun": "2026-12-10 08:50",
+   "lastRun": "",
+   "lastStatus": "",
+   "nextRun": "2026-12-11 07:46",
    "needsDevice": true,
+   "health": "정상",
+   "notes": [],
+   "output": "아래 3개 업무를 순서대로 처리"
+  },
+  {
+   "id": "trig_01VE46cMXhsP3MDW9AZWczcE:mail",
+   "name": "└ 미확인 메일 요약·구글 캘린더 등록",
+   "schedule": "평일만",
+   "enabled": true,
+   "lastRun": "",
+   "lastStatus": "",
+   "nextRun": "2026-12-11 07:46",
+   "needsDevice": false,
+   "sub": true,
    "health": "주의",
    "notes": [
     "2026-12-09 요약: ⚠ 구글 캘린더 등록 0건: Chrome 확장(Claude in Chrome)이 연결되지 않아 등록을 시도하지 않음",
-    "최근 5회 중 3회 캘린더 등록 실패 — Chrome 확장·ojungin@gmail.com 로그인 확인 필요"
+    "최근 5회 중 3회 캘린더 등록 실패"
    ],
    "output": "최근 요약 2026-12-09 · 미확인 58건 · 일정등록 0건"
   },
   {
-   "id": "trig_01QGMcPABsWK5vqf1YxgdnsQ",
-   "name": "남도처 메일 관리대장 자동 등록",
-   "schedule": "매일 09:46",
+   "id": "trig_01VE46cMXhsP3MDW9AZWczcE:namdo",
+   "name": "└ 남도처 관리대장 등록",
+   "schedule": "매일",
    "enabled": true,
-   "lastRun": "2026-12-09 09:46",
-   "lastStatus": "SUCCEEDED",
-   "nextRun": "2026-12-10 09:46",
+   "lastRun": "",
+   "lastStatus": "",
+   "nextRun": "2026-12-11 07:46",
    "needsDevice": true,
+   "sub": true,
    "health": "주의",
    "notes": [
     "관리대장 미반영 요청 메일 1건",
     "미회신 요청 1건"
    ],
    "output": "관리대장 최종 갱신 2026-12-08 · 요청 1행"
+  },
+  {
+   "id": "trig_01VE46cMXhsP3MDW9AZWczcE:dash",
+   "name": "└ 대시보드 갱신(이 페이지)",
+   "schedule": "매일",
+   "enabled": true,
+   "lastRun": "",
+   "lastStatus": "",
+   "nextRun": "2026-12-11 07:46",
+   "needsDevice": false,
+   "sub": true,
+   "health": "정상",
+   "notes": [],
+   "output": "자문 요청 4/79건 명단 반영"
   },
   {
    "id": "trig_01T5gzt7dusegcZYcXgkJLVL",
@@ -43,9 +72,7 @@
    "nextRun": "2026-12-14 09:07",
    "needsDevice": false,
    "health": "정상",
-   "notes": [
-    "결과 없는 주차: 2026-11-30, 2026-11-23, 2026-11-16"
-   ],
+   "notes": [],
    "output": "최근 2026-12-07 · 블로그 docx 2건"
   },
   {
@@ -62,31 +89,18 @@
     "비활성화 상태"
    ],
    "output": ""
-  },
-  {
-   "id": "dashboard",
-   "name": "업무 대시보드 갱신(이 페이지)",
-   "schedule": "매일 07:5x",
-   "enabled": true,
-   "lastRun": "2026-12-10 08:50",
-   "lastStatus": "SUCCEEDED",
-   "nextRun": "",
-   "needsDevice": false,
-   "health": "정상",
-   "notes": [],
-   "output": "자문 요청 4/79건 명단 파싱"
   }
  ],
  "alerts": [
   {
    "level": "warn",
    "area": "예약업무",
-   "text": "네이버웍스 미확인 메일 요약 및 구글 캘린더 자동 등록(메일+웍스 캘린더): 2026-12-09 요약: ⚠ 구글 캘린더 등록 0건: Chrome 확장(Claude in Chrome)이 연결되지 않아 등록을 시도하지 않음 / 최근 5회 중 3회 캘린더 등록 실패 — Chrome 확장·ojungin@gmail.com 로그인 확인 필요"
+   "text": "└ 미확인 메일 요약·구글 캘린더 등록: 2026-12-09 요약: ⚠ 구글 캘린더 등록 0건: Chrome 확장(Claude in Chrome)이 연결되지 않아 등록을 시도하지 않음 / 최근 5회 중 3회 캘린더 등록 실패"
   },
   {
    "level": "warn",
    "area": "예약업무",
-   "text": "남도처 메일 관리대장 자동 등록: 관리대장 미반영 요청 메일 1건 / 미회신 요청 1건"
+   "text": "└ 남도처 관리대장 등록: 관리대장 미반영 요청 메일 1건 / 미회신 요청 1건"
   },
   {
    "level": "warn",
@@ -236,7 +250,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 실패: 계정(oj***@gmail.com) 확인 불가",
+    "warning": "⚠ 구글 캘린더 등록 실패: 계정(ojun***@gmail.com) 확인 불가",
     "mailId": 6700
    },
    {
@@ -247,7 +261,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 실패: Chrome에 oj***@gmail.com 미로그인",
+    "warning": "⚠ 구글 캘린더 등록 실패: Chrome에 ojun***@gmail.com 미로그인",
     "mailId": 6644
    },
    {
@@ -568,6 +582,30 @@
     "source": "works"
    },
    {
+    "title": "[회의] 팜빌 활성화 회의",
+    "start": "2026-12-10T09:30",
+    "end": "2026-12-10T10:30",
+    "allDay": false,
+    "location": "[본관]4층 미팅룸 D1",
+    "source": "works"
+   },
+   {
+    "title": "[회의] 엠서클 홍보 관련 미팅",
+    "start": "2026-12-10T10:30",
+    "end": "2026-12-10T11:30",
+    "allDay": false,
+    "location": "[본관]7층 미팅룸 D6",
+    "source": "works"
+   },
+   {
+    "title": "[회의] [닥터빌] 기획운영팀 미팅",
+    "start": "2026-12-10T13:00",
+    "end": "2026-12-10T14:00",
+    "allDay": false,
+    "location": "[본관]7층 미팅룸 D6",
+    "source": "works"
+   },
+   {
     "title": "[행사] 닥터빌 크리스마스 콘서트 '잔을 채우는 소리'",
     "start": "2026-12-10T19:30",
     "end": "2026-12-10T20:30",
@@ -584,8 +622,32 @@
     "source": "manual"
    },
    {
+    "title": "[마감] 다면평가 진행(12/9~12/13)",
+    "start": "2026-12-13",
+    "end": null,
+    "allDay": true,
+    "location": "",
+    "source": "mail"
+   },
+   {
     "title": "[행사] 제로샵 골프캠프 상품·기획전 오픈(예정)",
     "start": "2026-12-14",
+    "end": null,
+    "allDay": true,
+    "location": "",
+    "source": "mail"
+   },
+   {
+    "title": "[행사] 닥터빌 비학술 라이브 강의 - 골프",
+    "start": "2026-12-14T13:00",
+    "end": "2026-12-14T14:00",
+    "allDay": false,
+    "location": "",
+    "source": "mail"
+   },
+   {
+    "title": "[마감] 릴리 이벤트 1차 종료(메인 팝업 게재 종료)",
+    "start": "2026-12-15",
     "end": null,
     "allDay": true,
     "location": "",
@@ -597,6 +659,22 @@
     "end": "2026-12-15T11:00",
     "allDay": false,
     "location": "",
+    "source": "works"
+   },
+   {
+    "title": "[회의] (3시 시작) 닥터빌 TF 운영회의",
+    "start": "2026-12-15T15:00",
+    "end": "2026-12-15T17:00",
+    "allDay": false,
+    "location": "8층 컨퍼런스룸2",
+    "source": "works"
+   },
+   {
+    "title": "[회의] 케어허브 회의",
+    "start": "2026-12-16T09:00",
+    "end": "2026-12-16T10:30",
+    "allDay": false,
+    "location": "[본관]4층 스마트3 회의실",
     "source": "works"
    },
    {
@@ -648,10 +726,26 @@
     "source": "works"
    },
    {
+    "title": "[마감] 다면평가 결과확인·상사 피드백(12/14~12/21)",
+    "start": "2026-12-21",
+    "end": null,
+    "allDay": true,
+    "location": "",
+    "source": "mail"
+   },
+   {
     "title": "[회의] 주간 업무 보고",
     "start": "2026-12-22T09:00",
     "end": "2026-12-22T11:00",
     "allDay": false,
+    "location": "",
+    "source": "works"
+   },
+   {
+    "title": "[행사] 연차",
+    "start": "2026-12-24",
+    "end": null,
+    "allDay": true,
     "location": "",
     "source": "works"
    },
@@ -872,7 +966,8 @@
     "folderUrl": "",
     "docx": null,
     "png": null,
-    "status": "미저장"
+    "status": "오류(수정 완료)",
+    "note": "오류로 미생성 — 수정 완료"
    },
    {
     "date": "2026-11-23",
@@ -880,7 +975,8 @@
     "folderUrl": "",
     "docx": null,
     "png": null,
-    "status": "미저장"
+    "status": "오류(수정 완료)",
+    "note": "오류로 미생성 — 수정 완료"
    },
    {
     "date": "2026-11-16",
@@ -888,7 +984,8 @@
     "folderUrl": "",
     "docx": null,
     "png": null,
-    "status": "미저장"
+    "status": "오류(수정 완료)",
+    "note": "오류로 미생성 — 수정 완료"
    },
    {
     "date": "2026-11-09",
@@ -947,11 +1044,7 @@
    "png": 3,
    "status": "콘텐츠 생성"
   },
-  "missing": [
-   "2026-11-30",
-   "2026-11-23",
-   "2026-11-16"
-  ],
+  "missing": [],
   "rootUrl": "https://drive.google.com/drive/folders/1OJoZnKkpZxtDREHB3yM8gRzfbyp-1pA-"
  },
  "advisors": {
@@ -965,7 +1058,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-09 13:34",
     "status": "등록완료",
-    "ageHours": 19,
+    "ageHours": 20,
     "parsed": true,
     "persons": 4,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1007,7 +1100,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-07 12:27",
     "status": "등록완료(예외있음)",
-    "ageHours": 159,
+    "ageHours": 160,
     "parsed": false,
     "persons": null
    },
@@ -1020,7 +1113,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-03 15:54",
     "status": "등록완료(예외있음)",
-    "ageHours": 161,
+    "ageHours": 162,
     "parsed": true,
     "persons": 3,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1086,7 +1179,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-17 16:45",
     "status": "회신(확인중)",
-    "ageHours": 548,
+    "ageHours": 549,
     "parsed": false,
     "persons": null
    },
@@ -1099,7 +1192,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-17 16:39",
     "status": "등록완료",
-    "ageHours": 550,
+    "ageHours": 551,
     "parsed": false,
     "persons": null
    },
@@ -1151,7 +1244,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-13 17:25",
     "status": "등록완료(예외있음)",
-    "ageHours": 643,
+    "ageHours": 644,
     "parsed": false,
     "persons": null
    },
@@ -1190,7 +1283,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-11 11:34",
     "status": "등록완료(예외있음)",
-    "ageHours": 694,
+    "ageHours": 695,
     "parsed": false,
     "persons": null
    },
@@ -1203,7 +1296,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-04 17:07",
     "status": "등록완료(예외있음)",
-    "ageHours": 880,
+    "ageHours": 881,
     "parsed": false,
     "persons": null
    },
@@ -1216,7 +1309,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-02 15:00",
     "status": "등록완료",
-    "ageHours": 1000,
+    "ageHours": 1001,
     "parsed": false,
     "persons": null
    },
@@ -1255,7 +1348,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-22 17:30",
     "status": "등록완료",
-    "ageHours": 1169,
+    "ageHours": 1170,
     "parsed": false,
     "persons": null
    },
@@ -1346,7 +1439,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 2831,
+    "ageHours": 2832,
     "parsed": false,
     "persons": null
    },
@@ -1359,7 +1452,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 2878,
+    "ageHours": 2879,
     "parsed": false,
     "persons": null
    },
@@ -1411,7 +1504,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-28 17:49",
     "status": "등록완료",
-    "ageHours": 3233,
+    "ageHours": 3234,
     "parsed": false,
     "persons": null
    },
@@ -1463,7 +1556,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-21 14:24",
     "status": "등록완료",
-    "ageHours": 3427,
+    "ageHours": 3428,
     "parsed": false,
     "persons": null
    },
@@ -1502,7 +1595,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-08 10:40",
     "status": "등록완료",
-    "ageHours": 3719,
+    "ageHours": 3720,
     "parsed": false,
     "persons": null
    },
@@ -1554,7 +1647,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-01 08:33",
     "status": "회수완료",
-    "ageHours": 3929,
+    "ageHours": 3930,
     "parsed": false,
     "persons": null
    },
@@ -1632,7 +1725,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-22 09:31",
     "status": "등록완료",
-    "ageHours": 4167,
+    "ageHours": 4168,
     "parsed": false,
     "persons": null
    },
@@ -1697,7 +1790,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-18 15:47",
     "status": "등록완료",
-    "ageHours": 4193,
+    "ageHours": 4194,
     "parsed": false,
     "persons": null
    },
@@ -1723,7 +1816,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4216,
+    "ageHours": 4217,
     "parsed": false,
     "persons": null
    },
@@ -1775,7 +1868,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-15 16:48",
     "status": "등록완료",
-    "ageHours": 4264,
+    "ageHours": 4265,
     "parsed": false,
     "persons": null
    },
@@ -1814,7 +1907,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-11 08:59",
     "status": "등록완료",
-    "ageHours": 4368,
+    "ageHours": 4369,
     "parsed": false,
     "persons": null
    },
@@ -1827,7 +1920,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-10 09:36",
     "status": "등록완료",
-    "ageHours": 4391,
+    "ageHours": 4392,
     "parsed": false,
     "persons": null
    },
@@ -1853,7 +1946,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-09 16:37",
     "status": "회신(확인중)",
-    "ageHours": 4408,
+    "ageHours": 4409,
     "parsed": false,
     "persons": null
    },
@@ -1866,7 +1959,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-09 15:00",
     "status": "등록완료",
-    "ageHours": 4411,
+    "ageHours": 4412,
     "parsed": false,
     "persons": null
    },
@@ -1892,7 +1985,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-02 17:43",
     "status": "등록완료",
-    "ageHours": 4575,
+    "ageHours": 4576,
     "parsed": false,
     "persons": null
    },
@@ -1931,7 +2024,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-31 18:46",
     "status": "등록완료",
-    "ageHours": 4671,
+    "ageHours": 4672,
     "parsed": false,
     "persons": null
    },
@@ -1957,7 +2050,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-27 11:14",
     "status": "등록완료(예외있음)",
-    "ageHours": 4726,
+    "ageHours": 4727,
     "parsed": false,
     "persons": null
    },
@@ -1992,7 +2085,7 @@
    {
     "consultId": "41",
     "name": "이*아",
-    "email": "ch***@naver.com",
+    "email": "cherubic2***@naver.com",
     "hospital": "이대목동병원",
     "reqDate": "2026-12-09 13:30",
     "regDate": "2026-12-09 13:34",
@@ -2003,7 +2096,7 @@
    {
     "consultId": "41",
     "name": "양*진",
-    "email": "wj***@gmail.com",
+    "email": "wjsdudt***@gmail.com",
     "hospital": "충남대병원",
     "reqDate": "2026-12-09 13:30",
     "regDate": "2026-12-09 13:34",
@@ -2014,7 +2107,7 @@
    {
     "consultId": "41",
     "name": "오*경",
-    "email": "ol***@hanmail.net",
+    "email": "olive***@hanmail.net",
     "hospital": "세종충남대병원",
     "reqDate": "2026-12-09 13:30",
     "regDate": "2026-12-09 13:34",
@@ -2025,7 +2118,7 @@
    {
     "consultId": "41",
     "name": "정*학",
-    "email": "yo***@naver.com",
+    "email": "younghak2***@naver.com",
     "hospital": "단국대병원",
     "reqDate": "2026-12-09 13:30",
     "regDate": "2026-12-09 13:34",
@@ -2036,7 +2129,7 @@
    {
     "consultId": "43",
     "name": "박*준",
-    "email": "py***@yonsei.ac.kr",
+    "email": "***@yonsei.ac.kr",
     "hospital": "고대안암병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2047,7 +2140,7 @@
    {
     "consultId": "43",
     "name": "박*선",
-    "email": "qk***@naver.com",
+    "email": "qkrwlstj***@naver.com",
     "hospital": "한양대병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2058,7 +2151,7 @@
    {
     "consultId": "43",
     "name": "조*환",
-    "email": "di***@naver.com",
+    "email": "dioe***@naver.com",
     "hospital": "대구보훈병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2069,7 +2162,7 @@
    {
     "consultId": "43",
     "name": "박*현",
-    "email": "se***@gmail.com",
+    "email": "sehyun881***@gmail.com",
     "hospital": "대구보훈병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2080,7 +2173,7 @@
    {
     "consultId": "43",
     "name": "임*희",
-    "email": "ji***@naver.com",
+    "email": "jinjins***@naver.com",
     "hospital": "동아대병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2091,7 +2184,7 @@
    {
     "consultId": "43",
     "name": "노*준",
-    "email": "hy***@naver.com",
+    "email": "hyg***@naver.com",
     "hospital": "중앙보훈병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2102,7 +2195,7 @@
    {
     "consultId": "43",
     "name": "최*화",
-    "email": "sh***@gilhospital.com",
+    "email": "shc***@gilhospital.com",
     "hospital": "국제성모병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2113,7 +2206,7 @@
    {
     "consultId": "43",
     "name": "김*현",
-    "email": "wi***@gmail.com",
+    "email": "withsoohy***@gmail.com",
     "hospital": "인천성모병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2124,7 +2217,7 @@
    {
     "consultId": "43",
     "name": "이*록",
-    "email": "me***@naver.com",
+    "email": "medor***@naver.com",
     "hospital": "전북대병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2135,7 +2228,7 @@
    {
     "consultId": "43",
     "name": "강*구",
-    "email": "kd***@hanmail.net",
+    "email": "kdgsm***@hanmail.net",
     "hospital": "광주기독병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2146,7 +2239,7 @@
    {
     "consultId": "43",
     "name": "김*은",
-    "email": "cu***@hanmail.net",
+    "email": "cupid***@hanmail.net",
     "hospital": "광주기독병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2157,7 +2250,7 @@
    {
     "consultId": "43",
     "name": "김*진",
-    "email": "dr***@hanmail.net",
+    "email": "drafly***@hanmail.net",
     "hospital": "광주기독병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2168,7 +2261,7 @@
    {
     "consultId": "43",
     "name": "김*형",
-    "email": "wi***@cnu.ac.kr",
+    "email": "will***@cnu.ac.kr",
     "hospital": "충남대병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2179,7 +2272,7 @@
    {
     "consultId": "43",
     "name": "이*영",
-    "email": "ju***@naver.com",
+    "email": "jun2***@naver.com",
     "hospital": "충북대병원",
     "reqDate": "2026-12-08 14:01",
     "regDate": "2026-12-09 13:38",
@@ -2190,7 +2283,7 @@
    {
     "consultId": "41",
     "name": "김*윤",
-    "email": "ke***@naver.com",
+    "email": "ketch***@naver.com",
     "hospital": "고대안산병원",
     "reqDate": "2026-12-08 09:50",
     "regDate": "2026-12-08 10:01",
@@ -2201,7 +2294,7 @@
    {
     "consultId": "41",
     "name": "김*윤",
-    "email": "ke***@naver.com",
+    "email": "ketch***@naver.com",
     "hospital": "고대안산병원",
     "reqDate": "2026-12-03 15:26",
     "regDate": "2026-12-07 21:53",
@@ -2212,7 +2305,7 @@
    {
     "consultId": "41",
     "name": "범*욱",
-    "email": "ra***@naver.com",
+    "email": "raci***@naver.com",
     "hospital": "대전선병원",
     "reqDate": "2026-12-03 15:26",
     "regDate": "2026-12-03 15:54",
@@ -2223,7 +2316,7 @@
    {
     "consultId": "41",
     "name": "조*선",
-    "email": "tw***@daum.net",
+    "email": "twor***@daum.net",
     "hospital": "대전성모병원",
     "reqDate": "2026-12-03 15:26",
     "regDate": "2026-12-03 15:54",
