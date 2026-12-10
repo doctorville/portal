@@ -7,85 +7,162 @@
 <title>닥터빌 업무 포털</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root{--navy:#0f2a4a;--navy2:#1d4370;--blue:#2f6fd6;--bg:#f3f6fa;--line:#dbe3ee;--mut:#64748b;--ok:#0f9d58;--err:#c62828;--warn:#b45309}
+  /* 2026-12 디자인: 세미나 신청 사이트(시안 v6)와 같은 톤 — Pretendard · 그라데이션 배경 · 왼쪽 메뉴 · 흰 카드 본문 */
+  :root{--ink:#0f2438;--ink-2:#3d566e;--mute:#5b7289;--line:#e6edf4;--tint:#f1f6fb;--brand:#1e66b2;--brand-soft:#e3effb;
+    --ok:#0b7a55;--ok-soft:#ddf4ec;--warn:#9a5b06;--warn-soft:#fdf1dc;--err:#c9343d;--err-soft:#fbe3e5;
+    --logo-mark:url(data:image/png;base64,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);--logo-full:url(data:image/png;base64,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)}
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;background:var(--bg);color:#1e293b}
-  header{background:var(--navy);color:#fff;padding:0 28px;display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:16px;flex-wrap:wrap}
-  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.2px}
-  .tabs{display:flex;gap:4px;flex:1;margin-left:24px}
-  .tabs button{background:transparent;border:0;color:rgba(255,255,255,.7);font:inherit;font-size:14px;font-weight:600;padding:20px 12px;cursor:pointer;border-bottom:3px solid transparent}
-  .tabs button.on{color:#fff;border-bottom-color:#7fb0ff}
-  header .who{font-size:13px;opacity:.9;display:flex;gap:12px;align-items:center}
-  header .who button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
-  .role{font-size:11px;background:#2f6fd6;padding:2px 8px;border-radius:999px}
-  main{max-width:1080px;margin:0 auto;padding:32px 20px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
-  .login{max-width:420px;margin:40px auto}
-  .login h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
-  .login p{margin:0 0 20px;color:var(--mut);font-size:14px;line-height:1.6}
-  label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
-  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
-  .btn{width:100%;margin-top:14px;padding:12px;border:0;border-radius:8px;background:var(--navy2);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+  html,body{margin:0}
+  body{font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:var(--ink);font-size:14px;line-height:1.5;
+    background:linear-gradient(165deg,#dcecfa 0%,#d9f3ee 42%,#eef2f6 78%) fixed;min-height:100vh;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  [hidden]{display:none!important}
+  svg.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 로고 */
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px;font-weight:800;font-size:16px}
+  .brand .lg{width:132px;height:35px;background:var(--logo-full) left center/contain no-repeat;flex:none}
+  .brand span{display:block;font-size:11.5px;font-weight:500;color:var(--mute);padding-left:2px}
+  .brand.sb{flex-direction:column;align-items:flex-start;gap:2px}
+
+  /* 로그인 전: 가운데 카드 */
+  .side{display:none}
+  main{padding:18px}
+  body:not(.in) main{min-height:100vh;display:grid;place-items:center}
+  .login{width:min(420px,100%);background:#fff;border-radius:24px;box-shadow:0 10px 34px rgba(15,36,56,.08);padding:32px 30px 28px}
+  .login .brand{padding:0 0 18px}
+  .login h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .login p{margin:0 0 20px;color:var(--mute);font-size:13.5px;line-height:1.65}
+
+  /* 로그인 후: 왼쪽 메뉴 + 본문 카드 */
+  body.in{display:grid;grid-template-columns:212px minmax(0,1fr);gap:18px;padding:18px;align-items:start}
+  body.in main{padding:0}
+  body.in .side{display:flex;flex-direction:column;gap:18px;position:sticky;top:18px;height:calc(100vh - 36px);padding:6px 4px}
+  .panel{background:#fff;border-radius:24px;box-shadow:0 10px 34px rgba(15,36,56,.08);padding:26px 28px 30px;min-height:calc(100vh - 36px);min-width:0}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:21px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+  .nav button:hover{background:rgba(255,255,255,.45)}
+  .nav button.on{background:#fff;font-weight:700}
+  .nav button:focus-visible{outline:2px solid var(--brand)}
+  .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:0 10px}
+  .me>i{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+  .me>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+  .me b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me span{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me .out{all:unset;box-sizing:border-box;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--mute);flex:none}
+  .me .out:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+  .me .out:focus-visible{outline:2px solid var(--brand)}
+
+  /* 본문 상단 */
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .top h2{margin:0;font-size:25px;font-weight:700;letter-spacing:-.03em}
+  .top .sub{flex-basis:100%;margin:2px 0 0;color:var(--mute);font-size:13.5px}
+  .sumline{margin-left:auto;display:flex;gap:12px;font-size:13px;color:var(--mute)}
+  .sumline b{color:var(--ink);font-weight:700;margin-left:5px}
+
+  /* 폼 */
+  label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink-2)}
+  input,select,textarea{width:100%;height:42px;border:1px solid #d5e0eb;border-radius:11px;padding:0 12px;font-size:14px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .btn{width:100%;margin-top:14px;height:46px;border:0;border-radius:23px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  .btn:hover{filter:brightness(.95)}
   .btn:disabled,.sbtn:disabled{opacity:.55;cursor:default}
-  .sbtn{padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--navy2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-  .sbtn.pri{background:var(--navy2);border-color:var(--navy2);color:#fff}
-  .sbtn.danger{color:var(--err)}
-  .link{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;font-size:13px;padding:0;margin-top:12px}
+  .sbtn{height:34px;padding:0 14px;border-radius:17px;border:0;background:var(--tint);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .sbtn:hover{background:#e6eef7}
+  .sbtn.pri{background:var(--ink);color:#fff}
+  .sbtn.pri:hover{filter:brightness(1.15)}
+  .sbtn.danger{color:var(--err);background:var(--err-soft)}
+  .link{background:none;border:0;color:var(--brand);cursor:pointer;font-size:13px;padding:0;margin-top:12px;font-weight:600}
   .msg{margin-top:12px;font-size:13px;min-height:18px}
   .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
-  .note{font-size:12px;color:var(--mut);margin-top:18px;line-height:1.6}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
-  .svc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--navy2)}
-  .svc h3{margin:0;font-size:16px;color:var(--navy)}
-  .svc p{margin:0;font-size:13px;color:var(--mut);flex:1}
-  .svc .go{align-self:flex-start;padding:8px 14px;border-radius:7px;border:0;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-  .svc.off{opacity:.55;border-top-color:#cbd5e1}
-  .svc.off .go{background:#94a3b8;cursor:not-allowed}
-  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#e8f0fb;color:var(--navy2);align-self:flex-start;font-weight:600}
-  .svc.off .tag{background:#eef1f5;color:#64748b}
-  .hello{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
-  .hello h2{margin:0;font-size:20px;color:var(--navy)}
-  .hello span{font-size:13px;color:var(--mut)}
+  .note{font-size:12px;color:var(--mute);margin-top:18px;line-height:1.7}
+
+  /* 업무 사이트 카드 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+  .svc:hover{border-color:#cddcea;box-shadow:0 6px 20px rgba(15,36,56,.07)}
+  .svc .hd{display:flex;align-items:center;gap:10px}
+  .svc .ico{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+  .svc h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  .svc p{margin:0;font-size:13px;color:var(--mute);flex:1;line-height:1.55}
+  .svc .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:600;white-space:nowrap}
+  .tag.ext{background:var(--tint);color:var(--mute)}
+  .tag.auto{background:var(--brand-soft);color:var(--brand)}
+  .svc .go{height:34px;padding:0 16px;border-radius:17px;border:0;background:var(--brand);color:#fff;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .svc .go:hover{filter:brightness(.94)}
+  .svc.off{background:#fafcfe}
+  .svc.off .ico{background:#eef2f6;color:#9aacbe}
+  .svc.off h3{color:#6f8193}
+  .svc.off .tag{background:#eef2f6;color:#7f91a3}
+  .svc.off .go{background:#e6ecf2;color:#8a9bad;cursor:not-allowed}
+
   /* 계정 관리 */
-  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0 12px}
-  .bar input,.bar select{width:auto}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  .bar input,.bar select{width:auto;height:36px;border-radius:18px}
   .bar .grow{flex:1;min-width:200px}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
-  th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:10px 12px;white-space:nowrap}
-  td{border-top:1px solid var(--line);padding:9px 12px;vertical-align:middle}
-  tr.off td{color:#94a3b8}
-  .b{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;margin:1px 2px 1px 0;font-weight:600;white-space:nowrap}
-  .b.admin{background:#1d4370;color:#fff} .b.member{background:#e8f0fb;color:#1d4370} .b.none{background:#f1f5f9;color:#64748b}
-  .b.on{background:#e7f6ee;color:#0f7a45} .b.stop{background:#fdecec;color:#c62828}
-  .b.s{background:#eef2ff;color:#3730a3}
+  .tw{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+  th{background:#fff;color:var(--ink);text-align:left;font-weight:700;padding:9px 12px;white-space:nowrap;border-bottom:1.5px solid var(--ink)}
+  td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:middle}
+  td:nth-child(-n+3){white-space:nowrap}
+  tbody tr:hover td{background:#f7fafd}
+  tr.off td{color:#9aacbe}
+  .b{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;margin:1px 2px 1px 0;font-weight:600;white-space:nowrap}
+  .b.admin{background:var(--ink);color:#fff} .b.member{background:var(--brand-soft);color:var(--brand)} .b.none{background:#f1f5f9;color:var(--mute)}
+  .b.on{background:var(--ok-soft);color:var(--ok)} .b.stop{background:var(--err-soft);color:var(--err)}
+  .b.s{background:var(--tint);color:var(--ink-2)}
   .acts{display:flex;gap:6px;justify-content:flex-end}
-  .muted{color:var(--mut)}
-  dialog{border:0;border-radius:14px;padding:0;width:min(460px,92vw);box-shadow:0 20px 60px rgba(15,42,74,.25)}
-  dialog::backdrop{background:rgba(15,42,74,.35)}
-  .dlg{padding:24px}
-  .dlg h3{margin:0 0 14px;color:var(--navy)}
+  .muted{color:var(--mute)}
+  dialog{border:0;border-radius:24px;padding:0;width:min(460px,92vw);box-shadow:0 20px 60px rgba(15,36,56,.22)}
+  dialog::backdrop{background:rgba(15,36,56,.32)}
+  .dlg{padding:24px 24px 20px}
+  .dlg h3{margin:0 0 16px;font-size:19px;font-weight:800;letter-spacing:-.02em}
   .row{margin-bottom:12px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .chk{display:flex;gap:8px;align-items:center;font-weight:500}
-  .chk input{width:auto}
+  .chk{display:flex;gap:8px;align-items:center;font-weight:500;height:42px}
+  .chk input{width:18px;height:18px;accent-color:var(--brand)}
   .dlg .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-  [hidden]{display:none!important}
+
+  /* 좁은 화면 */
+  @media (max-width:1040px){
+    body.in{grid-template-columns:64px minmax(0,1fr)}
+    .side .brand .lg{width:34px;height:34px;background-image:var(--logo-mark);background-position:center}
+    .side .brand span,.nav .nl,.me>div{display:none}
+    .nav button{justify-content:center;padding:0}
+    .me{flex-direction:column;padding:0}
+  }
+  @media (max-width:640px){
+    body.in{display:block;padding:12px}
+    body.in .side{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;margin-bottom:12px;padding:0}
+    .side .brand{padding:0}
+    .nav{flex-direction:row;flex:1}
+    .nav button{width:auto;padding:0 12px}.nav .nl{display:inline}
+    .me{margin:0;flex-direction:row}
+    .panel{padding:20px 16px;border-radius:20px;min-height:0}
+    .row2{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>닥터빌 업무 포털</h1>
-  <nav class="tabs" id="tabs" hidden>
-    <button data-tab="home" class="on">업무 사이트</button>
-    <button data-tab="accounts" id="tabAccounts" hidden>계정 관리</button>
+<aside class="side" id="side">
+  <div class="brand sb"><i class="lg" role="img" aria-label="Dr.Ville"></i><span>업무 포털</span></div>
+  <nav class="nav" id="tabs" hidden>
+    <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="nl">업무 사이트</span></button>
+    <button data-tab="accounts" id="tabAccounts" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.2a5 5 0 0 1 3 4.8"/></svg><span class="nl">계정 관리</span></button>
   </nav>
-  <div class="who" id="who" hidden><span id="whoEmail"></span><span class="role" id="whoRole" hidden>관리자</span><button id="logout">로그아웃</button></div>
-</header>
+  <div class="me" id="who" hidden>
+    <i id="whoInit">?</i>
+    <div><b id="whoName"></b><span><span id="whoEmail"></span><span id="whoRole" hidden> · 관리자</span></span></div>
+    <button class="out" id="logout" title="로그아웃" aria-label="로그아웃"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h4.5v15H14M10 8l-4 4 4 4M6 12h10"/></svg></button>
+  </div>
+</aside>
 <main>
   <!-- 로그인 -->
-  <section class="card login" id="loginView" hidden>
-    <h2>통합 로그인</h2>
+  <section class="login" id="loginView" hidden>
+    <div class="brand"><i class="lg" role="img" aria-label="Dr.Ville"></i></div>
+    <h2>업무 포털 통합 로그인</h2>
     <p>업무 포털 또는 각 업무 사이트에 등록된 이메일로 인증 코드를 받아 로그인합니다. 한 번 로그인하면 포털에서 여는 사이트는 따로 인증하지 않아도 됩니다.</p>
     <form id="emailForm">
       <label for="email">이메일</label>
@@ -104,15 +181,15 @@
   </section>
 
   <!-- 서비스 목록 -->
-  <section id="homeView" hidden>
-    <div class="hello"><h2>업무 사이트</h2><span>권한이 있는 사이트만 열 수 있습니다.</span></div>
+  <section class="panel" id="homeView" hidden>
+    <div class="top"><h2>업무 사이트</h2><div class="sumline" id="sum"></div><p class="sub">포털에 한 번 로그인하면 권한이 있는 사이트는 따로 인증하지 않고 열립니다.</p></div>
     <div class="grid" id="grid"></div>
     <div class="msg" id="homeMsg" role="status"></div>
   </section>
 
   <!-- 계정 관리 (포털 관리자) -->
-  <section id="accountsView" hidden>
-    <div class="hello"><h2>계정 관리</h2><span>포털 계정을 추가·수정합니다. 각 서비스 내부 권한은 해당 서비스 관리 화면에서 관리합니다.</span></div>
+  <section class="panel" id="accountsView" hidden>
+    <div class="top"><h2>계정 관리</h2><p class="sub">포털 계정을 추가·수정합니다. 각 서비스 내부 권한은 해당 서비스 관리 화면에서 관리합니다.</p></div>
     <div class="bar">
       <input class="grow" id="q" type="search" placeholder="이메일·이름·소속 검색">
       <select id="filter">
@@ -124,10 +201,10 @@
       <button class="sbtn" id="reload">새로고침</button>
       <button class="sbtn pri" id="addBtn">+ 계정 추가</button>
     </div>
-    <table>
+    <div class="tw"><table>
       <thead><tr><th>이메일</th><th>이름</th><th>소속</th><th>포털 권한</th><th>상태</th><th>서비스 계정</th><th>최근 수정</th><th></th></tr></thead>
       <tbody id="accRows"><tr><td colspan="8" class="muted">불러오는 중…</td></tr></tbody>
-    </table>
+    </table></div>
     <div class="msg" id="accMsg" role="status"></div>
     <div class="note">
       · 포털 로그인: 포털 계정(사용 중) 또는 대시보드·주간보고·모니터·세미나 관리자·팜빌PM 계정 중 하나가 있으면 가능합니다. 포털 계정을 <b>사용 중지</b>하면 서비스 계정이 있어도 포털 로그인이 막힙니다.<br>
@@ -178,6 +255,7 @@
 
   function showLogin(text) {
     ME = null;
+    document.body.classList.remove('in');
     $('#who').hidden = true; $('#tabs').hidden = true; $('#homeView').hidden = true; $('#accountsView').hidden = true; $('#loginView').hidden = false;
     $('#emailForm').hidden = false; $('#codeForm').hidden = true; $('#email').focus();
     if (text) msg($('#msg'), text, 'err');
@@ -195,7 +273,10 @@
       ME = m;
       var next = nextTarget();
       if (next) { location.replace(next); return; }
+      document.body.classList.add('in');
       $('#loginView').hidden = true; $('#who').hidden = false; $('#tabs').hidden = false;
+      var nm = (m.account && m.account.name) || m.email.split('@')[0];
+      $('#whoName').textContent = nm; $('#whoInit').textContent = nm.slice(0, 1).toUpperCase();
       $('#whoEmail').textContent = m.email;
       var admin = m.role === 'admin';
       $('#whoRole').hidden = !admin; $('#tabAccounts').hidden = !admin;
@@ -209,13 +290,16 @@
 
   // ── 업무 사이트 ──
   function render(svc) {
-    var g = $('#grid'); g.innerHTML = '';
+    var g = $('#grid'), cnt = 0; g.innerHTML = '';
     C.services.forEach(function (s) {
       var has = !!svc[s.svcKey || s.key];
       var on = (s.mode === 'external' || s.mode === 'post' || s.fallback === 'external') ? true : has;
       var el = document.createElement('div');
       el.className = 'svc' + (on ? '' : ' off');
-      el.innerHTML = '<span class="tag"></span><h3></h3><p></p><button class="go"></button>';
+      el.innerHTML = '<div class="hd"><span class="ico"></span><h3></h3></div><p></p><div class="ft"><span class="tag"></span><button class="go"></button></div>';
+      el.querySelector('.ico').textContent = s.name.replace(/[^가-힣A-Za-z]/g, '').slice(0, 1);
+      el.querySelector('.tag').className = 'tag' + (s.mode === 'external' || (s.fallback === 'external' && !has) ? ' ext' : (s.mode === 'open' ? '' : ' auto'));
+      if (on) cnt++;
       el.querySelector('.tag').textContent = s.mode === 'open' ? '포털 로그인 사용자' : s.mode === 'external' ? '외부 모듈 · 별도 로그인' : s.mode === 'post' ? '등록 사용자 자동 로그인' : (s.fallback === 'external' ? (has ? '관리자 자동 로그인' : '별도 로그인') : (on ? '사용 가능' : '권한 없음'));
       el.querySelector('h3').textContent = s.name;
       el.querySelector('p').textContent = s.desc;
@@ -225,6 +309,7 @@
       if (on) b.addEventListener('click', function () { openService(s, b); });
       g.appendChild(el);
     });
+    $('#sum').innerHTML = '<span>열 수 있는 사이트<b>' + cnt + '</b></span><span>전체<b>' + C.services.length + '</b></span>';
   }
 
   // 팝업 차단을 피하려고 창을 먼저 연 뒤 주소를 넣음
