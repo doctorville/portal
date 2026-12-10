@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10 09:12",
+ "generatedAt": "2026-12-10 09:15",
  "tasks": [
   {
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE",
@@ -60,6 +60,19 @@
    "health": "정상",
    "notes": [],
    "output": "자문 요청 4/79건 명단 반영"
+  },
+  {
+   "id": "trig_01AwsMXJMm7BCCK6tYpZ5yxB",
+   "name": "오정인 업무 대시보드 수동 갱신",
+   "schedule": "수동",
+   "enabled": true,
+   "lastRun": "",
+   "lastStatus": "",
+   "nextRun": "",
+   "needsDevice": true,
+   "health": "정상",
+   "notes": [],
+   "output": "필요할 때 지금 실행 — 상단 ⚡ 버튼 안내"
   },
   {
    "id": "trig_01T5gzt7dusegcZYcXgkJLVL",
@@ -1615,7 +1628,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-03 12:52",
     "status": "회신(확인중)",
-    "ageHours": 3839,
+    "ageHours": 3840,
     "parsed": false,
     "persons": null
    },
@@ -1875,7 +1888,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-12 15:51",
     "status": "등록완료",
-    "ageHours": 4338,
+    "ageHours": 4339,
     "parsed": false,
     "persons": null
    },
@@ -1927,7 +1940,7 @@
     "requester": "김*민",
     "replyDate": "2026-06-10 09:35",
     "status": "등록완료(예외있음)",
-    "ageHours": 4392,
+    "ageHours": 4393,
     "parsed": false,
     "persons": null
    },

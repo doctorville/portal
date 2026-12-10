@@ -42,6 +42,11 @@ tbody tr:hover{background:#fafbfd}.scroll{max-height:440px;overflow:auto;border:
 .legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:var(--mute)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters select,.filters input{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}
 .bar{height:8px;background:#e5eaf2;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+
+.hbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.12)}.hbtn2{background:#2563eb;border-color:#2563eb;color:#fff}.hbtn2:hover{background:#1d4ed8}
+.banner{background:#dbeafe;color:#1e3a8a;text-align:center;padding:9px;font-size:13.5px}.banner a{color:#1d4ed8;font-weight:700}
+.runp{position:fixed;inset:0;background:rgba(15,39,71,.45);z-index:20;padding:90px 16px}
 #gate{display:none;max-width:480px;margin:80px auto;text-align:center}#gate a{color:var(--blue)}
 a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underline}
 #advReqRows td,#advPerRows td{white-space:nowrap}
@@ -50,7 +55,17 @@ a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underli
 </head>
 <body>
 <header><div><h1>오정인 업무 대시보드</h1><div class="sub">엠서클 닥터빌 콘텐츠운영팀 · 예약 업무·메일·일정·남도처·심사청구·자문위원 통합 현황</div></div>
-<div class="sub" id="gen"></div></header>
+<div style="text-align:right"><div class="sub" id="gen"></div>
+<div style="margin-top:8px;display:flex;gap:6px;justify-content:flex-end"><button class="hbtn" id="btnReload">↻ 데이터 새로고침</button><button class="hbtn hbtn2" id="btnRun">⚡ 지금 갱신 실행</button></div></div></header>
+<div id="newData" class="banner" style="display:none">새 데이터가 반영되었습니다 (<span id="newAt"></span>) — <a href="#" id="newLoad">새로고침</a></div>
+<div id="runPanel" class="runp" style="display:none"><div class="card" style="max-width:560px;margin:0 auto">
+<h2 style="font-size:15px">지금 갱신 실행 <small>약 5~10분 소요</small></h2>
+<p style="margin:6px 0 10px">Claude의 예약 작업 <b>'오정인 업무 대시보드 수동 갱신'</b>을 실행하면 남도처 관리대장 등록 → 대시보드 갱신이 바로 진행됩니다. (요약 메일은 다시 보내지 않습니다)</p>
+<ol style="margin:0 0 10px 18px;padding:0;line-height:1.8"><li>Claude 앱 → 예약 작업 목록에서 '오정인 업무 대시보드 수동 갱신' → <b>지금 실행</b></li>
+<li>또는 Claude 대화창에 아래 문장을 붙여넣기</li></ol>
+<div style="display:flex;gap:6px"><input id="runText" readonly value="오정인 업무 대시보드 수동 갱신 예약 작업을 지금 실행해줘" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit;font-size:13px"><button class="hbtn hbtn2" id="btnCopy">복사</button></div>
+<p class="note">PC(Chrome)가 꺼져 있으면 남도처 시트 입력만 건너뛰고 대시보드는 갱신됩니다. 실행 후 이 페이지를 열어 두면 새 데이터가 올라올 때 자동으로 알려 드립니다(최대 20분 확인).</p>
+<div style="text-align:right;margin-top:8px"><button class="hbtn" id="btnClose" style="color:var(--navy);border-color:var(--line)">닫기</button> <button class="hbtn hbtn2" id="btnWatch">실행했어요 — 완료 알림 받기</button></div></div></div>
 <nav id="nav"><a href="#overview">개요</a><a href="#tasks">예약 업무</a><a href="#mail">메일 요약</a><a href="#calendar">달력</a><a href="#namdo">남도처</a><a href="#hira">심사청구 콘텐츠</a><a href="#advisor">자문위원</a></nav>
 <div id="gate" class="card"><h2 style="justify-content:center">포털 로그인이 필요합니다</h2><p class="mute">닥터빌 업무 포털에 로그인한 뒤 다시 열어 주세요.</p><p><a id="gateLink" href="../">업무 포털로 이동</a></p></div>
 <main id="app">
@@ -109,7 +124,15 @@ try{var S=window.PortalSession;if(S&&!S.load()){ $('#app').style.display='none';
   $('#gateLink').href=S.PORTAL_URL+'?next='+encodeURIComponent(location.href);return;}}catch(e){}
 fetch('data.json?_='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(e){$('#app').innerHTML='<div class="card">데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'});
 
-function render(D){
+var CUR='',WATCH=0;
+function poll(){fetch('data.json?_='+Date.now()).then(function(r){return r.json()}).then(function(n){if(CUR&&n.generatedAt!==CUR){$('#newAt').textContent=n.generatedAt;$('#newData').style.display='block';WATCH=0;$('#btnRun').textContent='⚡ 지금 갱신 실행'}}).catch(function(){})}
+setInterval(function(){if(WATCH){poll();if(Date.now()>WATCH){WATCH=0;$('#btnRun').textContent='⚡ 지금 갱신 실행'}}},60000);
+setInterval(poll,300000);
+$('#btnReload').onclick=function(){location.reload()};$('#newLoad').onclick=function(e){e.preventDefault();location.reload()};
+$('#btnRun').onclick=function(){$('#runPanel').style.display='block'};$('#btnClose').onclick=function(){$('#runPanel').style.display='none'};
+$('#btnCopy').onclick=function(){var t=$('#runText');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}$('#btnCopy').textContent='복사됨'};
+$('#btnWatch').onclick=function(){WATCH=Date.now()+20*60000;$('#runPanel').style.display='none';$('#btnRun').textContent='⏳ 갱신 확인 중…';poll()};
+function render(D){CUR=D.generatedAt;
 $('#gen').textContent='데이터 기준 '+D.generatedAt+' (매일 07:46 갱신)';
 var A=D.advisors,N=D.namdo,M=D.mail,H=D.hira;
 var bad=D.tasks.filter(function(t){return t.health==='주의'||t.health==='실패'}).length;

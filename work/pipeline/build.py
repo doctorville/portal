@@ -110,7 +110,7 @@ def task_rows(triggers, ctx, t):
                      'lastStatus': (lr.get('status') or '').replace('ROUTINE_RUN_STATUS_', ''),
                      'nextRun': nxt.astimezone(KST).strftime('%Y-%m-%d %H:%M') if nxt else '',
                      'needsDevice': tr.get('needs_device', False),
-                     'health': health, 'notes': notes, 'output': chk.get('output', '')})
+                     'health': health, 'notes': notes, 'output': chk.get('output', '') or ('필요할 때 지금 실행 — 상단 ⚡ 버튼 안내' if not cron else '')})
     return rows
 
 # ---------- 메일 요약 ----------

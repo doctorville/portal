@@ -15,6 +15,13 @@
 1. `add_repo`(owner `doctorville`, repo `portal`, access `push`) → 안내대로 `git clone --depth 1` 후 `cd portal`.
 2. `TODAY=$(TZ=Asia/Seoul date +%F)`, `mkdir -p /tmp/wd/raw /tmp/wd/out`, `cp work/data.json /tmp/wd/prev.json`.
 
+
+## 수동 갱신 모드 (예약 작업 '오정인 업무 대시보드 수동 갱신')
+- 일정 없이 '지금 실행'으로 돌리는 실행이다. **요약 메일(A5)은 절대 보내지 않는다** — 하루 1통 규칙 유지.
+- 기본: Part B → Part C. 추가 메시지 "C만" → Part C만. "캘린더 포함" → A3·A4(구글 캘린더 등록)를 Part B 앞에 수행(중복 확인 필수).
+- C2의 mail_latest.json은 기존 최신 요약 메일 기준으로 만든다. C1 triggers.json에는 이 수동 갱신 작업도 넣는다(빌드가 표시).
+- 커밋 메시지: "work-dashboard: manual refresh $TODAY HH:MM".
+
 # Part A. 네이버웍스 미확인 메일 요약 + 구글 캘린더 등록 (평일만 — 토·일은 건너뜀)
 
 ## A1. 메일 수집 (네이버웍스 mail_*)
