@@ -61,6 +61,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff
 .tpl .sw svg{position:absolute;right:2px;bottom:0;height:40px;width:40px}
 .tpl .nm{font-size:11.5px;padding:5px 7px;font-weight:600;line-height:1.3;display:block}
 .tpl[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,107,255,.25)}
+.tpl.ai .sw{background:linear-gradient(120deg,#0F2A5C,#5B30D0 55%,#2CCFC0);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;letter-spacing:.02em}
+.tpl.mine{position:relative}.tpl.mine .del{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:12px;line-height:18px;text-align:center}
+.tpl-sec{grid-column:1/-1;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:4px}
+.aireq{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F3F0FF;border:1px solid #DCD2FA}
 .tpl.auto .sw{background:repeating-linear-gradient(135deg,#EEF2FA 0 8px,#E3E9F6 8px 16px);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:13px}
 
 .drop{border:1.5px dashed #AFC0E0;border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer;background:#FAFBFF}
@@ -159,6 +163,14 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
       <h2><span class="n">2</span>템플릿<span class="opt">아카이브 템플릿 기준</span></h2>
       <div class="tpls" id="tplGrid"></div>
       <div class="hint" id="tplHint"></div>
+      <div class="aireq" id="aiReqBox" hidden>
+        <label class="f" for="inAiReq">AI 추천 요구사항</label>
+        <textarea id="inAiReq" rows="3" maxlength="600" placeholder="예: 연말 분위기의 따뜻한 레드·골드, 신뢰감 있게. 제약사 브랜드 컬러 #0050A0 반영"></textarea>
+        <div class="chips" data-target="inAiReq">
+          <button type="button">신뢰감 있는 네이비</button><button type="button">연말·겨울 분위기</button><button type="button">봄·신학기 분위기</button><button type="button">밝고 산뜻한 파스텔</button><button type="button">프리미엄 다크·골드</button><button type="button">광고주 브랜드 컬러 반영</button>
+        </div>
+        <div class="hint">GPT가 요구사항·문구·이미지 요약·고려사항을 읽고 새 템플릿(배색·오브젝트·구성) 시안 3개를 설계합니다. 마음에 드는 템플릿은 저장해 다시 쓸 수 있습니다.</div>
+      </div>
     </section>
 
     <section class="card">
@@ -350,7 +362,10 @@ const TPLS = [
  {id:'cm-green',svc:'*',name:'그린 (운영 A안)',when:'학술·연구·건강 캠페인',bg:lin(100,['#0B6B52',0],['#16A77A',1]),fg:'#FFFFFF',sub:'#D4F3E7',accent:'#B8FFD9',btnBg:'#FFFFFF',btnFg:'#0B6B52',art:'molecule'},
  {id:'cm-light',svc:'*',name:'라이트 (운영 C안)',when:'제품·브랜드존, 밝은 톤',bg:sol('#EEF4FF'),fg:'#0F1E3D',sub:'#45506A',accent:'#2F6BFF',btnBg:'#173F84',btnFg:'#FFFFFF',art:'molecule'}
 ];
-const tplById=id=>TPLS.find(t=>t.id===id);
+// 저장한 AI 추천 템플릿 (브라우저별 보관)
+let MYTPL=[];try{MYTPL=(JSON.parse(localStorage.getItem('bannerStudio.myTpl')||'[]')||[]).filter(t=>t&&t.id&&t.bg&&Array.isArray(t.bg.stops))}catch(e){}
+function saveMyTpl(){try{localStorage.setItem('bannerStudio.myTpl',JSON.stringify(MYTPL))}catch(e){}}
+const tplById=id=>TPLS.find(t=>t.id===id)||MYTPL.find(t=>t.id===id);
 
 /* ---- 모티프 SVG (아카이브 재현 샘플의 단순 대체 오브젝트) ---- */
 const ART = {
@@ -389,10 +404,10 @@ function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 /* ===================== 상태 ===================== */
-const S={svc:'dv',slotId:'dv-mainB',tplId:'auto',texts:{...DEF_TEXT},imgPrompt:'',focus:'',img:null,variants:[],cur:0,sel:null,hist:[],guides:true,round:true,zoom:'fit'};
+const S={svc:'dv',slotId:'dv-mainB',tplId:'auto',texts:{...DEF_TEXT},imgPrompt:'',focus:'',aiReq:'',img:null,variants:[],cur:0,sel:null,hist:[],guides:true,round:true,zoom:'fit'};
 const saved=lsGet('bannerStudio.v1');
-if(saved){Object.assign(S,{svc:saved.svc||'dv',slotId:saved.slotId||S.slotId,tplId:saved.tplId||'auto',texts:{...DEF_TEXT,...(saved.texts||{})},imgPrompt:saved.imgPrompt||'',focus:saved.focus||''});}
-function persist(){lsSet('bannerStudio.v1',{svc:S.svc,slotId:S.slotId,tplId:S.tplId,texts:S.texts,imgPrompt:S.imgPrompt,focus:S.focus})}
+if(saved){Object.assign(S,{svc:saved.svc||'dv',slotId:saved.slotId||S.slotId,tplId:saved.tplId||'auto',texts:{...DEF_TEXT,...(saved.texts||{})},imgPrompt:saved.imgPrompt||'',focus:saved.focus||'',aiReq:saved.aiReq||''});}
+function persist(){lsSet('bannerStudio.v1',{svc:S.svc,slotId:S.slotId,tplId:S.tplId,texts:S.texts,imgPrompt:S.imgPrompt,focus:S.focus,aiReq:S.aiReq})}
 const slot=()=>SLOTS.find(s=>s.id===S.slotId)||SLOTS[0];
 const cur=()=>S.variants[S.cur]||null;
 
@@ -890,9 +905,12 @@ function renderThumbs(quick){
   [...el.children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===S.cur);const c=b.querySelector('canvas');const w=Math.min(440,sl.w),s=w/sl.w;c.width=Math.round(sl.w*s*1.5);c.height=Math.round(sl.h*s*1.5);const x=c.getContext('2d');x.setTransform(s*1.5,0,0,s*1.5,0,0);drawDesign(x,S.variants[i],sl,{round:S.round})});
   [...vt.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.cur));
   const d=cur();const cp=$('#concept');
-  if(d&&(d.concept||(d.why&&d.why.length))){cp.hidden=false;cp.innerHTML=`<b>시안 ${esc(d.label||String.fromCharCode(65+S.cur))}</b> · ${esc(d.concept||'')}${d.why&&d.why.length?`<ul>${d.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}`}else cp.hidden=true;
+  const aiT=d&&d.gen&&d.gen.tpl&&d.gen.tpl.ai?d.gen.tpl:null,saved=aiT&&MYTPL.some(t=>t.id===aiT.id);
+  if(d&&(d.concept||(d.why&&d.why.length)||aiT)){cp.hidden=false;cp.innerHTML=`<div class="row" style="justify-content:space-between"><span><b>시안 ${esc(d.label||String.fromCharCode(65+S.cur))}</b> · ${esc(d.concept||'')}</span>${aiT?`<button type="button" class="btn ghost sm" id="saveAiTpl" ${saved?'disabled':''}>${saved?'저장된 템플릿':'이 AI 템플릿 저장'}</button>`:''}</div>${aiT?`<div class="small">${esc(aiT.name)} — ${esc(aiT.when)}</div>`:''}${d.why&&d.why.length?`<ul>${d.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}`}else cp.hidden=true;
 }
 function pickVariant(i){S.cur=i;S.sel=null;requestRender();renderSide(true);renderThumbs()}
+$('#concept').addEventListener('click',e=>{if(e.target.id!=='saveAiTpl')return;const d=cur(),t=d&&d.gen&&d.gen.tpl;if(!t||!t.ai)return;
+  if(!MYTPL.some(x=>x.id===t.id)){MYTPL.unshift(clone(t));MYTPL=MYTPL.slice(0,12);saveMyTpl()}renderTpls();renderThumbs();status(`'${t.short||t.name}' 템플릿을 저장했습니다. 템플릿 목록 '내 AI 템플릿'에서 다시 쓸 수 있습니다(이 브라우저에 보관).`,false,true)});
 $('#thumbs').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)pickVariant(+b.dataset.i)});
 $('#vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickVariant(+b.dataset.i)});
 
@@ -993,9 +1011,10 @@ function parseIntent(focus,imgPrompt){
 function ruleVariants(){
   const sl=slot(),R=rulesFor(sl),T=S.texts,txt=T.title+' '+T.body+' '+S.focus;
   const it=parseIntent(S.focus,S.imgPrompt);
-  let base=S.tplId!=='auto'?S.tplId:recommendTpl(txt,S.svc);
-  if(it.tone==='dark'&&S.tplId==='auto') base=S.svc==='dv'?'dv5':'pv5';
-  if(it.tone==='light'&&S.tplId==='auto') base=S.svc==='dv'?'dv6':'cm-light';
+  const picked=S.tplId!=='auto'&&S.tplId!=='ai'&&tplById(S.tplId);
+  let base=picked?S.tplId:recommendTpl(txt,S.svc);
+  if(it.tone==='dark'&&!picked) base=S.svc==='dv'?'dv5':'pv5';
+  if(it.tone==='light'&&!picked) base=S.svc==='dv'?'dv6':'cm-light';
   const ts=Math.round(R.ts*(it.titleBoost||1));
   const common={titleSize:ts,padMul:it.padMul,showBtn:it.showBtn,imgScale:it.imgScale,imgRound:it.imgRound};
   const hasImg=!!S.img,place=it.imgPlace||'right';
@@ -1015,7 +1034,7 @@ function ruleVariants(){
     v.push({...common,label:'C',tplId:it.tone==='light'?'cm-light':alt,tpl:toneA&&it.tone!=='light'?imageTemplate(an,true):null,imgPlace:pC,
       concept:pC==='bg'?'이미지 배경 + 가독성 그라디언트':pC===place?'다크 톤 대안':(R.cls==='box'&&pC==='left'?'이미지 상단 배치형':pC==='left'?'이미지 왼쪽 배치형':'이미지 오른쪽 배치형'),why:['다른 구도·톤 비교용',...it.why]});
   } else {
-    const b2=S.tplId!=='auto'?base:(base===S.svc+'4'?(S.svc==='dv'?'dv3':'pv4'):S.svc+'4');
+    const b2=picked?base:(base===S.svc+'4'?(S.svc==='dv'?'dv3':'pv4'):S.svc+'4');
     v.push({...common,label:'B',tplId:b2,showBtn:R.cls==='strip'?!!T.btn:(it.showBtn!=null?it.showBtn:R.btn),showTag:true,titleSize:Math.round(ts*1.08),concept:`${(tplById(b2)||{}).name} · ${R.cls==='strip'&&T.btn?'오른쪽 버튼':'타이틀 강조'}형`,why:[R.cls==='strip'&&T.btn?'띠배너 오른쪽에 버튼을 붙여 클릭 유도':'타이틀을 권장 범위 안에서 키워 주목도 강화',...it.why]});
     const c3=it.tone==='light'?'cm-light':(base.startsWith('cm')?(S.svc+'4'):(it.tone==='dark'?alt:'cm-navy'));
     v.push({...common,label:'C',tplId:c3,concept:`대안 톤 — ${(tplById(c3)||{}).name}`,why:['톤 비교용 대안 템플릿',...it.why]});
@@ -1042,7 +1061,26 @@ async function aiCall(prompt,signal,onProgress){
       if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){text+=ev.delta.text;onProgress&&onProgress(text.length)}else if(ev.type==='error')throw errC('api_error')}}
   return parseLoose(text);
 }
-const AI_ERR={network:'AI 서버에 연결하지 못했습니다',parse:'AI 응답을 읽지 못했습니다',rate_limited:'요청이 많습니다',portal_login:'업무 포털 로그인이 필요합니다',portal_unavailable:'포털 확인 서버 오류',not_configured:'AI 서버 키 미등록',forbidden_origin:'허용되지 않은 주소',api_error:'AI 서버 오류',bad_request:'요청 형식 오류',cancelled:'중단됨',overloaded:'AI 서버 혼잡'};
+// GPT (Nhost 함수 portal/banner-ai — 서버의 OPENAI_API_KEY 사용, 키는 브라우저로 내려오지 않음)
+const GPT={ready:false,model:''};
+const sleep=(ms,signal)=>new Promise((res,rej)=>{const t=setTimeout(res,ms);signal&&signal.addEventListener('abort',()=>{clearTimeout(t);rej(errC('cancelled'))},{once:true})});
+async function gptCall(brief,signal,onProgress){
+  const P=window.PortalSession;if(!P)throw errC('portal_login');
+  const call=async body=>{let r;try{r=await P.call('banner-ai',body)}catch(x){if(x&&/expired|unauth|login/i.test(String(x.message||x.code||'')))throw errC('portal_login');throw errC('network')}
+    if(signal&&signal.aborted)throw errC('cancelled');
+    if(r.status===401){P.goLogin(location.pathname);throw errC('portal_login')}
+    if(!r.ok&&r.status!==202){const e=errC((r.json&&r.json.code)||'api_error');e.msg=r.json&&r.json.error;throw e}
+    return r;};
+  let r=await call({action:'start',brief});const ticket=r.json&&r.json.ticket;if(!ticket)throw errC('api_error');
+  const t0=Date.now();
+  for(let k=0;k<80;k++){
+    await sleep(k<2?1500:2500,signal);onProgress&&onProgress(Math.round((Date.now()-t0)/1000));
+    r=await call({action:'poll',ticket});
+    if(r.status===200)return r.json;
+  }
+  throw errC('timeout');
+}
+const AI_ERR={timeout:'응답 시간 초과',expired:'작업 만료',forbidden:'포털 사용 권한 없음',server:'서버 오류',network:'AI 서버에 연결하지 못했습니다',parse:'AI 응답을 읽지 못했습니다',rate_limited:'요청이 많습니다',portal_login:'업무 포털 로그인이 필요합니다',portal_unavailable:'포털 확인 서버 오류',not_configured:'AI 서버 키 미등록',forbidden_origin:'허용되지 않은 주소',api_error:'AI 서버 오류',bad_request:'요청 형식 오류',cancelled:'중단됨',overloaded:'AI 서버 혼잡'};
 function aiPrompt(){
   const sl=slot(),R=rulesFor(sl),T=S.texts;
   const tpls=TPLS.filter(t=>t.svc===sl.svc||t.svc==='*').map(t=>`- ${t.id}: ${t.name} — ${t.when}. 배경 ${t.bg.stops.map(s=>s[0]).join('→')}, 글자 ${t.fg}, 강조 ${t.accent}, 버튼 ${t.btnBg}/${t.btnFg}, 오브젝트 ${ART_NAMES[t.art]}`).join('\n');
@@ -1065,6 +1103,9 @@ ${tpls}
 [추가 이미지] ${im}
 [이미지 사용 요청] ${S.imgPrompt||'(없음)'}
 [중점 고려사항] ${S.focus||'(없음)'}
+[AI 추천 요구사항] ${S.aiReq||'(없음)'}
+[시안 방향] ${S.tplId==='ai'?"3개 모두 template \"ai\" — AI 추천 요구사항을 해석해 aiTemplate(배경·글자·강조·버튼 색, 오브젝트)을 새로 설계하고, 세 시안은 서로 다른 톤으로":S.tplId==='auto'?'기존 템플릿 또는 "ai"(새 AI 추천 템플릿) 중 문구에 맞는 것을 고르되 최소 1개는 "ai"':'최소 1개는 선택된 템플릿, 최소 1개는 "ai"(새 AI 추천 템플릿)'}
+[오브젝트 목록] ${Object.keys(ART).map(k=>k+'('+ART_NAMES[k]+')').join(', ')}
 
 지켜야 할 것:
 - 문구 글자는 바꾸지 마세요. titleBreak는 타이틀 원문(중괄호 제외)과 같은 글자에 줄바꿈(\\n)만 넣은 것이어야 합니다. 필요 없으면 빈 문자열.
@@ -1075,7 +1116,7 @@ ${tpls}
 - 이미지 사용 요청과 중점 고려사항을 시안마다 어떻게 반영했는지 why에 짧게 적으세요.
 
 JSON만 출력하세요:
-{"variants":[{"label":"A","concept":"한 줄 콘셉트(30자 이내)","template":"템플릿 id 또는 image","imagePlacement":"right","imageScale":1,"imageRound":false,"showArt":true,"showButton":${R.btn},"showBody":true,"showTag":${!!T.tag},"titleSize":${R.ts},"titleBreak":"","highlight":"","colors":{"bg":["#RRGGBB","#RRGGBB"],"angle":110,"title":"#RRGGBB","accent":"#RRGGBB","body":"#RRGGBB","btnBg":"#RRGGBB","btnFg":"#RRGGBB"},"why":["반영 내용"]}]}`;
+{"variants":[{"label":"A","concept":"한 줄 콘셉트(30자 이내)","template":"ai 또는 템플릿 id 또는 image","aiTemplate":{"name":"템플릿 이름","mood":"톤앤매너","bgType":"linear","bg":["#RRGGBB","#RRGGBB"],"angle":110,"title":"#RRGGBB","accent":"#RRGGBB","body":"#RRGGBB","btnBg":"#RRGGBB","btnFg":"#RRGGBB","art":"오브젝트 목록의 키"},"imagePlacement":"right","imageScale":1,"imageRound":false,"showArt":true,"showButton":${R.btn},"showBody":true,"showTag":${!!T.tag},"titleSize":${R.ts},"titleBreak":"","highlight":"","colors":{"bg":["#RRGGBB","#RRGGBB"],"angle":110,"title":"#RRGGBB","accent":"#RRGGBB","body":"#RRGGBB","btnBg":"#RRGGBB","btnFg":"#RRGGBB"},"why":["반영 내용"]}]}`;
 }
 // 원문(강조 표시 포함)은 그대로 두고 AI가 제안한 줄바꿈 위치만 반영
 function applyBreak(orig,brk){
@@ -1090,10 +1131,25 @@ function applyBreak(orig,brk){
     out+=ch;k++}
   return out.replace(/\{\n/g,'\n{');
 }
+// GPT가 설계한 템플릿 → 내부 템플릿 (색 검증·대비 보정)
+function makeAiTpl(a,i){
+  if(!a||typeof a!=='object')return null;
+  const bgs=(Array.isArray(a.bg)?a.bg:[]).filter(isHex).map(h=>h.toUpperCase()).slice(0,3);if(!bgs.length)return null;
+  const type=['solid','linear','radial'].includes(a.bgType)?a.bgType:(bgs.length>1?'linear':'solid');
+  const bg=type==='solid'||bgs.length<2?sol(bgs[0]):type==='radial'?{type:'radial',cx:.8,cy:.6,r:1,stops:bgs.map((h,j)=>[h,j/(bgs.length-1)*.85])}:lin(clamp(Math.round(+a.angle||110),0,360),...bgs.map((h,j)=>[h,j/(bgs.length-1)]));
+  const mid=bgs.length>1?mix(bgs[0],bgs[bgs.length-1],.5):bgs[0],M=hexRgb(mid),dark=isDark(mid);
+  const fix=(c,need,alt)=>isHex(c)&&contrast(hexRgb(c),M)>=need?c.toUpperCase():alt;
+  const fg=fix(a.title,3,dark?'#FFFFFF':'#14213D');
+  const btnBg=isHex(a.btnBg)?a.btnBg.toUpperCase():(dark?'#FFFFFF':'#173F84');
+  const btnFg=isHex(a.btnFg)&&contrast(hexRgb(a.btnFg),hexRgb(btnBg))>=3?a.btnFg.toUpperCase():(isDark(btnBg)?'#FFFFFF':'#14213D');
+  const name=String(a.name||'AI 템플릿').slice(0,16);
+  return {id:'ai-'+Date.now().toString(36)+i,svc:'*',ai:true,name:'AI 추천 · '+name,short:name,when:String(a.mood||'AI 추천 템플릿').slice(0,60),bg,fg,sub:fix(a.body,4.5,dark?mix(fg,mid,.18):mix('#14213D',mid,.25)),accent:fix(a.accent,3,fg),btnBg,btnFg,art:ART[a.art]?a.art:'molecule'};
+}
 function aiToOpts(v,i){
   const T=S.texts,o={label:String(v.label||String.fromCharCode(65+i)).slice(0,2),concept:String(v.concept||'').slice(0,60),why:(Array.isArray(v.why)?v.why:[]).map(String).slice(0,5)};
   const id=String(v.template||'');
-  if(id==='image'&&S.img){o.tpl=imageTemplate(S.img.an,false)}else o.tplId=tplById(id)&&(tplById(id).svc===S.svc||tplById(id).svc==='*')?id:recommendTpl(T.title+' '+T.body,S.svc);
+  const aiT=(id==='ai'||(!tplById(id)&&id!=='image'))?makeAiTpl(v.aiTemplate,i):null;
+  if(aiT){o.tpl=aiT}else if(id==='image'&&S.img){o.tpl=imageTemplate(S.img.an,false)}else o.tplId=tplById(id)&&(tplById(id).svc===S.svc||tplById(id).svc==='*')?id:recommendTpl(T.title+' '+T.body,S.svc);
   o.imgPlace=S.img?(['right','left','bg','none'].includes(v.imagePlacement)?v.imagePlacement:'right'):'none';
   if(o.imgPlace==='bg'&&S.img.an.transparent) o.imgPlace='right'; // 투명 배경 이미지는 배경 채우기 대신 오브젝트로
   o.imgScale=clamp(+v.imageScale||1,.6,1.6);o.imgRound=!!v.imageRound;
@@ -1121,12 +1177,17 @@ async function generate(){
   const sl=slot();const btn=$('#genBtn');
   if(genCtl){genCtl.abort();return}
   let opts=null,engine='규칙 기반';
-  if($('#useAI').checked&&aiReady()){
-    genCtl=new AbortController();btn.textContent='생성 중지';status('AI가 지면 규격과 고려사항을 해석하고 있습니다…');
-    try{const j=await aiCall(aiPrompt(),genCtl.signal,n=>status(`AI가 시안을 설계하고 있습니다… (${n.toLocaleString()}자 수신)`));
-      const vs=(j&&Array.isArray(j.variants)?j.variants:[]).slice(0,3);if(!vs.length)throw errC('parse');opts=vs.map(aiToOpts);engine='AI'}
+  const wantAI=$('#useAI').checked||S.tplId==='ai';
+  const useGPT=wantAI&&GPT.ready,useClaude=wantAI&&!useGPT&&aiReady();
+  if(S.tplId==='ai'&&!useGPT&&!useClaude) status('AI 추천 템플릿은 업무 포털 배포본에서 GPT가 연결되어 있을 때 쓸 수 있습니다 — 규칙 기반으로 생성했습니다.',true);
+  if(useGPT||useClaude){
+    genCtl=new AbortController();btn.textContent='생성 중지';
+    const who=useGPT?'GPT':'AI';status(`${who}가 ${S.tplId==='ai'?'AI 추천 요구사항을 읽고 템플릿을':'지면 규격과 고려사항을 해석해 시안을'} 설계하고 있습니다…`);
+    try{const j=useGPT?await gptCall(aiPrompt(),genCtl.signal,sec=>status(`GPT가 ${S.tplId==='ai'?'AI 추천 템플릿':'시안'}을 설계하고 있습니다… (${sec}초)`))
+                      :await aiCall(aiPrompt(),genCtl.signal,n=>status(`AI가 시안을 설계하고 있습니다… (${n.toLocaleString()}자 수신)`));
+      const vs=(j&&Array.isArray(j.variants)?j.variants:[]).slice(0,3);if(!vs.length)throw errC('parse');opts=vs.map(aiToOpts);engine=useGPT?'GPT':'AI'}
     catch(e){if(e.code==='cancelled'){status('생성을 멈췄습니다.',true);genCtl=null;btn.textContent='시안 생성';return}
-      status(`AI 생성 실패(${AI_ERR[e.code]||e.code}) — 규칙 기반으로 생성했습니다.`,true)}
+      status(`${who} 생성 실패(${AI_ERR[e.code]||e.msg||e.code}) — 규칙 기반으로 생성했습니다.`,true)}
     genCtl=null;btn.textContent='시안 생성';
   }
   if(!opts) opts=ruleVariants();
@@ -1135,7 +1196,7 @@ async function generate(){
   await Promise.all(S.variants.map(ensureFonts));await document.fonts.ready;
   S.variants=opts.map(o=>buildDesign(sl,o));
   requestRender();renderSide(true);renderThumbs();
-  if(engine==='AI'||!$('#status').classList.contains('err')) status(`${engine}으로 시안 ${S.variants.length}개를 만들었습니다. 캔버스에서 바로 수정할 수 있습니다.`,false,true);
+  if(engine==='AI'||!$('#status').classList.contains('err')) status(`${engine}${engine==='규칙 기반'?'으로':'로'} 시안 ${S.variants.length}개를 만들었습니다. 캔버스에서 바로 수정할 수 있습니다.`,false,true);
 }
 $('#genBtn').onclick=generate;
 
@@ -1170,19 +1231,26 @@ function renderSpec(){
 function renderTpls(){
   const list=TPLS.filter(t=>t.svc===S.svc||t.svc==='*');
   const bgCss=b=>b.type==='solid'?b.stops[0][0]:b.type==='radial'?`radial-gradient(circle at ${b.cx*100}% ${b.cy*100}%,${b.stops.map(s=>s[0]+' '+s[1]*100+'%').join(',')})`:`linear-gradient(${b.angle}deg,${b.stops.map(s=>s[0]+' '+s[1]*100+'%').join(',')})`;
+  const tile=(t,mine)=>`<button type="button" class="tpl${mine?' mine':''}" data-t="${t.id}" aria-pressed="${S.tplId===t.id}" title="${esc(t.when)}"><div class="sw" style="background:${bgCss(t.bg)}">${artSvgInline(t.art)}</div><span class="nm">${esc(mine?t.short||t.name:t.name)}</span>${mine?`<span class="del" data-del="${t.id}" role="button" aria-label="${esc(t.name)} 삭제" title="삭제">×</span>`:''}</button>`;
   $('#tplGrid').innerHTML=`<button type="button" class="tpl auto" data-t="auto" aria-pressed="${S.tplId==='auto'}"><div class="sw">AUTO</div><span class="nm">자동 추천</span></button>`+
-    list.map(t=>`<button type="button" class="tpl" data-t="${t.id}" aria-pressed="${S.tplId===t.id}" title="${esc(t.when)}"><div class="sw" style="background:${bgCss(t.bg)}">${artSvgInline(t.art)}</div><span class="nm">${esc(t.name)}</span></button>`).join('');
-  const t=tplById(S.tplId);$('#tplHint').textContent=t?`${t.name}: ${t.when}`:'문구·고려사항을 보고 템플릿을 고릅니다.';
+    `<button type="button" class="tpl ai" data-t="ai" aria-pressed="${S.tplId==='ai'}" title="GPT가 요구사항을 읽고 새 템플릿을 설계"><div class="sw">✦ AI</div><span class="nm">AI 추천 (GPT)</span></button>`+
+    list.map(t=>tile(t,false)).join('')+(MYTPL.length?`<div class="tpl-sec">내 AI 템플릿</div>`+MYTPL.map(t=>tile(t,true)).join(''):'');
+  const t=tplById(S.tplId);
+  $('#tplHint').textContent=S.tplId==='ai'?'AI 추천: GPT가 아래 요구사항으로 새 템플릿 3개를 설계합니다.':t?`${t.name}: ${t.when}`:'문구·고려사항을 보고 템플릿을 고릅니다.';
+  $('#aiReqBox').hidden=S.tplId!=='ai';
 }
-$('#tplGrid').addEventListener('click',e=>{const b=e.target.closest('.tpl');if(!b)return;S.tplId=b.dataset.t;persist();renderTpls();
+$('#tplGrid').addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]');if(del){e.stopPropagation();const id=del.dataset.del;MYTPL=MYTPL.filter(t=>t.id!==id);saveMyTpl();if(S.tplId===id)S.tplId='auto';persist();renderTpls();return}
+  const b=e.target.closest('.tpl');if(!b)return;S.tplId=b.dataset.t;persist();renderTpls();
+  if(S.tplId==='ai'){status(GPT.ready?'AI 추천 요구사항을 적고 시안 생성을 누르세요.':'AI 추천은 업무 포털 배포본에서 GPT가 연결되어 있을 때 동작합니다.',!GPT.ready);$('#inAiReq').focus();return}
   const d=cur();if(d&&S.tplId!=='auto'){pushHist();const o={...d.gen,tplId:S.tplId};delete o.tpl;delete o.bg;o.colors={};const nd=buildDesign(slot(),o);nd.label=d.label;nd.concept=(tplById(S.tplId)||{}).name+' 템플릿 적용';nd.why=d.why;S.variants[S.cur]=nd;requestRender();renderSide(true);renderThumbs()}});
 $('#slotSel').onchange=e=>{S.slotId=e.target.value;persist();renderSpec();rebuildAll()};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
   if(S.svc===b.dataset.svc)return;S.svc=b.dataset.svc;
   const sameSize=SLOTS.find(s=>s.svc===S.svc&&s.w===slot().w&&s.h===slot().h);
   S.slotId=(sameSize||SLOTS.find(s=>s.svc===S.svc)).id;
-  if(S.tplId!=='auto'&&!(tplById(S.tplId).svc==='*')) S.tplId=S.tplId.replace(/^(dv|pv)/,S.svc);
-  if(!tplById(S.tplId)) S.tplId='auto';
+  if(tplById(S.tplId)&&tplById(S.tplId).svc!=='*') S.tplId=S.tplId.replace(/^(dv|pv)/,S.svc);
+  if(!tplById(S.tplId)&&S.tplId!=='ai') S.tplId='auto';
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   S.variants=[];S.sel=null;persist();syncAll();status(`${SVC[S.svc].name} 지면으로 바꿨습니다. 시안을 다시 생성하세요.`);
 });
@@ -1190,12 +1258,13 @@ const IN={inCampaign:'campaign',inTitle:'title',inBody:'body',inBtn:'btn',inTag:
 Object.entries(IN).forEach(([id,k])=>{$('#'+id).addEventListener('input',e=>{S.texts[k]=e.target.value;persist();if(k!=='campaign'){syncTextAll(k,e.target.value);if(k==='title'||k==='tag'||k==='body'){clearTimeout(window.__rb);window.__rb=setTimeout(()=>rebuildAll(true,true),500)}}requestRender();renderSide(false);renderFname()})});
 $('#inImgPrompt').addEventListener('input',e=>{S.imgPrompt=e.target.value;persist()});
 $('#inFocus').addEventListener('input',e=>{S.focus=e.target.value;persist()});
+$('#inAiReq').addEventListener('input',e=>{S.aiReq=e.target.value;persist()});
 document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ta=$('#'+c.dataset.target);
   ta.value=(ta.value.trim()?ta.value.trim()+', ':'')+b.textContent;ta.dispatchEvent(new Event('input'))}));
 function syncInputs(){Object.entries(IN).forEach(([id,k])=>{const el=$('#'+id);if(document.activeElement!==el)el.value=S.texts[k]||''})}
 function syncAll(){
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.svc===S.svc));
-  renderSlotSel();renderSpec();renderTpls();syncInputs();$('#inImgPrompt').value=S.imgPrompt;$('#inFocus').value=S.focus;renderImgBox();
+  renderSlotSel();renderSpec();renderTpls();syncInputs();$('#inImgPrompt').value=S.imgPrompt;$('#inFocus').value=S.focus;$('#inAiReq').value=S.aiReq||'';renderImgBox();
   requestRender();renderSide(true);renderThumbs();
 }
 $('#guides').onchange=e=>{S.guides=e.target.checked;requestRender()};
@@ -1206,6 +1275,11 @@ window.addEventListener('resize',()=>requestRender());
 
 /* 엔진 표시 */
 (function(){const b=$('#engineBadge');
+  if(onPortalHost&&window.PortalSession){
+    window.PortalSession.call('banner-ai',{action:'health'}).then(r=>{if(r.ok&&r.json&&r.json.ready){GPT.ready=true;GPT.model=r.json.model||'';b.innerHTML='<b>●</b> GPT 연결됨'+(GPT.model?` <span style="opacity:.7">(${esc(GPT.model)})</span>`:'');return}throw 0})
+      .catch(()=>{if(!API_BASE){b.textContent='규칙 기반 생성 (GPT 연결 안 됨)';return}
+        fetch(API_BASE+'/health').then(r=>r.json()).then(j=>{b.innerHTML=j&&j.ready?'<b>●</b> AI 연결됨 <span style="opacity:.7">(GPT 연결 안 됨)</span>':'규칙 기반 생성 (AI 연결 안 됨)'}).catch(()=>{b.textContent='규칙 기반 생성 (AI 서버 연결 안 됨)'})});
+    return}
   if(!API_BASE){b.innerHTML='규칙 기반 생성';return}
   if(!onPortalHost){b.innerHTML='규칙 기반 생성 <span style="opacity:.7">(AI는 업무 포털 배포본에서)</span>';$('#useAI').checked=false;$('#useAI').disabled=true;return}
   fetch(API_BASE+'/health').then(r=>r.json()).then(j=>{b.innerHTML=j&&j.ready?'<b>●</b> AI 연결됨':'규칙 기반 생성 (AI 키 미등록)'}).catch(()=>{b.textContent='규칙 기반 생성 (AI 서버 연결 안 됨)'});
