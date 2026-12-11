@@ -164,12 +164,12 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
       <div class="tpls" id="tplGrid"></div>
       <div class="hint" id="tplHint"></div>
       <div class="aireq" id="aiReqBox" hidden>
-        <label class="f" for="inAiReq">AI 추천 요구사항</label>
-        <textarea id="inAiReq" rows="3" maxlength="600" placeholder="예: 연말 분위기의 따뜻한 레드·골드, 신뢰감 있게. 제약사 브랜드 컬러 #0050A0 반영"></textarea>
+        <label class="f" for="inAiReq">배경 구성 요구사항</label>
+        <textarea id="inAiReq" rows="3" maxlength="600" placeholder="예: 눈 내린 겨울 저녁, 따뜻한 조명과 은은한 골드 보케. 신뢰감 있게, 광고주 브랜드 컬러 #0050A0 포인트"></textarea>
         <div class="chips" data-target="inAiReq">
-          <button type="button">신뢰감 있는 네이비</button><button type="button">연말·겨울 분위기</button><button type="button">봄·신학기 분위기</button><button type="button">밝고 산뜻한 파스텔</button><button type="button">프리미엄 다크·골드</button><button type="button">광고주 브랜드 컬러 반영</button>
+          <button type="button">연말·겨울 풍경</button><button type="button">봄·신학기 분위기</button><button type="button">블루 그라디언트 + 분자 구조</button><button type="button">밝은 진료실·약국 분위기</button><button type="button">추상 파스텔 도형</button><button type="button">프리미엄 다크·골드 질감</button><button type="button">광고주 브랜드 컬러 반영</button>
         </div>
-        <div class="hint">GPT가 요구사항·문구·이미지 요약·고려사항을 읽고 새 템플릿(배색·오브젝트·구성) 시안 3개를 설계합니다. 마음에 드는 템플릿은 저장해 다시 쓸 수 있습니다.</div>
+        <div class="hint">GPT가 요구사항·문구·고려사항을 분석해 시안 3개의 배경을 새로 구성하고, OpenAI 이미지 생성으로 배경을 그립니다(시안당 약 20~60초). 문구·버튼은 지면 규격대로 그 위에 올라가며, 배경 이미지에는 글자를 넣지 않습니다.</div>
       </div>
     </section>
 
@@ -609,6 +609,11 @@ function buildDesign(sl,o){
     const [bw,bh]=fitImg(Math.max(24,(right-left)),Math.max(24,(bottom-top)*Math.min(sc,1)));
     img={id:'img',type:'image',name:'추가 이미지',x:right-bw,y:bottom-bh,w:bw,h:bh,opacity:1,radius:o.imgRound?Math.min(bw,bh)/2:0,visible:true};
   }
+  if(o.bgRef&&BG[o.bgRef]){ // AI 배경 이미지 (지면 가득 채움, 위치는 레이어 패널에서 조정)
+    const el=BG[o.bgRef].el,s2=Math.max(W/el.naturalWidth,H/el.naturalHeight),bw=Math.round(el.naturalWidth*s2),bh=Math.round(el.naturalHeight*s2);
+    L.push({id:'bgimg',type:'image',ref:o.bgRef,name:'AI 배경',x:Math.round((W-bw)/2),y:Math.round((H-bh)/2),w:bw,h:bh,opacity:1,radius:0,locked:true,visible:true});
+    const ov=o.overlay||{};if(isHex(ov.color)&&ov.strength>0.02)L.push({id:'bgshade',type:'shade',name:'가독성 그라디언트',color:ov.color,from:clamp(ov.strength,0,.95),to:clamp(ov.strength*.7,0,.95),dir:box?'top':'left',visible:true});
+  }
   if(img&&place==='bg') L.push(img);
   if(shade) L.push(shade);
   if(art) L.push(art);
@@ -655,10 +660,15 @@ function drawLayer(ctx,l,d,W,H){
   if(l.type==='text') drawText(ctx,l);
   else if(l.type==='button'||l.type==='chip') drawPill(ctx,l);
   else if(l.type==='art'){const im=artImg(l.art);if(im.complete&&im.naturalWidth){ctx.globalAlpha=l.opacity??1;ctx.drawImage(im,l.x,l.y,l.w,l.h)}}
-  else if(l.type==='image'&&S.img&&S.img.el){ctx.globalAlpha=l.opacity??1;if(l.radius){roundRect(ctx,l.x,l.y,l.w,l.h,Math.min(l.radius,l.w/2,l.h/2));ctx.clip()}ctx.drawImage(S.img.el,l.x,l.y,l.w,l.h)}
-  else if(l.type==='shade'){const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,rgba(l.color,l.from));g.addColorStop(.45,rgba(l.color,l.to));g.addColorStop(.8,rgba(l.color,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  else if(l.type==='image'&&imgElOf(l)){ctx.globalAlpha=l.opacity??1;if(l.radius){roundRect(ctx,l.x,l.y,l.w,l.h,Math.min(l.radius,l.w/2,l.h/2));ctx.clip()}ctx.drawImage(imgElOf(l),l.x,l.y,l.w,l.h)}
+  else if(l.type==='shade'){const g=l.dir==='top'?ctx.createLinearGradient(0,0,0,H):ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,rgba(l.color,l.from));g.addColorStop(.45,rgba(l.color,l.to));g.addColorStop(.8,rgba(l.color,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   ctx.restore();
 }
+// AI 배경 이미지 보관소 (ref → {el, src})
+const BG={};
+function imgElOf(l){if(l.ref){const b=BG[l.ref];return b&&b.el&&b.el.complete&&b.el.naturalWidth?b.el:null}return S.img&&S.img.el}
+function loadBg(src,ref){ref=ref||('bg'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{BG[ref]={el:im,src};res(ref)};im.onerror=()=>rej(errC('image_error'));im.src=src})}
 function drawDesign(ctx,d,sl,opt={}){
   const W=sl.w,H=sl.h;ctx.save();
   if(opt.round){roundRect(ctx,0,0,W,H,slotRadius(sl));ctx.clip()}
@@ -711,7 +721,7 @@ function drawGuides(c,d,sl,s){
 /* ---- 드래그·리사이즈 ---- */
 let drag=null;
 function toB(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/VIEW.s,y:(e.clientY-r.top)/VIEW.s}}
-function hit(p){const d=cur();if(!d)return null;for(let i=d.layers.length-1;i>=0;i--){const l=d.layers[i];if(!l.visible||l.type==='shade')continue;if((l.type==='text'||l.type==='chip')&&!String(l.text).trim())continue;const b=layerBox(l);if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)return l}return null}
+function hit(p){const d=cur();if(!d)return null;for(let i=d.layers.length-1;i>=0;i--){const l=d.layers[i];if(!l.visible||l.type==='shade'||l.locked)continue;if((l.type==='text'||l.type==='chip')&&!String(l.text).trim())continue;const b=layerBox(l);if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)return l}return null}
 cv.addEventListener('pointerdown',e=>{
   const d=cur();if(!d)return;const p=toB(e);const sl=slot();
   const sel=d.layers.find(x=>x.id===S.sel);
@@ -898,19 +908,23 @@ function renderChecks(){
 function renderThumbs(quick){
   const sl=slot(),el=$('#thumbs'),vt=$('#vtabs');
   if(!S.variants.length){el.innerHTML='';vt.innerHTML='';$('#concept').hidden=true;return}
-  if(!quick||el.children.length!==S.variants.length){
-    el.innerHTML=S.variants.map((d,i)=>`<button type="button" class="thumb" data-i="${i}" aria-pressed="${i===S.cur}"><canvas></canvas><span>시안 ${d.label||String.fromCharCode(65+i)} <small>· ${esc(d.tplName)}</small></span><small>${esc(d.concept||'')}</small></button>`).join('');
+  const sig=S.variants.map(d=>(d.label||'')+(d.gen&&d.gen.bgState||'')+d.tplName).join('|');
+  if(!quick||el.children.length!==S.variants.length||el.dataset.sig!==sig){el.dataset.sig=sig;
+    el.innerHTML=S.variants.map((d,i)=>`<button type="button" class="thumb" data-i="${i}" aria-pressed="${i===S.cur}"><canvas></canvas><span>시안 ${d.label||String.fromCharCode(65+i)} <small>· ${esc(d.tplName)}${d.gen&&d.gen.bgPrompt?(d.gen.bgState==='pending'?' · 배경 생성 중…':d.gen.bgState==='error'?' · 배경 실패':''):''}</small></span><small>${esc(d.concept||'')}</small></button>`).join('');
     vt.innerHTML=S.variants.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.cur}">시안 ${d.label||String.fromCharCode(65+i)}</button>`).join('');
   }
   [...el.children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===S.cur);const c=b.querySelector('canvas');const w=Math.min(440,sl.w),s=w/sl.w;c.width=Math.round(sl.w*s*1.5);c.height=Math.round(sl.h*s*1.5);const x=c.getContext('2d');x.setTransform(s*1.5,0,0,s*1.5,0,0);drawDesign(x,S.variants[i],sl,{round:S.round})});
   [...vt.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.cur));
   const d=cur();const cp=$('#concept');
-  const aiT=d&&d.gen&&d.gen.tpl&&d.gen.tpl.ai?d.gen.tpl:null,saved=aiT&&MYTPL.some(t=>t.id===aiT.id);
-  if(d&&(d.concept||(d.why&&d.why.length)||aiT)){cp.hidden=false;cp.innerHTML=`<div class="row" style="justify-content:space-between"><span><b>시안 ${esc(d.label||String.fromCharCode(65+S.cur))}</b> · ${esc(d.concept||'')}</span>${aiT?`<button type="button" class="btn ghost sm" id="saveAiTpl" ${saved?'disabled':''}>${saved?'저장된 템플릿':'이 AI 템플릿 저장'}</button>`:''}</div>${aiT?`<div class="small">${esc(aiT.name)} — ${esc(aiT.when)}</div>`:''}${d.why&&d.why.length?`<ul>${d.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}`}else cp.hidden=true;
+  const g=d&&d.gen||{},isBg=!!g.bgPrompt,st=g.bgState;
+  const stTxt=isBg?(st==='pending'?'배경 생성 중…':st==='error'?'배경 생성 실패'+(g.bgError?` (${g.bgError})`:''):'AI 배경 적용됨'):'';
+  if(d&&(d.concept||(d.why&&d.why.length)||isBg)){cp.hidden=false;cp.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:wrap"><span><b>시안 ${esc(d.label||String.fromCharCode(65+S.cur))}</b> · ${esc(d.concept||'')}${isBg?` <span class="tag ${st==='done'?'fix':st==='error'?'roll':'ref'}">${esc(stTxt)}</span>`:''}</span>${isBg?`<span class="row"><button type="button" class="btn ghost sm" data-bg="regen" ${st==='pending'?'disabled':''}>배경 다시 생성</button><button type="button" class="btn ghost sm" data-bg="dl" ${st!=='done'?'disabled':''}>배경 이미지 내려받기</button></span>`:''}</div>${d.why&&d.why.length?`<ul>${d.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}${isBg?`<details><summary class="small">배경 프롬프트 보기·수정</summary><textarea id="bgPromptEd" rows="3" style="margin-top:6px">${esc(g.bgPrompt)}</textarea><div class="small">수정 후 '배경 다시 생성'을 누르면 이 프롬프트로 다시 그립니다.</div></details>`:''}`}else cp.hidden=true;
 }
 function pickVariant(i){S.cur=i;S.sel=null;requestRender();renderSide(true);renderThumbs()}
-$('#concept').addEventListener('click',e=>{if(e.target.id!=='saveAiTpl')return;const d=cur(),t=d&&d.gen&&d.gen.tpl;if(!t||!t.ai)return;
-  if(!MYTPL.some(x=>x.id===t.id)){MYTPL.unshift(clone(t));MYTPL=MYTPL.slice(0,12);saveMyTpl()}renderTpls();renderThumbs();status(`'${t.short||t.name}' 템플릿을 저장했습니다. 템플릿 목록 '내 AI 템플릿'에서 다시 쓸 수 있습니다(이 브라우저에 보관).`,false,true)});
+$('#concept').addEventListener('input',e=>{if(e.target.id!=='bgPromptEd')return;const d=cur();if(d&&d.gen)d.gen.bgPrompt=e.target.value.slice(0,1500)});
+$('#concept').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.bg;if(!a)return;const d=cur();if(!d||!d.gen)return;
+  if(a==='regen'){if(!GPT.ready){status('GPT가 연결되어 있을 때 배경을 다시 만들 수 있습니다.',true);return}runBg(d.gen.key,-1);renderThumbs()}
+  if(a==='dl'){const b=BG[d.gen.bgRef];if(!b)return;const x=document.createElement('a');x.href=b.src;x.download=`AI배경_${(S.texts.campaign||'배너').replace(/[^0-9A-Za-z가-힣._-]/g,'')}_${d.label||'A'}안.jpg`;document.body.appendChild(x);x.click();x.remove()}});
 $('#thumbs').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)pickVariant(+b.dataset.i)});
 $('#vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickVariant(+b.dataset.i)});
 
@@ -934,13 +948,14 @@ $('#exp2').onclick=()=>exp([[cur(),S.cur,2]]);
 $('#expBoth').onclick=()=>exp([[cur(),S.cur,1],[cur(),S.cur,2]]);
 $('#expAll').onclick=()=>exp(S.variants.flatMap((d,i)=>[[d,i,1],[d,i,2]]));
 $('#saveJson').onclick=()=>{
-  const data={v:1,svc:S.svc,slotId:S.slotId,tplId:S.tplId,texts:S.texts,imgPrompt:S.imgPrompt,focus:S.focus,img:S.img?{src:S.img.src,name:S.img.name}:null,variants:S.variants,cur:S.cur};
+  const data={v:1,svc:S.svc,slotId:S.slotId,tplId:S.tplId,texts:S.texts,imgPrompt:S.imgPrompt,focus:S.focus,img:S.img?{src:S.img.src,name:S.img.name}:null,aiReq:S.aiReq,bgs:Object.fromEntries(S.variants.map(d=>d.gen&&d.gen.bgRef).filter(r=>r&&BG[r]).map(r=>[r,BG[r].src])),variants:S.variants,cur:S.cur};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`배너작업_${(S.texts.campaign||'배너').replace(/[^0-9A-Za-z가-힣._-]/g,'')}.json`;a.click();
 };
 $('#loadJson').onclick=()=>$('#jsonIn').click();
 $('#jsonIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());
   Object.assign(S,{svc:j.svc,slotId:j.slotId,tplId:j.tplId||'auto',texts:{...DEF_TEXT,...j.texts},imgPrompt:j.imgPrompt||'',focus:j.focus||'',variants:j.variants||[],cur:j.cur||0,sel:null,hist:[]});
   if(j.img&&j.img.src) await setImage(j.img.src,j.img.name,true); else S.img=null;
+  S.aiReq=j.aiReq||S.aiReq;for(const [r,src] of Object.entries(j.bgs||{})){try{await loadBg(src,r)}catch(x){}}
   syncAll();status('작업을 불러왔습니다.',false,true)}catch(x){status('JSON 파일을 읽지 못했습니다.',true)}e.target.value=''};
 
 /* ===================== 추가 이미지 ===================== */
@@ -1080,7 +1095,90 @@ async function gptCall(brief,signal,onProgress){
   }
   throw errC('timeout');
 }
-const AI_ERR={timeout:'응답 시간 초과',expired:'작업 만료',forbidden:'포털 사용 권한 없음',server:'서버 오류',network:'AI 서버에 연결하지 못했습니다',parse:'AI 응답을 읽지 못했습니다',rate_limited:'요청이 많습니다',portal_login:'업무 포털 로그인이 필요합니다',portal_unavailable:'포털 확인 서버 오류',not_configured:'AI 서버 키 미등록',forbidden_origin:'허용되지 않은 주소',api_error:'AI 서버 오류',bad_request:'요청 형식 오류',cancelled:'중단됨',overloaded:'AI 서버 혼잡'};
+function bgLayout(sl){const R=rulesFor(sl);return R.cls==='box'?'top':'left'}
+function bgSize(sl){const r=sl.w/sl.h;return r>=1.3?'1536x1024':r<=.77?'1024x1536':'1024x1024'}
+function bgBrief(){
+  const sl=slot(),R=rulesFor(sl),T=S.texts;
+  const im=S.img?`있음 — ${S.img.w}×${S.img.h}px, 주요 색 ${S.img.an.palette.join(', ')}, ${S.img.an.transparent?'투명 배경 PNG':'불투명'} (배경과 별도로 오른쪽/왼쪽에 올림)`:'없음';
+  return `[지면] ${SVC[sl.svc].name} ${sl.name} · ${sl.w}×${sl.h}px (${CLS_NAME[R.cls]}, 가로:세로 ${(sl.w/sl.h).toFixed(2)}) · 타이틀 ${R.tsMin}~${R.tsMax}px · ${R.lines}줄 이내 · 버튼 ${R.btn?'노출':'기본 미노출'}
+[문구 영역] ${bgLayout(sl)==='top'?'위쪽(타이틀·본문)과 왼쪽 아래(버튼) — 시선을 끄는 소재는 오른쪽 아래':'왼쪽 55% — 시선을 끄는 소재는 오른쪽'}
+[생성 이미지 크기] ${bgSize(sl)} 에서 지면 비율로 가운데를 잘라 씀
+[공통 제작 규칙]
+${COMMON_RULES.map(r=>'- '+r).join('\n')}
+[플랫폼] ${sl.svc==='dv'?'닥터빌 — 의사 회원 대상':'팜빌 — 약사 회원 대상'}
+[문구] (중괄호 {}는 강조 표시)
+- 타이틀: ${JSON.stringify(T.title)}
+- 본문: ${JSON.stringify(T.body||'')}
+- 버튼: ${JSON.stringify(T.btn||'')}
+- 라벨: ${JSON.stringify(T.tag||'')}
+[추가 이미지] ${im}${S.imgPrompt?' / 요청: '+S.imgPrompt:''}
+[배경 구성 요구사항] ${S.aiReq||'(없음 — 문구 성격에 맞게 제안)'}
+[중점 고려사항] ${S.focus||'(없음)'}
+titleSize 는 ${R.tsMin}~${R.tsMax} 정수, imageScale 0.6~1.6, 추가 이미지가 없으면 imagePlacement none.`;
+}
+function bgPlanToOpts(v,i){
+  const base=isHex(v.baseColor)?v.baseColor.toUpperCase():'#1F45B5',M=hexRgb(base),dark=isDark(base);
+  const ovc=isHex(v.overlay)?v.overlay.toUpperCase():base,ovs=clamp(+v.overlayStrength||0,0,.9);
+  const ref=mix(base,ovc,ovs),RF=hexRgb(ref),dk=isDark(ref);
+  const fix=(c,need,alt)=>isHex(c)&&contrast(hexRgb(c),RF)>=need?c.toUpperCase():alt;
+  const fg=fix(v.title,3,dk?'#FFFFFF':'#14213D');
+  const btnBg=isHex(v.btnBg)?v.btnBg.toUpperCase():(dk?'#FFFFFF':'#173F84');
+  const btnFg=isHex(v.btnFg)&&contrast(hexRgb(v.btnFg),hexRgb(btnBg))>=3?v.btnFg.toUpperCase():(isDark(btnBg)?'#FFFFFF':'#14213D');
+  const concept=String(v.concept||'AI 배경').slice(0,40);
+  const tpl={id:'aibg-'+Date.now().toString(36)+i,svc:'*',ai:true,bgAi:true,name:'AI 배경 · '+concept,short:concept,when:String(v.bgConcept||'').slice(0,80),bg:sol(base),fg,sub:fix(v.body,4.5,dk?mix(fg,ref,.18):mix('#14213D',ref,.25)),accent:fix(v.accent,3,fg),btnBg,btnFg,art:'molecule'};
+  const o=aiToOpts({label:v.label,concept:v.concept,why:[v.bgConcept?'배경: '+v.bgConcept:'',...(Array.isArray(v.why)?v.why:[])].filter(Boolean),template:'ai',aiTemplate:null,imagePlacement:v.imagePlacement,imageScale:v.imageScale,imageRound:v.imageRound,showArt:false,showButton:v.showButton,showBody:v.showBody,showTag:v.showTag,titleSize:v.titleSize,titleBreak:v.titleBreak,highlight:v.highlight},i);
+  delete o.tplId;o.tpl=tpl;o.showArt=false;o.colors={};
+  o.bgPrompt=String(v.bgPrompt||v.bgConcept||'').slice(0,1500);o.bgConcept=String(v.bgConcept||'').slice(0,80);
+  o.overlay={color:ovc,strength:ovs};o.key='k'+Date.now().toString(36)+i;o.bgState='pending';
+  return o;
+}
+let GEN_ID=0;
+async function gptImage(prompt,size,layout,signal,onTick){
+  const P=window.PortalSession;if(!P)throw errC('portal_login');
+  const call=async body=>{let r;try{r=await P.call('banner-ai',body)}catch(x){throw errC('network')}
+    if(signal&&signal.aborted)throw errC('cancelled');
+    if(r.status===401){P.goLogin(location.pathname);throw errC('portal_login')}
+    if(!r.ok&&r.status!==202){const e=errC((r.json&&r.json.code)||'image_error');e.msg=r.json&&r.json.error;throw e}return r};
+  let r=await call({action:'start',kind:'image',prompt,size,layout});const ticket=r.json&&r.json.ticket;if(!ticket)throw errC('image_error');
+  const t0=Date.now();
+  for(let k=0;k<70;k++){await sleep(k<3?4000:3000,signal);onTick&&onTick(Math.round((Date.now()-t0)/1000));r=await call({action:'poll',ticket});if(r.status===200&&r.json&&r.json.image)return r.json.image}
+  throw errC('timeout');
+}
+function variantByKey(key){return S.variants.find(d=>d.gen&&d.gen.key===key)}
+// 배경 위 글자 대비 자동 보정 (글자색 → 가독성 그라디언트 순)
+function autoContrast(d){
+  const sl=slot();
+  for(const id of ['title','body']){const l=d.layers.find(x=>x.id===id);if(!l||!l.visible||!String(l.text).trim())continue;
+    const need=(l.size>=24||(l.size>=19&&l.weight>=700))?3:4.5;
+    for(let k=0;k<5;k++){const c=bgSample(d,sl,layerBox(l));if(!c)break;
+      if(contrast(hexRgb(l.color),c)>=need)break;
+      const w=contrast(hexRgb('#FFFFFF'),c),b=contrast(hexRgb('#14213D'),c);
+      if(Math.max(w,b)>=need){l.color=w>=b?'#FFFFFF':'#14213D';if(contrast(hexRgb(l.accent||l.color),c)<3)l.accent=w>=b?'#FFE08A':'#1C5CC8';break}
+      const sh=d.layers.find(x=>x.id==='bgshade');if(!sh){l.color=w>=b?'#FFFFFF':'#14213D';break}
+      sh.color=w>=b?'#0B1530':'#FFFFFF';sh.from=clamp(sh.from+.15,0,.92);sh.to=clamp(sh.to+.15,0,.9);d.gen.overlay={color:sh.color,strength:sh.from};l.color=w>=b?'#FFFFFF':'#14213D'}
+  }
+}
+function attachBg(d,ref){
+  d.gen.bgRef=ref;d.gen.bgState='done';const sl=slot();
+  const nd=buildDesign(sl,{...d.gen});
+  const keep=d.layers.filter(l=>l.id!=='bgimg'&&l.id!=='bgshade');
+  d.layers=[...nd.layers.filter(l=>l.id==='bgimg'||l.id==='bgshade'),...keep];
+  autoContrast(d);
+}
+function bgProgress(){const vs=S.variants.filter(d=>d.gen&&d.gen.bgPrompt);if(!vs.length)return;
+  const done=vs.filter(d=>d.gen.bgState==='done').length,err=vs.filter(d=>d.gen.bgState==='error').length,pend=vs.length-done-err;
+  if(pend)status(`배경 이미지를 그리고 있습니다… (${done}/${vs.length} 완료${err?`, ${err} 실패`:''}) — 먼저 대표색 배경으로 편집할 수 있습니다.`);
+  else if(err)status(`배경 ${done}개 생성, ${err}개 실패 — 실패한 시안은 '배경 다시 생성'을 눌러 주세요.`,true);
+  else status(`GPT가 배경 ${done}개를 새로 구성했습니다. 캔버스에서 문구를 조정하고 내보내세요.`,false,true);}
+async function runBg(key,gid){
+  const d0=variantByKey(key);if(!d0)return;d0.gen.bgState='pending';d0.gen.bgError='';renderThumbs();bgProgress();
+  try{const src=await gptImage(d0.gen.bgPrompt,bgSize(slot()),bgLayout(slot()),null,()=>{});
+    if(gid!==GEN_ID&&gid!==-1)return;const ref=await loadBg(src);const d=variantByKey(key);if(!d)return;
+    attachBg(d,ref);requestRender();renderSide(true);renderThumbs(); }
+  catch(e){const d=variantByKey(key);if(d){d.gen.bgState='error';d.gen.bgError=AI_ERR[e.code]||e.msg||e.code}renderThumbs()}
+  bgProgress();
+}
+const AI_ERR={image_error:'배경 이미지 생성 실패',timeout:'응답 시간 초과',expired:'작업 만료',forbidden:'포털 사용 권한 없음',server:'서버 오류',network:'AI 서버에 연결하지 못했습니다',parse:'AI 응답을 읽지 못했습니다',rate_limited:'요청이 많습니다',portal_login:'업무 포털 로그인이 필요합니다',portal_unavailable:'포털 확인 서버 오류',not_configured:'AI 서버 키 미등록',forbidden_origin:'허용되지 않은 주소',api_error:'AI 서버 오류',bad_request:'요청 형식 오류',cancelled:'중단됨',overloaded:'AI 서버 혼잡'};
 function aiPrompt(){
   const sl=slot(),R=rulesFor(sl),T=S.texts;
   const tpls=TPLS.filter(t=>t.svc===sl.svc||t.svc==='*').map(t=>`- ${t.id}: ${t.name} — ${t.when}. 배경 ${t.bg.stops.map(s=>s[0]).join('→')}, 글자 ${t.fg}, 강조 ${t.accent}, 버튼 ${t.btnBg}/${t.btnFg}, 오브젝트 ${ART_NAMES[t.art]}`).join('\n');
@@ -1176,16 +1274,16 @@ async function generate(){
   if(!S.texts.title.trim()){status('타이틀을 입력하세요.',true);$('#inTitle').focus();return}
   const sl=slot();const btn=$('#genBtn');
   if(genCtl){genCtl.abort();return}
-  let opts=null,engine='규칙 기반';
-  const wantAI=$('#useAI').checked||S.tplId==='ai';
-  const useGPT=wantAI&&GPT.ready,useClaude=wantAI&&!useGPT&&aiReady();
-  if(S.tplId==='ai'&&!useGPT&&!useClaude) status('AI 추천 템플릿은 업무 포털 배포본에서 GPT가 연결되어 있을 때 쓸 수 있습니다 — 규칙 기반으로 생성했습니다.',true);
+  let opts=null,engine='규칙 기반';const gid=++GEN_ID;
+  const bgMode=S.tplId==='ai';
+  const useGPT=bgMode&&GPT.ready,useClaude=!bgMode&&$('#useAI').checked&&aiReady();
+  if(bgMode&&!useGPT) status('AI 배경 생성은 업무 포털 배포본에서 GPT가 연결되어 있을 때 쓸 수 있습니다 — 규칙 기반으로 생성했습니다.',true);
   if(useGPT||useClaude){
     genCtl=new AbortController();btn.textContent='생성 중지';
-    const who=useGPT?'GPT':'AI';status(`${who}가 ${S.tplId==='ai'?'AI 추천 요구사항을 읽고 템플릿을':'지면 규격과 고려사항을 해석해 시안을'} 설계하고 있습니다…`);
-    try{const j=useGPT?await gptCall(aiPrompt(),genCtl.signal,sec=>status(`GPT가 ${S.tplId==='ai'?'AI 추천 템플릿':'시안'}을 설계하고 있습니다… (${sec}초)`))
+    const who=useGPT?'GPT':'AI';status(useGPT?'GPT가 배경 구성 요구사항을 분석하고 있습니다…':'AI가 지면 규격과 고려사항을 해석하고 있습니다…');
+    try{const j=useGPT?await gptCall(bgBrief(),genCtl.signal,sec=>status(`GPT가 배경 구성을 설계하고 있습니다… (${sec}초)`))
                       :await aiCall(aiPrompt(),genCtl.signal,n=>status(`AI가 시안을 설계하고 있습니다… (${n.toLocaleString()}자 수신)`));
-      const vs=(j&&Array.isArray(j.variants)?j.variants:[]).slice(0,3);if(!vs.length)throw errC('parse');opts=vs.map(aiToOpts);engine=useGPT?'GPT':'AI'}
+      const vs=(j&&Array.isArray(j.variants)?j.variants:[]).slice(0,3);if(!vs.length)throw errC('parse');opts=useGPT?vs.map(bgPlanToOpts):vs.map(aiToOpts);engine=useGPT?'GPT':'AI'}
     catch(e){if(e.code==='cancelled'){status('생성을 멈췄습니다.',true);genCtl=null;btn.textContent='시안 생성';return}
       status(`${who} 생성 실패(${AI_ERR[e.code]||e.msg||e.code}) — 규칙 기반으로 생성했습니다.`,true)}
     genCtl=null;btn.textContent='시안 생성';
@@ -1196,6 +1294,7 @@ async function generate(){
   await Promise.all(S.variants.map(ensureFonts));await document.fonts.ready;
   S.variants=opts.map(o=>buildDesign(sl,o));
   requestRender();renderSide(true);renderThumbs();
+  if(engine==='GPT'){S.variants.forEach(d=>runBg(d.gen.key,gid));bgProgress();return}
   if(engine==='AI'||!$('#status').classList.contains('err')) status(`${engine}${engine==='규칙 기반'?'으로':'로'} 시안 ${S.variants.length}개를 만들었습니다. 캔버스에서 바로 수정할 수 있습니다.`,false,true);
 }
 $('#genBtn').onclick=generate;
@@ -1203,7 +1302,7 @@ $('#genBtn').onclick=generate;
 /* 지면·템플릿·문구가 바뀌면 기존 시안을 같은 설정으로 다시 배치 */
 function rebuildAll(keepSel,skipEdited){
   if(!S.variants.length)return;const sl=slot();
-  S.variants=S.variants.map(d=>{if(skipEdited&&d.edited)return d;const o={...d.gen};if(o.tpl===null)delete o.tpl;const nd=buildDesign(sl,o);nd.label=d.label;nd.concept=d.concept;nd.why=d.why;return nd});
+  S.variants=S.variants.map(d=>{if(skipEdited&&d.edited)return d;const o={...d.gen};if(o.tpl===null)delete o.tpl;const nd=buildDesign(sl,o);nd.label=d.label;nd.concept=d.concept;nd.why=d.why;if(o.bgRef&&BG[o.bgRef])autoContrast(nd);return nd});
   if(!keepSel)S.sel=null;S.hist=[];requestRender();renderSide(true);renderThumbs();
 }
 function syncTextAll(role,v,exceptCur){
@@ -1233,16 +1332,16 @@ function renderTpls(){
   const bgCss=b=>b.type==='solid'?b.stops[0][0]:b.type==='radial'?`radial-gradient(circle at ${b.cx*100}% ${b.cy*100}%,${b.stops.map(s=>s[0]+' '+s[1]*100+'%').join(',')})`:`linear-gradient(${b.angle}deg,${b.stops.map(s=>s[0]+' '+s[1]*100+'%').join(',')})`;
   const tile=(t,mine)=>`<button type="button" class="tpl${mine?' mine':''}" data-t="${t.id}" aria-pressed="${S.tplId===t.id}" title="${esc(t.when)}"><div class="sw" style="background:${bgCss(t.bg)}">${artSvgInline(t.art)}</div><span class="nm">${esc(mine?t.short||t.name:t.name)}</span>${mine?`<span class="del" data-del="${t.id}" role="button" aria-label="${esc(t.name)} 삭제" title="삭제">×</span>`:''}</button>`;
   $('#tplGrid').innerHTML=`<button type="button" class="tpl auto" data-t="auto" aria-pressed="${S.tplId==='auto'}"><div class="sw">AUTO</div><span class="nm">자동 추천</span></button>`+
-    `<button type="button" class="tpl ai" data-t="ai" aria-pressed="${S.tplId==='ai'}" title="GPT가 요구사항을 읽고 새 템플릿을 설계"><div class="sw">✦ AI</div><span class="nm">AI 추천 (GPT)</span></button>`+
+    `<button type="button" class="tpl ai" data-t="ai" aria-pressed="${S.tplId==='ai'}" title="GPT가 요구사항을 분석해 배경을 새로 구성·생성"><div class="sw">✦ AI 배경</div><span class="nm">AI 배경 생성 (GPT)</span></button>`+
     list.map(t=>tile(t,false)).join('')+(MYTPL.length?`<div class="tpl-sec">내 AI 템플릿</div>`+MYTPL.map(t=>tile(t,true)).join(''):'');
   const t=tplById(S.tplId);
-  $('#tplHint').textContent=S.tplId==='ai'?'AI 추천: GPT가 아래 요구사항으로 새 템플릿 3개를 설계합니다.':t?`${t.name}: ${t.when}`:'문구·고려사항을 보고 템플릿을 고릅니다.';
+  $('#tplHint').textContent=S.tplId==='ai'?'AI 배경 생성: GPT가 아래 요구사항을 분석해 배경을 새로 구성합니다.':t?`${t.name}: ${t.when}`:'문구·고려사항을 보고 템플릿을 고릅니다.';
   $('#aiReqBox').hidden=S.tplId!=='ai';
 }
 $('#tplGrid').addEventListener('click',e=>{
   const del=e.target.closest('[data-del]');if(del){e.stopPropagation();const id=del.dataset.del;MYTPL=MYTPL.filter(t=>t.id!==id);saveMyTpl();if(S.tplId===id)S.tplId='auto';persist();renderTpls();return}
   const b=e.target.closest('.tpl');if(!b)return;S.tplId=b.dataset.t;persist();renderTpls();
-  if(S.tplId==='ai'){status(GPT.ready?'AI 추천 요구사항을 적고 시안 생성을 누르세요.':'AI 추천은 업무 포털 배포본에서 GPT가 연결되어 있을 때 동작합니다.',!GPT.ready);$('#inAiReq').focus();return}
+  if(S.tplId==='ai'){status(GPT.ready?'배경 구성 요구사항을 적고 시안 생성을 누르세요.':'AI 배경 생성은 업무 포털 배포본에서 GPT가 연결되어 있을 때 동작합니다.',!GPT.ready);$('#inAiReq').focus();return}
   const d=cur();if(d&&S.tplId!=='auto'){pushHist();const o={...d.gen,tplId:S.tplId};delete o.tpl;delete o.bg;o.colors={};const nd=buildDesign(slot(),o);nd.label=d.label;nd.concept=(tplById(S.tplId)||{}).name+' 템플릿 적용';nd.why=d.why;S.variants[S.cur]=nd;requestRender();renderSide(true);renderThumbs()}});
 $('#slotSel').onchange=e=>{S.slotId=e.target.value;persist();renderSpec();rebuildAll()};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
