@@ -1,11 +1,13 @@
 # 오정인 통합 업무 — 매일 실행 지침 (메일 요약 · 남도처 관리대장 · 대시보드)
 
 매일 07:46(KST) 예약 실행 '오정인 통합 업무 매일 실행'이 이 문서를 처음부터 끝까지 읽고 **Part A → Part B → Part C** 순서로 수행합니다. 한국어, 시간대 Asia/Seoul.
-결과 페이지: https://doctorville.github.io/portal/work/ (공개 저장소 `doctorville/portal`의 `work/` 폴더)
+결과 페이지: https://doctorville.github.io/portal/work/ (공개 저장소 `doctorville/portal`의 `work/` 폴더, 비밀번호 로그인)
+
+**대시보드 비밀번호**: 예약 작업 프롬프트에 적힌 값을 환경변수 `DASH_PW`로만 쓴다(`export DASH_PW=...`). 이 문서·파일·커밋·보고·푸시 알림 어디에도 비밀번호를 적지 않는다. 데이터는 `pipeline/crypt.py`로 암호화한 `work/data.enc.json`만 커밋한다(평문 `data.json` 커밋 금지).
 한 Part가 실패해도 다음 Part는 계속 진행하고, 실패 내용은 최종 보고·대시보드에 남긴다.
 
 ## 절대 규칙
-- **개인정보(자문위원 이름·메일·근무처 원본, 남도처 거래처 상세)는 GitHub에 올리지 않는다.** 저장소에는 `build.py`가 마스킹한 `work/data.json`만 커밋한다. `raw/`, `out/*.csv`, `advisor_state.json`은 커밋 금지. 마스킹 규칙: 이름 가운데 글자, 메일 @ 앞 3글자.
+- **개인정보(자문위원 이름·메일·근무처 원본, 남도처 거래처 상세)는 GitHub에 올리지 않는다.** 저장소에는 `build.py`가 마스킹한 데이터를 비밀번호로 암호화한 `work/data.enc.json`만 커밋한다. `raw/`, `out/*.csv`, `advisor_state.json`은 커밋 금지. 마스킹 규칙: 이름 가운데 글자, 메일 @ 앞 3글자.
 - 원본 로그는 Google Drive(doctorville123@gmail.com) 폴더 **"오정인 업무 대시보드 로그"**(folderId `1XTID-uEQFD1-OLAkNKTePnNLBQEAmJzg`)에만 저장한다. 공유 설정은 바꾸지 않는다.
 - 메일은 읽음 처리·회신·전달·삭제하지 않는다(본문 확인으로 읽음이 된 메일은 C2-1 규칙대로 즉시 '읽지 않음'으로 되돌린다). 메일 발송은 A5의 본인 앞 요약 메일 1통만 허용.
 - 구글 캘린더 쓰기는 A3·A4의 일정 추가(ojungin@gmail.com의 "업무" 캘린더, calendarId `ojungin@gmail.com`)만 허용. 참석자 초대 금지, 기존 일정 수정·삭제 금지. doctorville123 등 다른 계정·캘린더에는 절대 등록하지 않는다.
@@ -13,7 +15,7 @@
 
 ## 0. 준비
 1. `add_repo`(owner `doctorville`, repo `portal`, access `push`) → 안내대로 `git clone --depth 1` 후 `cd portal`.
-2. `TODAY=$(TZ=Asia/Seoul date +%F)`, `mkdir -p /tmp/wd/raw /tmp/wd/out`, `cp work/data.json /tmp/wd/prev.json`.
+2. `TODAY=$(TZ=Asia/Seoul date +%F)`, `mkdir -p /tmp/wd/raw /tmp/wd/out`, `python3 work/pipeline/crypt.py dec work/data.enc.json /tmp/wd/prev.json` (실패하면 prev 없이 진행).
 
 
 ## 수동 갱신 모드 (예약 작업 '오정인 업무 대시보드 수동 갱신')
@@ -141,7 +143,7 @@
 - 업로드 성공 후, 같은 폴더에서 제목이 같은 **이전 파일**만 `trash_file`(이 커넥터가 만든 파일만 가능). 새 파일 업로드가 실패하면 이전 파일은 지우지 않는다.
 
 ## C9. GitHub 반영
-- `cp /tmp/wd/out/data.json work/data.json` → `git add work/data.json` (다른 파일 추가 금지) → `git commit -m "work-dashboard: daily refresh $TODAY"` → `git -c push.negotiate=true push origin HEAD:main`. 거부되면 `git fetch --depth=50 origin main && git rebase origin/main` 후 1회 재시도, 또 실패하면 `claude/work-dashboard-$TODAY` 브랜치로 푸시하고 보고.
+- `python3 work/pipeline/crypt.py enc /tmp/wd/out/data.json work/data.enc.json` → `git add work/data.enc.json` (다른 파일 추가 금지, `cryptography` 모듈이 없으면 `pip install --break-system-packages cryptography`) → `git commit -m "work-dashboard: daily refresh $TODAY"` → `git -c push.negotiate=true push origin HEAD:main`. 거부되면 `git fetch --depth=50 origin main && git rebase origin/main` 후 1회 재시도, 또 실패하면 `claude/work-dashboard-$TODAY` 브랜치로 푸시하고 보고.
 
 ## C10. 보고
 - 최종 응답: 갱신 시각, 경고(alerts) 목록, 자문위원 명단 반영 n/m, Drive 업로드 결과, 커밋 해시.

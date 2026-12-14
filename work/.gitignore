@@ -4,3 +4,4 @@ out/
 *.csv
 advisor_state.json
 advisor_details.json
+data.json

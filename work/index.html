@@ -48,7 +48,7 @@ tbody tr:hover{background:#fafbfd}.scroll{max-height:440px;overflow:auto;border:
 .hbtn:hover{background:rgba(255,255,255,.12)}.hbtn2{background:#2563eb;border-color:#2563eb;color:#fff}.hbtn2:hover{background:#1d4ed8}
 .banner{background:#dbeafe;color:#1e3a8a;text-align:center;padding:9px;font-size:13.5px}.banner a{color:#1d4ed8;font-weight:700}
 .runp{position:fixed;inset:0;background:rgba(15,39,71,.45);z-index:20;padding:90px 16px}
-#gate{display:none;max-width:480px;margin:80px auto;text-align:center}#gate a{color:var(--blue)}
+#gate{display:none;max-width:360px;margin:90px auto;text-align:center}#gate a{color:var(--blue)}
 a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underline}
 #advReqRows td,#advPerRows td{white-space:nowrap}
 @media(max-width:720px){.g2{grid-template-columns:1fr}main{padding:14px}.cal .d{min-height:70px}}
@@ -57,7 +57,7 @@ a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underli
 <body>
 <header><div><h1>오정인 업무 대시보드</h1><div class="sub">엠서클 닥터빌 콘텐츠운영팀 · 예약 업무·메일·일정·남도처·심사청구·자문위원 통합 현황</div></div>
 <div style="text-align:right"><div class="sub" id="gen"></div>
-<div style="margin-top:8px;display:flex;gap:6px;justify-content:flex-end"><button class="hbtn" id="btnReload">↻ 데이터 새로고침</button><button class="hbtn hbtn2" id="btnRun">⚡ 지금 갱신 실행</button></div></div></header>
+<div style="margin-top:8px;display:flex;gap:6px;justify-content:flex-end"><button class="hbtn" id="btnReload">↻ 데이터 새로고침</button><button class="hbtn" id="btnLogout">로그아웃</button><button class="hbtn hbtn2" id="btnRun">⚡ 지금 갱신 실행</button></div></div></header>
 <div id="newData" class="banner" style="display:none">새 데이터가 반영되었습니다 (<span id="newAt"></span>) — <a href="#" id="newLoad">새로고침</a></div>
 <div id="runPanel" class="runp" style="display:none"><div class="card" style="max-width:560px;margin:0 auto">
 <h2 style="font-size:15px">지금 갱신 실행 <small>약 5~10분 소요</small></h2>
@@ -68,7 +68,12 @@ a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underli
 <p class="note">PC(Chrome)가 꺼져 있으면 남도처 시트 입력만 건너뛰고 대시보드는 갱신됩니다. 실행 후 이 페이지를 열어 두면 새 데이터가 올라올 때 자동으로 알려 드립니다(최대 20분 확인).</p>
 <div style="text-align:right;margin-top:8px"><button class="hbtn" id="btnClose" style="color:var(--navy);border-color:var(--line)">닫기</button> <button class="hbtn hbtn2" id="btnWatch">실행했어요 — 완료 알림 받기</button></div></div></div>
 <nav id="nav"><a href="#overview">개요</a><a href="#tasks">예약 업무</a><a href="#mail">메일 요약</a><a href="#calendar">달력</a><a href="#namdo">남도처</a><a href="#hira">심사청구 콘텐츠</a><a href="#advisor">자문위원</a></nav>
-<div id="gate" class="card"><h2 style="justify-content:center">포털 로그인이 필요합니다</h2><p class="mute">닥터빌 업무 포털에 로그인한 뒤 다시 열어 주세요.</p><p><a id="gateLink" href="../">업무 포털로 이동</a></p></div>
+<div id="gate" class="card"><h2 style="justify-content:center">업무 대시보드 로그인</h2>
+<p class="mute" style="margin:4px 0 14px">비밀번호를 입력하세요.</p>
+<form id="loginForm" autocomplete="off"><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;text-align:center;letter-spacing:4px">
+<label style="display:block;margin:10px 0;font-size:12.5px;color:var(--mute)"><input type="checkbox" id="remember"> 이 브라우저에서 로그인 유지</label>
+<button type="submit" class="hbtn hbtn2" style="width:100%;padding:10px">로그인</button></form>
+<div id="pwMsg" style="color:var(--err);font-size:13px;margin-top:10px;min-height:18px"></div></div>
 <main id="app">
 <section id="overview"><h2>개요 <small id="ovsub"></small></h2>
 <div class="grid g4" id="kpis"></div>
@@ -115,7 +120,6 @@ a.lnk{color:var(--blue);text-decoration:none}a.lnk:hover{text-decoration:underli
 <div class="scroll"><table><thead><tr><th>ID</th><th>이름</th><th>메일</th><th>근무처</th><th>요청일</th><th>등록일</th><th>상태</th></tr></thead><tbody id="advPerRows"></tbody></table></div>
 <div class="note" id="advCov"></div></div></div></section>
 </main>
-<script src="../portal-session.js"></script>
 <script>
 (function(){
 'use strict';
@@ -124,13 +128,28 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function badge(t){var c='b-info';if(/정상|완료|승인|생성/.test(t))c='b-ok';if(/오류\(수정 완료\)/.test(t))c='b-info';if(/주의|확인중|예외|대상 없음|보류|미확인/.test(t))c='b-warn';if(/실패|미회신|미저장|불가|반려/.test(t))c='b-err';if(/중지/.test(t))c='b-off';return '<span class="badge '+c+'">'+esc(t)+'</span>'}
 function kpi(l,v,s){return '<div class="card kpi"><div class="lbl">'+esc(l)+'</div><div class="val">'+v+(s?'<small>'+esc(s)+'</small>':'')+'</div></div>'}
 function tbl(h,rows){return '<table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
-// 포털 로그인 확인(같은 도메인 세션) — 세션이 없으면 안내
-try{var S=window.PortalSession;if(S&&!S.load()){ $('#app').style.display='none';$('#nav').style.display='none';$('#gate').style.display='block';
-  $('#gateLink').href=S.PORTAL_URL+'?next='+encodeURIComponent(location.href);return;}}catch(e){}
-fetch('data.json?_='+Date.now()).then(function(r){return r.json()}).then(render).catch(function(e){$('#app').innerHTML='<div class="card">데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'});
+// 비밀번호 로그인 — data.enc.json(AES-GCM, PBKDF2)을 브라우저에서 복호화
+var KEYPW='';
+function b64(x){var s=atob(x),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function decryptData(pw,E){var enc=new TextEncoder();
+ return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.salt),iterations:E.iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(key){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},key,b64(E.ct))}).then(function(buf){return JSON.parse(new TextDecoder().decode(buf))})}
+function getEnc(){return fetch('data.enc.json?_='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function showGate(msg){$('#app').style.display='none';$('#nav').style.display='none';$('#gate').style.display='block';$('#pwMsg').textContent=msg||'';setTimeout(function(){$('#pw').focus()},50)}
+function login(pw,remember){$('#pwMsg').style.color='var(--mute)';$('#pwMsg').textContent='확인 중…';
+ return getEnc().then(function(E){return decryptData(pw,E)}).then(function(D){KEYPW=pw;
+  try{sessionStorage.setItem('wd.pw',pw);if(remember)localStorage.setItem('wd.pw',pw)}catch(e){}
+  $('#gate').style.display='none';$('#app').style.display='';$('#nav').style.display='';$('#pwMsg').textContent='';render(D)})
+ .catch(function(e){try{sessionStorage.removeItem('wd.pw');localStorage.removeItem('wd.pw')}catch(x){}
+  $('#pwMsg').style.color='var(--err)';showGate(/HTTP/.test(e.message)?'데이터를 불러오지 못했습니다('+e.message+')':'비밀번호가 맞지 않습니다.')})}
+$('#loginForm').onsubmit=function(ev){ev.preventDefault();login($('#pw').value.trim(),$('#remember').checked)};
+$('#btnLogout').onclick=function(){try{sessionStorage.removeItem('wd.pw');localStorage.removeItem('wd.pw')}catch(e){}location.reload()};
+var saved='';try{saved=sessionStorage.getItem('wd.pw')||localStorage.getItem('wd.pw')||''}catch(e){}
+if(saved)login(saved,false);else showGate();
 
 var CUR='',WATCH=0;
-function poll(){fetch('data.json?_='+Date.now()).then(function(r){return r.json()}).then(function(n){if(CUR&&n.generatedAt!==CUR){$('#newAt').textContent=n.generatedAt;$('#newData').style.display='block';WATCH=0;$('#btnRun').textContent='⚡ 지금 갱신 실행'}}).catch(function(){})}
+function poll(){getEnc().then(function(n){if(CUR&&n.generatedAt!==CUR){$('#newAt').textContent=n.generatedAt;$('#newData').style.display='block';WATCH=0;$('#btnRun').textContent='⚡ 지금 갱신 실행'}}).catch(function(){})}
 setInterval(function(){if(WATCH){poll();if(Date.now()>WATCH){WATCH=0;$('#btnRun').textContent='⚡ 지금 갱신 실행'}}},60000);
 setInterval(poll,300000);
 $('#btnReload').onclick=function(){location.reload()};$('#newLoad').onclick=function(e){e.preventDefault();location.reload()};
