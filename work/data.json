@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-11 08:37",
+ "generatedAt": "2026-12-14 09:09",
  "tasks": [
   {
    "id": "trig_01AwsMXJMm7BCCK6tYpZ5yxB",
    "name": "오정인 업무 대시보드 수동 갱신",
    "schedule": "수동",
    "enabled": true,
-   "lastRun": "2026-12-10 09:23",
+   "lastRun": "2026-12-14 09:06",
    "lastStatus": "SUCCEEDED",
    "nextRun": "",
    "needsDevice": true,
@@ -18,26 +18,28 @@
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE",
    "name": "오정인 통합 업무 매일 실행(메일요약·남도처·대시보드)",
    "schedule": "매일 07:46",
-   "enabled": true,
+   "enabled": false,
    "lastRun": "2026-12-11 08:30",
    "lastStatus": "SUCCEEDED",
-   "nextRun": "2026-12-12 07:46",
+   "nextRun": "2026-12-15 07:46",
    "needsDevice": true,
-   "health": "정상",
-   "notes": [],
+   "health": "중지",
+   "notes": [
+    "비활성화 상태"
+   ],
    "output": "아래 3개 업무를 순서대로 처리"
   },
   {
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE:mail",
    "name": "└ 미확인 메일 요약·구글 캘린더 등록",
    "schedule": "평일만",
-   "enabled": true,
+   "enabled": false,
    "lastRun": "2026-12-11 08:30",
    "lastStatus": "SUCCEEDED",
-   "nextRun": "2026-12-12 07:46",
+   "nextRun": "2026-12-15 07:46",
    "needsDevice": false,
    "sub": true,
-   "health": "정상",
+   "health": "중지",
    "notes": [],
    "output": "최근 요약 2026-12-11 · 미확인 60건 · 일정등록 4건"
   },
@@ -45,13 +47,13 @@
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE:namdo",
    "name": "└ 남도처 관리대장 등록",
    "schedule": "매일",
-   "enabled": true,
+   "enabled": false,
    "lastRun": "2026-12-11 08:30",
    "lastStatus": "SUCCEEDED",
-   "nextRun": "2026-12-12 07:46",
+   "nextRun": "2026-12-15 07:46",
    "needsDevice": true,
    "sub": true,
-   "health": "정상",
+   "health": "중지",
    "notes": [],
    "output": "관리대장 최종 갱신 2026-12-10 · 요청 3행"
   },
@@ -59,15 +61,15 @@
    "id": "trig_01VE46cMXhsP3MDW9AZWczcE:dash",
    "name": "└ 대시보드 갱신(이 페이지)",
    "schedule": "매일",
-   "enabled": true,
+   "enabled": false,
    "lastRun": "2026-12-11 08:30",
    "lastStatus": "SUCCEEDED",
-   "nextRun": "2026-12-12 07:46",
+   "nextRun": "2026-12-15 07:46",
    "needsDevice": false,
    "sub": true,
-   "health": "정상",
+   "health": "중지",
    "notes": [],
-   "output": "자문 요청 21/79건 명단 반영"
+   "output": "자문 요청 27/80건 명단 반영"
   },
   {
    "id": "trig_01T5gzt7dusegcZYcXgkJLVL",
@@ -263,7 +265,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 실패: 계정 확인 불가",
+    "warning": "⚠ 구글 캘린더 등록 실패: 계정(ojun***@gmail.c",
     "mailId": 6700
    },
    {
@@ -274,7 +276,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 실패: Chrome에 ojun***@gmail.com이 로그인되어 있지 않습니다",
+    "warning": "⚠ 구글 캘린더 등록 실패: Chrome에 ojun***@gmail.com이 로그인되어 있지 않습니다(authuse",
     "mailId": 6644
    },
    {
@@ -285,7 +287,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 0건: Chrome의 구글 캘린더가 다른 계정으로 로그인됨",
+    "warning": "⚠ 구글 캘린더 등록 0건: Chrome의 구글 캘린더가 doctorville***@gmail.com",
     "mailId": 6585
    },
    {
@@ -296,7 +298,7 @@
     "registered": 0,
     "regMail": 0,
     "regWorks": 0,
-    "warning": "⚠ 구글 캘린더 등록 보류: Chrome에 로그인된 구글 계정이 다른 계정임",
+    "warning": "⚠ 구글 캘린더 등록 보류: Chrome에 로그인된 구글 계정이 doctorville***@gmail.co",
     "mailId": 6526
    },
    {
@@ -457,205 +459,271 @@
    "notRegistered": "",
    "note": "일정 등록 4건(메일 3·웍스 1)"
   },
-  "todaySent": true,
+  "todaySent": false,
   "unread": {
-   "asOf": "2026-12-11 08:45",
+   "asOf": "2026-12-14 09:10",
    "items": [
     {
-     "received": "2026-12-10 17:48",
+     "received": "2026-12-11 16:26",
      "folder": "받은메일함",
-     "from": "닥*빌",
-     "org": "시스템",
-     "subject": "[닥터빌] 닥터빌 브랜드존 제품문의(샘플신청)가 등록되었습니다.",
+     "from": "비즈플레이",
+     "org": "비즈플레이",
+     "subject": "[(주)엠서클] 닥터빌·팜빌·베터빌 이용약관 개정(AI 및 자동화 수단 이용 제한) 승인 요청 결재요청",
      "category": "즉시 대응",
-     "summary": "브랜드존 샘플신청 신규 접수, 신청 회원과 소통 필요",
+     "summary": "이용약관 개정(AI·자동화 수단 이용 제한) 결재 요청",
      "deadline": "",
-     "action": "응대 담당 지정·회원 연락"
+     "action": "결재 처리"
+    },
+    {
+     "received": "2026-12-11 11:04",
+     "folder": "받은메일함",
+     "from": "비즈플레이",
+     "org": "비즈플레이",
+     "subject": "[(주)엠서클] [닥터빌사업부] 지급 수수료 기타에 대한 증액 요청건 결재요청",
+     "category": "즉시 대응",
+     "summary": "지급 수수료 증액 요청 결재 요청",
+     "deadline": "",
+     "action": "결재 처리"
+    },
+    {
+     "received": "2026-12-11 10:51",
+     "folder": "받은메일함",
+     "from": "Workday",
+     "org": "대웅",
+     "subject": "피어그룹 리뷰(Peer Group Review) 작성 요청",
+     "category": "즉시 대응",
+     "summary": "피어그룹 리뷰 작성 요청",
+     "deadline": "",
+     "action": "워크데이에서 작성"
+    },
+    {
+     "received": "2026-12-11 09:19",
+     "folder": "마케팅팀",
+     "from": "홍*문",
+     "org": "마케팅팀",
+     "subject": "FW: [엠서클] 신규 법인카드 비밀번호 등록 요청의 건",
+     "category": "즉시 대응",
+     "summary": "신규 법인카드 비밀번호 등록 요청 전달(민감정보 — 내용 미기재)",
+     "deadline": "",
+     "action": "등록 처리"
     },
     {
      "received": "2026-12-10 17:25",
      "folder": "팜빌",
-     "from": "김*환",
-     "org": "엠서클",
-     "subject": "[e-HR 결재 : 결재요청] 휴가(근태)신청, 기획운영팀, 연차, 2026.12.31",
+     "from": "e-HR",
+     "org": "기획운영팀",
+     "subject": "[e-HR 결재요청] 휴가(근태)신청 연차 2026.12.31",
      "category": "즉시 대응",
      "summary": "팀원 12/31 연차 결재 요청",
-     "deadline": "12/31 이전",
-     "action": "휴가 결재 승인"
+     "deadline": "2026-12-31",
+     "action": "결재 처리"
     },
     {
      "received": "2026-12-10 17:06",
      "folder": "팜빌",
-     "from": "김*환",
-     "org": "엠서클",
-     "subject": "[e-HR 결재 : 결재요청] 휴가(근태)신청, 기획운영팀, 반차(오후), 2026.12.17",
+     "from": "e-HR",
+     "org": "기획운영팀",
+     "subject": "[e-HR 결재요청] 휴가(근태)신청 반차(오후) 2026.12.17",
      "category": "즉시 대응",
-     "summary": "팀원 12/17 오후 반차 결재 요청",
-     "deadline": "12/17 이전",
-     "action": "휴가 결재 승인"
+     "summary": "팀원 12/17 오후반차 결재 요청",
+     "deadline": "2026-12-17",
+     "action": "결재 처리"
     },
     {
-     "received": "2026-12-10 16:50",
-     "folder": "팜빌",
-     "from": "김*환",
-     "org": "엠서클",
-     "subject": "[e-HR 결재 : 결재요청] 휴가(근태)신청, 기획운영팀, 반차(오후), 2026.12.24",
-     "category": "즉시 대응",
-     "summary": "팀원 12/24 오후 반차 결재 요청",
-     "deadline": "12/24 이전",
-     "action": "휴가 결재 승인"
-    },
-    {
-     "received": "2026-12-10 14:25",
+     "received": "2026-12-14 08:55",
      "folder": "받은메일함",
-     "from": "장*진",
-     "org": "대웅제약 마케팅",
-     "subject": "RE: [닥터빌] 닥터빌 브랜드존 제품문의(샘플신청)가 등록되었습니다.",
-     "category": "즉시 대응",
-     "summary": "대웅 마케팅이 샘플신청 제품 사용목적 회신, 사용가능 상병코드는 파일로 전달 요청",
+     "from": "김*현",
+     "org": "인성정보",
+     "subject": "RE: [인성정보]인성정보 인프라 운영지원 공수 및 비용 검토 요청드립니다. (엠서클 11월)",
+     "category": "협력사·외부",
+     "summary": "11월 인프라 운영지원 공수·비용 검토 관련 협력사 회신",
      "deadline": "",
-     "action": "회신 내용 확인 후 회원 응대"
+     "action": "비용 검토 결과 확인"
+    },
+    {
+     "received": "2026-12-12 18:39",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "강연자(외부)",
+     "subject": "RE: [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건. (~12/9,수 까지)",
+     "category": "협력사·외부",
+     "summary": "2027년 계약서 검토 의견 회신(첨부 2건). 계약 조건은 외부 공유 전 승인 필요",
+     "deadline": "2026-12-15",
+     "action": "담당 팀원 취합 확인"
+    },
+    {
+     "received": "2026-12-11 14:18",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "대웅제약",
+     "subject": "RE: [팜빌] 노즈가드 숏츠 정주행 챌린지 신청서 작성 요청",
+     "category": "협력사·외부",
+     "summary": "대웅 측 노즈가드 숏츠 챌린지 신청서 회신(첨부)",
+     "deadline": "2026-12-14",
+     "action": "팜빌 담당 반영 확인"
+    },
+    {
+     "received": "2026-12-11 14:00",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "제로샵",
+     "subject": "RE: [닥터빌] 골프 웨비나 연계 닥터빌 회원 전용 기획전 오픈 문의의 건.",
+     "category": "협력사·외부",
+     "summary": "골프캠프 기획전 오픈 관련 제로샵 회신(첨부)",
+     "deadline": "2026-12-14",
+     "action": "기획전 오픈 일정 확인"
+    },
+    {
+     "received": "2026-12-11 12:45",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "대웅제약",
+     "subject": "(MKT 선정회신)RE: [팜빌] 261209_팜빌_노즈가드_라이브세미나_결과리포트",
+     "category": "협력사·외부",
+     "summary": "노즈가드 라이브세미나 결과리포트에 대한 대웅 마케팅 선정 회신",
+     "deadline": "",
+     "action": "참고"
+    },
+    {
+     "received": "2026-12-11 09:32",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "대웅제약",
+     "subject": "RE: [요청]26년 하트라인 1호 닥터빌 게재 요청-> 3호 게재 요청의 건",
+     "category": "협력사·외부",
+     "summary": "하트라인 3호 게재 관련 대웅 회신(첨부 2건)",
+     "deadline": "",
+     "action": "게재 진행 확인"
     },
     {
      "received": "2026-12-10 19:26",
      "folder": "받은메일함",
-     "from": "이*한",
+     "from": "",
      "org": "대웅제약",
      "subject": "[회신] RE: [팜빌] 12/03 팜빌 활성화 미팅 회의록 공유 및 할 일 확인 요청",
      "category": "협력사·외부",
-     "summary": "대웅 영업 측이 팜빌 활성화 할 일 회신으로 AI 활용 우수 약사 사례 리스트(상담·운영효율·매장홍보·교육) 전달",
-     "deadline": "",
-     "action": "참고(12/21 팜빌 활성화 회의 자료)"
-    },
-    {
-     "received": "2026-12-10 18:44",
-     "folder": "콘텐츠운영팀",
-     "from": "김*원",
-     "org": "엠서클",
-     "subject": "RE: [요청]26년 하트라인 1호 닥터빌 게재 요청-> 3호 게재 요청의 건",
-     "category": "협력사·외부",
-     "summary": "HeartLine 4호 게재 완료, PDF 업로드 오류로 대웅 측에 파일 재전달 요청",
+     "summary": "팜빌 활성화 미팅 할 일 관련 대웅 영업 회신",
      "deadline": "",
      "action": "참고"
     },
     {
      "received": "2026-12-10 18:34",
      "folder": "받은메일함",
-     "from": "최*섭",
+     "from": "",
      "org": "히포크랏랩스",
-     "subject": "Re: (리마인드) [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건",
+     "subject": "Re: (리마인드) [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건.",
      "category": "협력사·외부",
-     "summary": "협력사가 파트너 제휴 계약 희망 의사와 사업자등록증 회신. 계약 조건은 외부 공유 전 승인 필요",
-     "deadline": "12/15",
-     "action": "참고(내부 결재 진행 확인)"
+     "summary": "2027 파트너 계약서 검토 의견 회신(첨부). 계약 조건은 외부 공유 전 승인 필요",
+     "deadline": "2026-12-15",
+     "action": "담당 팀원 취합 확인"
     },
     {
      "received": "2026-12-10 17:41",
      "folder": "받은메일함",
-     "from": "이*만",
-     "org": "윈HR",
-     "subject": "RE: [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건",
+     "from": "",
+     "org": "노무법인(외부)",
+     "subject": "RE: [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건.",
      "category": "협력사·외부",
-     "summary": "노무법인 측 계약 진행 확인 회신",
+     "summary": "2027 계약서 검토 의견 회신. 계약 조건은 외부 공유 전 승인 필요",
+     "deadline": "2026-12-15",
+     "action": "담당 팀원 취합 확인"
+    },
+    {
+     "received": "2026-12-11 13:00",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "인사팀",
+     "subject": "[REMIND][안내] 2026년 하반기 다면평가 안내 _다면평가 진행 (~12/13,일)",
+     "category": "내부 공유",
+     "summary": "하반기 다면평가 진행 리마인드(12/13 마감)",
+     "deadline": "2026-12-13",
+     "action": "마감 경과 — 완료 여부 확인"
+    },
+    {
+     "received": "2026-12-14 09:00",
+     "folder": "팜빌",
+     "from": "이*원",
+     "org": "팜빌",
+     "subject": "[팜빌] 포인트지급요청 총 1건_261214",
+     "category": "팀원 진행",
+     "summary": "팜빌 포인트 지급 요청 1건(정산 담당 앞)",
      "deadline": "",
      "action": "참고"
     },
     {
-     "received": "2026-12-10 16:59",
-     "folder": "받은메일함",
-     "from": "김*경",
-     "org": "엠서클",
-     "subject": "RE: [인성정보] 인프라 운영지원 공수 및 비용 검토 요청 (엠서클 11월)",
-     "category": "협력사·외부",
-     "summary": "재경 담당이 인프라 운영지원사 11월 공수 검토 회신",
+     "received": "2026-12-14 08:46",
+     "folder": "팜빌",
+     "from": "김*환",
+     "org": "팜빌",
+     "subject": "RE: [팜빌] 261222_라이브세미나_팜케어포스트락 문자발송 요청",
+     "category": "팀원 진행",
+     "summary": "12/22 팜케어포스트락 라이브세미나 문자 발송 요청 진행 회신",
      "deadline": "",
      "action": "참고"
     },
     {
-     "received": "2026-12-10 16:18",
-     "folder": "받은메일함",
-     "from": "김*영",
-     "org": "웨이메이커",
-     "subject": "Re: [검토 요청] 강의 계약 체결 안내 및 정보 회신 요청의 건",
-     "category": "협력사·외부",
-     "summary": "강연자 측이 강의 계약서 확인 후 계약 정보·사업자등록증 회신",
-     "deadline": "12/15",
-     "action": "참고"
-    },
-    {
-     "received": "2026-12-10 16:06",
-     "folder": "받은메일함",
-     "from": "문*수",
-     "org": "이지메디컴",
-     "subject": "RE: [팜빌] 배너게재요청_2***-**-*****6 프리미엄 답변",
-     "category": "협력사·외부",
-     "summary": "팜빌 프리미엄 답변 배너(12/10~12/16) 게재 요청 회신",
+     "received": "2026-12-14 08:44",
+     "folder": "팜빌",
+     "from": "이*원",
+     "org": "팜빌",
+     "subject": "RE: [팜빌] 12/22 라이브세미나_팜케어포스트락_디자인 등 확인요청",
+     "category": "팀원 진행",
+     "summary": "12/22 라이브세미나 디자인 등 대웅 담당자 확인 요청 회신",
      "deadline": "",
      "action": "참고"
     },
     {
-     "received": "2026-12-10 16:05",
-     "folder": "받은메일함",
-     "from": "이*린",
-     "org": "이지메디컴",
-     "subject": "RE: [닥터빌] 골프 웨비나 연계 닥터빌 회원 전용 기획전 오픈 문의의 건",
-     "category": "협력사·외부",
-     "summary": "제로샵 측 골프캠프 기획전 오픈 관련 회신",
-     "deadline": "",
-     "action": "참고"
-    },
-    {
-     "received": "2026-12-10 14:48",
-     "folder": "받은메일함",
-     "from": "한*리",
-     "org": "엠서클 하이닥",
-     "subject": "RE: [요청] 팜빌 좌담회 촬영 및 기사발행 가능 여부 확인요청",
-     "category": "협력사·외부",
-     "summary": "하이닥 영상팀이 팜빌 강의 영상·기사 제작 및 좌담회 형식 촬영 비용 안내",
-     "deadline": "",
-     "action": "참고(진행 형식 결정)"
-    },
-    {
-     "received": "2026-12-10 14:33",
+     "received": "2026-12-11 10:16",
      "folder": "콘텐츠운영팀",
-     "from": "윤*원",
-     "org": "엠서클",
-     "subject": "FW: [요청]26년 하트라인 1호 닥터빌 게재 요청-> 3호 게재 요청의 건",
-     "category": "협력사·외부",
-     "summary": "매거진 게재 담당 변경 안내와 함께 HeartLine 4호 게재 요청 이관",
+     "from": "김*민",
+     "org": "콘텐츠운영팀",
+     "subject": "RE: [닥터빌] 배너 세팅 요청의 건_11월 GSK 배너 광고 (11/11~)",
+     "category": "팀원 진행",
+     "summary": "GSK 배너 광고 세팅 관련 배너 세팅 담당 회신",
      "deadline": "",
      "action": "참고"
     },
     {
-     "received": "2026-12-10 14:30",
-     "folder": "받은메일함",
-     "from": "김*경",
-     "org": "엠서클",
-     "subject": "RE: [인성정보] 인프라 운영지원 공수 및 비용 검토 요청 (엠서클 11월)",
-     "category": "협력사·외부",
-     "summary": "재경 담당이 11월 공수 중 제외 요청 회신",
+     "received": "2026-12-11 10:00",
+     "folder": "팜빌",
+     "from": "이*원",
+     "org": "팜빌",
+     "subject": "[팜빌] 261222_라이브세미나_팜케어포스트락 문자발송 요청",
+     "category": "팀원 진행",
+     "summary": "12/22 라이브세미나 문자 발송 요청",
      "deadline": "",
      "action": "참고"
     },
     {
-     "received": "2026-12-10 14:15",
-     "folder": "받은메일함",
-     "from": "김*현",
-     "org": "인성정보",
-     "subject": "[인성정보] 인프라 운영지원 공수 및 비용 검토 요청 (엠서클 11월)",
-     "category": "협력사·외부",
-     "summary": "인프라 운영지원사가 11월 지원 공수 확인 요청, 이상 없으면 계산서 발행 예정",
+     "received": "2026-12-11 09:45",
+     "folder": "팜빌",
+     "from": "김*환",
+     "org": "팜빌",
+     "subject": "FW: [팜빌] 12/03 팜빌 활성화 미팅 회의록 공유 및 할 일 확인 요청 - SNS 소재 관련 구체화",
+     "category": "팀원 진행",
+     "summary": "대웅 측에서 받은 SNS 약사 리스트를 팀장님께 전달",
      "deadline": "",
-     "action": "참고(재경 진행)"
+     "action": "리스트 검토"
+    },
+    {
+     "received": "2026-12-11 09:00",
+     "folder": "마케팅팀",
+     "from": "강*영",
+     "org": "마케팅팀",
+     "subject": "RE: [닥터빌] 배너 세팅 요청의 건_11월 GSK 배너 광고 (11/11~)",
+     "category": "팀원 진행",
+     "summary": "GSK 배너 광고 관련 마케팅팀 회신(첨부)",
+     "deadline": "",
+     "action": "참고"
     },
     {
      "received": "2026-12-10 19:08",
      "folder": "콘텐츠운영팀",
      "from": "김*원",
-     "org": "엠서클",
+     "org": "콘텐츠운영팀",
      "subject": "RE: [공석 안내] 12월 11일 공석 알림의 건",
      "category": "팀원 진행",
-     "summary": "팀원 12/11 공석 안내 회신",
+     "summary": "팀원 12/11 공석 안내",
      "deadline": "",
      "action": "참고"
     },
@@ -663,122 +731,144 @@
      "received": "2026-12-10 17:08",
      "folder": "콘텐츠운영팀",
      "from": "윤*원",
-     "org": "엠서클",
-     "subject": "RE: [닥터빌] 1214 골프 강의 안내 및 홍보 현황 공유의 건",
+     "org": "콘텐츠운영팀",
+     "subject": "RE: [닥터빌] 1214 골프 강의 안내 및 홍보 현황 공유의 건.",
      "category": "팀원 진행",
-     "summary": "골프 강의 사후 설문 연자 측 공유, 캠프 홍보 화면 송출팀 전달 완료",
-     "deadline": "",
+     "summary": "12/14 골프 비학술 강의 안내·홍보 현황 공유",
+     "deadline": "2026-12-14",
      "action": "참고"
     },
     {
      "received": "2026-12-10 16:43",
      "folder": "콘텐츠운영팀",
      "from": "윤*원",
-     "org": "엠서클",
-     "subject": "(리마인드) [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건",
+     "org": "콘텐츠운영팀",
+     "subject": "(리마인드) [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건.",
      "category": "팀원 진행",
-     "summary": "파트너 제휴 계약 검토 의견·정보 회신 리마인드 발송",
-     "deadline": "12/15",
-     "action": "참고"
-    },
-    {
-     "received": "2026-12-10 16:41",
-     "folder": "콘텐츠운영팀",
-     "from": "이*리",
-     "org": "엠서클",
-     "subject": "FW: [Cheom] 마이메일러 전용서버 단종 OS 무상 업그레이드 안내",
-     "category": "팀원 진행",
-     "summary": "메일발송 솔루션 전용서버 OS 업그레이드 안내를 포털 운영사에 전달",
+     "summary": "협력사에 2027 계약서 검토 의견 회신 리마인드 발송",
      "deadline": "",
      "action": "참고"
     },
     {
-     "received": "2026-12-10 16:23",
-     "folder": "콘텐츠운영팀",
-     "from": "윤*원",
-     "org": "엠서클",
-     "subject": "FW: [닥터빌] 골프 웨비나 연계 닥터빌 회원 전용 기획전 오픈 문의의 건",
-     "category": "팀원 진행",
-     "summary": "제로샵 기획전 회신 내용을 연자 측에 전달",
+     "received": "2026-12-14 08:50",
+     "folder": "받은메일함",
+     "from": "닥*빌",
+     "org": "시스템",
+     "subject": "[닥터빌] 회원 현황 (2026년 12월 14일)",
+     "category": "기타",
+     "summary": "일일 회원 현황 자동 알림",
      "deadline": "",
-     "action": "참고"
+     "action": ""
     },
     {
-     "received": "2026-12-10 16:12",
-     "folder": "콘텐츠운영팀",
-     "from": "윤*원",
-     "org": "엠서클",
-     "subject": "[요청] 제로샵 배너 게재 요청의 건 (골프캠프 기획전)",
-     "category": "팀원 진행",
-     "summary": "골프캠프 기획전 제로샵 배너 게재를 배너 담당에게 요청",
+     "received": "2026-12-14 08:45",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "뉴스 다이제스트",
+     "subject": "[뉴스 다이제스트] 제약·헬스케어 · 2026-12-14",
+     "category": "기타",
+     "summary": "뉴스 다이제스트",
      "deadline": "",
-     "action": "참고"
+     "action": ""
     },
     {
-     "received": "2026-12-10 15:29",
-     "folder": "팜빌",
-     "from": "김*환",
-     "org": "엠서클",
-     "subject": "[팜빌] 배너게재요청_2***-**-*****6 프리미엄 답변",
-     "category": "팀원 진행",
-     "summary": "팜빌 프리미엄 답변 배너 게재를 운영사에 요청",
+     "received": "2026-12-14 07:39",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "대웅제약",
+     "subject": "[12/14] 주요기사",
+     "category": "기타",
+     "summary": "주요기사 공지",
      "deadline": "",
-     "action": "참고"
+     "action": ""
     },
     {
-     "received": "2026-12-10 14:46",
-     "folder": "마케팅팀",
-     "from": "김*영",
-     "org": "엠서클",
-     "subject": "[닥터빌 마케팅팀] 심화설문 포인트 수동 지급 요청_12/7, 12/9 행사 총 2건",
-     "category": "팀원 진행",
-     "summary": "마케팅팀이 심화설문 포인트 수동 지급을 정산 담당에게 요청",
+     "received": "2026-12-14 06:04",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "하이닥",
+     "subject": "하이닥 해외의학정보 및 학술 기사",
+     "category": "기타",
+     "summary": "해외의학정보",
      "deadline": "",
-     "action": "참고"
+     "action": ""
     },
     {
-     "received": "2026-12-10 14:26",
-     "folder": "콘텐츠운영팀",
-     "from": "김*민",
-     "org": "엠서클",
-     "subject": "RE: [닥터빌] 팝업 배너 세팅 요청의 건_총 4일",
-     "category": "팀원 진행",
-     "summary": "팝업 이미지 교체·메인 A 배너 세팅 완료 회신",
+     "received": "2026-12-13 16:30",
+     "folder": "받은메일함",
+     "from": "ChatGPT",
+     "org": "OpenAI",
+     "subject": "사진을 새로운 느낌으로 연출해 보세요",
+     "category": "기타",
+     "summary": "광고성 안내",
      "deadline": "",
-     "action": "참고"
+     "action": ""
     },
     {
-     "received": "2026-12-10 14:26",
-     "folder": "콘텐츠운영팀",
-     "from": "윤*원",
-     "org": "엠서클",
-     "subject": "Re: [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건",
-     "category": "팀원 진행",
-     "summary": "협력사에 내부 결재용 계약 정보 회신 요청",
-     "deadline": "12/15",
-     "action": "참고"
+     "received": "2026-12-13 08:45",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "뉴스 다이제스트",
+     "subject": "[뉴스 다이제스트] 제약·헬스케어 · 2026-12-13",
+     "category": "기타",
+     "summary": "뉴스 다이제스트",
+     "deadline": "",
+     "action": ""
     },
     {
-     "received": "2026-12-10 14:04",
-     "folder": "콘텐츠운영팀",
-     "from": "윤*원",
-     "org": "엠서클",
-     "subject": "(리마인드) [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건",
-     "category": "팀원 진행",
-     "summary": "파트너 제휴 계약 검토 의견 리마인드 발송",
-     "deadline": "12/15",
-     "action": "참고"
+     "received": "2026-12-12 18:06",
+     "folder": "받은메일함",
+     "from": "Slack",
+     "org": "Slack",
+     "subject": "Slack Pro 플랜 평가판이 종료됨",
+     "category": "기타",
+     "summary": "평가판 종료 안내",
+     "deadline": "",
+     "action": ""
     },
     {
-     "received": "2026-12-10 13:59",
-     "folder": "콘텐츠운영팀",
-     "from": "윤*원",
-     "org": "엠서클",
-     "subject": "(리마인드) [닥터빌] 2027년 계약서 검토 의견 회신 요청의 건",
-     "category": "팀원 진행",
-     "summary": "파트너 제휴 계약 확인 회신 리마인드 발송",
-     "deadline": "12/15",
-     "action": "참고"
+     "received": "2026-12-12 16:13",
+     "folder": "받은메일함",
+     "from": "Notion",
+     "org": "Notion",
+     "subject": "Notion 팀스페이스에서 팀원들과 함께하세요.",
+     "category": "기타",
+     "summary": "광고성 안내",
+     "deadline": "",
+     "action": ""
+    },
+    {
+     "received": "2026-12-11 14:56",
+     "folder": "받은메일함",
+     "from": "Anthropic",
+     "org": "Anthropic",
+     "subject": "Claude의 보안 링크가 도착했습니다",
+     "category": "기타",
+     "summary": "보안 링크 알림",
+     "deadline": "",
+     "action": ""
+    },
+    {
+     "received": "2026-12-11 14:03",
+     "folder": "받은메일함",
+     "from": "Google",
+     "org": "Google",
+     "subject": "doctorville***@gmail.com 관련 보안 경고",
+     "category": "기타",
+     "summary": "공용 구글 계정 보안 경고 알림 — 계정 활동 확인 권장",
+     "deadline": "",
+     "action": "보안 활동 확인"
+    },
+    {
+     "received": "2026-12-11 08:45",
+     "folder": "받은메일함",
+     "from": "",
+     "org": "뉴스 다이제스트",
+     "subject": "[뉴스 다이제스트] 제약·헬스케어 · 2026-12-11",
+     "category": "기타",
+     "summary": "뉴스 다이제스트",
+     "deadline": "",
+     "action": ""
     },
     {
      "received": "2026-12-11 08:00",
@@ -787,29 +877,7 @@
      "org": "시스템",
      "subject": "[닥터빌] 관리자 포인트 지급 내역 (기준일 : 2026-12-10)",
      "category": "기타",
-     "summary": "관리자 포인트 지급 일일 내역 자동 알림",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-11 07:45",
-     "folder": "받은메일함",
-     "from": "박*호",
-     "org": "대웅제약",
-     "subject": "[12/11] 주요기사",
-     "category": "기타",
-     "summary": "일일 주요기사 공유",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-11 06:04",
-     "folder": "받은메일함",
-     "from": "",
-     "org": "대웅제약",
-     "subject": "하이닥 해외의학정보 및 학술 기사",
-     "category": "기타",
-     "summary": "해외의학정보 뉴스레터",
+     "summary": "관리자 포인트 지급 내역 자동 알림",
      "deadline": "",
      "action": ""
     },
@@ -817,96 +885,31 @@
      "received": "2026-12-10 19:43",
      "folder": "받은메일함",
      "from": "모**인",
-     "org": "시스템",
-     "subject": "[서명완료] (닥터빌,팜빌) 비학술 강의 계약서(261214)_류*형",
+     "org": "모두싸인",
+     "subject": "[서명완료] (닥터빌,팜빌) 비학술 강의 계약서(261214) 서명 완료",
      "category": "기타",
-     "summary": "12/14 골프 강의 연자 강의계약 서명 완료 알림",
+     "summary": "12/14 비학술 강의 계약서 서명 완료 알림",
      "deadline": "",
      "action": ""
     },
     {
      "received": "2026-12-10 17:48",
      "folder": "받은메일함",
-     "from": "비즈플레이",
+     "from": "닥*빌",
      "org": "시스템",
-     "subject": "[엠서클] NCP 클라우드 서비스 이용 지출 상신 결재완료",
+     "subject": "[닥터빌] 닥터빌 브랜드존 제품문의(샘플신청)가 등록되었습니다.",
      "category": "기타",
-     "summary": "컨퍼런스빌 NCP 클라우드 지출 결재 완료 알림",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-10 17:46",
-     "folder": "받은메일함",
-     "from": "비즈플레이",
-     "org": "시스템",
-     "subject": "[엠서클] NCP 클라우드 서비스 이용 지출 상신 결재의견 추가",
-     "category": "기타",
-     "summary": "지출 상신 결재의견 추가 알림",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-10 16:41",
-     "folder": "받은메일함",
-     "from": "모**인",
-     "org": "시스템",
-     "subject": "[서명시작] (닥터빌) 비학술 강의 계약서(270115)",
-     "category": "기타",
-     "summary": "1/15 강의 계약 서명 시작 알림",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-10 16:39",
-     "folder": "받은메일함",
-     "from": "모**인",
-     "org": "시스템",
-     "subject": "[서명시작] (닥터빌,팜빌) 비학술 강의 계약서(261214)",
-     "category": "기타",
-     "summary": "12/14 강의 계약 서명 시작 알림",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-10 14:53",
-     "folder": "받은메일함",
-     "from": "Google",
-     "org": "시스템",
-     "subject": "doctorville***@gmail.com 관련 보안 경고",
-     "category": "기타",
-     "summary": "공용 구글 계정 보안 경고 알림(본인 로그인 여부 확인 권장)",
-     "deadline": "",
-     "action": "계정 활동 확인"
-    },
-    {
-     "received": "2026-12-10 14:51",
-     "folder": "받은메일함",
-     "from": "Google",
-     "org": "시스템",
-     "subject": "doctorville***@gmail.com 관련 보안 경고",
-     "category": "기타",
-     "summary": "공용 구글 계정 보안 경고 알림",
-     "deadline": "",
-     "action": ""
-    },
-    {
-     "received": "2026-12-10 14:50",
-     "folder": "받은메일함",
-     "from": "Google",
-     "org": "시스템",
-     "subject": "doctorville***@gmail.com 관련 보안 경고",
-     "category": "기타",
-     "summary": "공용 구글 계정 보안 경고 알림",
+     "summary": "브랜드존 샘플신청 등록 알림",
      "deadline": "",
      "action": ""
     }
    ],
    "counts": {
-    "즉시 대응": 5,
-    "협력사·외부": 12,
-    "팀원 진행": 12,
-    "기타": 11
+    "즉시 대응": 6,
+    "협력사·외부": 9,
+    "내부 공유": 1,
+    "팀원 진행": 10,
+    "기타": 14
    }
   }
  },
@@ -914,7 +917,7 @@
   "calendarName": "업무",
   "range": [
    "2026-12-01",
-   "2027-01-24"
+   "2027-01-27"
   ],
   "events": [
    {
@@ -1372,6 +1375,14 @@
     "allDay": false,
     "location": "",
     "source": "manual"
+   },
+   {
+    "title": "[회의] 주간 업무 보고",
+    "start": "2027-01-26T09:00",
+    "end": "2027-01-26T11:00",
+    "allDay": false,
+    "location": "",
+    "source": "works"
    }
   ]
  },
@@ -1465,7 +1476,7 @@
     "org": "대웅제약 영업지원팀",
     "subject": "[요청] 26.11월 엠서클 고객관리대행 서비스 수수료 확인 요청 건",
     "kind": "정산",
-    "summary": "11월 수수료 정산 확인 요청(RAW 데이터 차이 12월 중 정리 요청)"
+    "summary": "11월 수수료 정산 확인 요청(RAW-수수료 데이터 차이 12월 중 정리 요청)"
    },
    {
     "date": "2026-11-26 09:21",
@@ -1474,7 +1485,7 @@
     "org": "엠서클",
     "subject": "[닥터빌] '남도처' 콘텐츠 운영 업무 이관에 따른 업무 프로세스 및 자문 요청의 건",
     "kind": "발송",
-    "summary": "남도처 콘텐츠 운영 업무 이관에 따른 프로세스·자문 요청"
+    "summary": "남도처 콘텐츠 업무 이관에 따른 프로세스 자문 요청"
    }
   ],
   "pending": [],
@@ -1639,6 +1650,20 @@
  "advisors": {
   "requests": [
    {
+    "mailId": 7695,
+    "date": "2026-12-11 09:50",
+    "consultId": "39",
+    "subject": "[요청] ID:39 자문위원 등록 요청_12/11",
+    "type": "등록",
+    "requester": "구*서",
+    "replyDate": "2026-12-11 12:31",
+    "status": "등록완료(예외있음)",
+    "ageHours": 71,
+    "parsed": true,
+    "persons": 12,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
+   },
+   {
     "mailId": 7581,
     "date": "2026-12-09 13:30",
     "consultId": "41",
@@ -1647,7 +1672,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-09 13:34",
     "status": "등록완료",
-    "ageHours": 43,
+    "ageHours": 116,
     "parsed": true,
     "persons": 4,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1661,7 +1686,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-09 13:38",
     "status": "등록완료",
-    "ageHours": 67,
+    "ageHours": 139,
     "parsed": true,
     "persons": 14,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1675,7 +1700,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-08 10:01",
     "status": "등록완료",
-    "ageHours": 71,
+    "ageHours": 143,
     "parsed": true,
     "persons": 1,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1689,7 +1714,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-07 12:27",
     "status": "등록완료(예외있음)",
-    "ageHours": 183,
+    "ageHours": 256,
     "parsed": true,
     "persons": 17,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1703,7 +1728,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-03 15:54",
     "status": "등록완료(예외있음)",
-    "ageHours": 185,
+    "ageHours": 258,
     "parsed": true,
     "persons": 3,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1717,7 +1742,7 @@
     "requester": "구*서",
     "replyDate": "2026-12-02 08:49",
     "status": "등록완료",
-    "ageHours": 232,
+    "ageHours": 305,
     "parsed": true,
     "persons": 7,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1731,7 +1756,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-25 10:27",
     "status": "등록완료(예외있음)",
-    "ageHours": 398,
+    "ageHours": 470,
     "parsed": true,
     "persons": 22,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1745,7 +1770,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-24 17:05",
     "status": "등록완료(예외있음)",
-    "ageHours": 400,
+    "ageHours": 472,
     "parsed": true,
     "persons": 61,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1759,7 +1784,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-25 09:34",
     "status": "등록완료(예외있음)",
-    "ageHours": 433,
+    "ageHours": 505,
     "parsed": true,
     "persons": 33,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1773,7 +1798,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-17 16:45",
     "status": "회신(확인중)",
-    "ageHours": 572,
+    "ageHours": 645,
     "parsed": true,
     "persons": 7,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1787,7 +1812,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-17 16:39",
     "status": "등록완료",
-    "ageHours": 574,
+    "ageHours": 647,
     "parsed": true,
     "persons": 3,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1801,7 +1826,7 @@
     "requester": "김*민",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 589,
+    "ageHours": 662,
     "parsed": false,
     "persons": null
    },
@@ -1814,7 +1839,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-16 14:29",
     "status": "등록완료",
-    "ageHours": 598,
+    "ageHours": 670,
     "parsed": true,
     "persons": 57,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1828,7 +1853,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-13 17:08",
     "status": "등록완료",
-    "ageHours": 667,
+    "ageHours": 739,
     "parsed": true,
     "persons": 12,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1842,7 +1867,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-13 17:25",
     "status": "등록완료(예외있음)",
-    "ageHours": 667,
+    "ageHours": 740,
     "parsed": true,
     "persons": 68,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1856,7 +1881,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-11 18:29",
     "status": "등록완료",
-    "ageHours": 713,
+    "ageHours": 785,
     "parsed": true,
     "persons": 12,
     "consultTitle": "릭시아나(Edoxaban)의 임상적 활용 경험 및 향후 치료 전략에 대한 전문가 자문"
@@ -1870,7 +1895,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-11 11:30",
     "status": "회신(확인중)",
-    "ageHours": 718,
+    "ageHours": 790,
     "parsed": true,
     "persons": 1,
     "consultTitle": "자문위원 닥터빌 계정 확인 요청"
@@ -1884,7 +1909,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-11 11:34",
     "status": "등록완료(예외있음)",
-    "ageHours": 718,
+    "ageHours": 791,
     "parsed": true,
     "persons": 9,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1898,7 +1923,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-04 17:07",
     "status": "등록완료(예외있음)",
-    "ageHours": 904,
+    "ageHours": 977,
     "parsed": true,
     "persons": 11,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1912,7 +1937,7 @@
     "requester": "김*민",
     "replyDate": "2026-11-02 15:00",
     "status": "등록완료",
-    "ageHours": 1024,
+    "ageHours": 1097,
     "parsed": true,
     "persons": 42,
     "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
@@ -1926,7 +1951,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-29 10:49",
     "status": "등록완료",
-    "ageHours": 1032,
+    "ageHours": 1105,
     "parsed": true,
     "persons": 2,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1940,7 +1965,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-28 14:25",
     "status": "등록완료",
-    "ageHours": 1071,
+    "ageHours": 1143,
     "parsed": true,
     "persons": 5,
     "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
@@ -1953,10 +1978,11 @@
     "type": "등록",
     "requester": "김*민",
     "replyDate": "2026-10-22 17:30",
-    "status": "등록완료",
-    "ageHours": 1193,
-    "parsed": false,
-    "persons": null
+    "status": "등록완료(예외있음)",
+    "ageHours": 1266,
+    "parsed": true,
+    "persons": 9,
+    "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)"
    },
    {
     "mailId": 5276,
@@ -1967,7 +1993,7 @@
     "requester": "김*민",
     "replyDate": "2026-10-21 09:17",
     "status": "등록완료",
-    "ageHours": 1225,
+    "ageHours": 1297,
     "parsed": false,
     "persons": null
    },
@@ -1980,9 +2006,10 @@
     "requester": "김*민",
     "replyDate": "2026-10-21 09:20",
     "status": "등록완료",
-    "ageHours": 1273,
-    "parsed": false,
-    "persons": null
+    "ageHours": 1345,
+    "parsed": true,
+    "persons": 3,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
    },
    {
     "mailId": 5023,
@@ -1993,9 +2020,10 @@
     "requester": "김*민",
     "replyDate": "2026-10-13 10:51",
     "status": "등록완료",
-    "ageHours": 1415,
-    "parsed": false,
-    "persons": null
+    "ageHours": 1488,
+    "parsed": true,
+    "persons": 5,
+    "consultTitle": "[세비카] 세비카 HCT 자문(SPOIILER 연구)_6"
    },
    {
     "mailId": 4094,
@@ -2006,7 +2034,7 @@
     "requester": "김*민",
     "replyDate": "2026-09-04 11:19",
     "status": "등록완료",
-    "ageHours": 2350,
+    "ageHours": 2422,
     "parsed": false,
     "persons": null
    },
@@ -2019,7 +2047,7 @@
     "requester": "이*아",
     "replyDate": "2026-08-19 09:25",
     "status": "등록완료(예외있음)",
-    "ageHours": 2736,
+    "ageHours": 2808,
     "parsed": false,
     "persons": null
    },
@@ -2032,9 +2060,10 @@
     "requester": "이*아",
     "replyDate": "2026-08-18 16:41",
     "status": "등록완료",
-    "ageHours": 2753,
-    "parsed": false,
-    "persons": null
+    "ageHours": 2826,
+    "parsed": true,
+    "persons": 2,
+    "consultTitle": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문"
    },
    {
     "mailId": 3420,
@@ -2045,7 +2074,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 2855,
+    "ageHours": 2928,
     "parsed": false,
     "persons": null
    },
@@ -2058,7 +2087,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 2902,
+    "ageHours": 2975,
     "parsed": false,
     "persons": null
    },
@@ -2071,9 +2100,10 @@
     "requester": "이*아",
     "replyDate": "2026-08-11 08:32",
     "status": "등록완료",
-    "ageHours": 2943,
-    "parsed": false,
-    "persons": null
+    "ageHours": 3016,
+    "parsed": true,
+    "persons": 3,
+    "consultTitle": "세비카 HCT 자문(SPOIILER 연구) — 자문 배포 및 등록"
    },
    {
     "mailId": 3086,
@@ -2084,7 +2114,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-29 14:09",
     "status": "회수완료",
-    "ageHours": 3235,
+    "ageHours": 3307,
     "parsed": false,
     "persons": null
    },
@@ -2097,7 +2127,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-29 11:01",
     "status": "등록완료",
-    "ageHours": 3238,
+    "ageHours": 3310,
     "parsed": false,
     "persons": null
    },
@@ -2110,7 +2140,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-28 17:49",
     "status": "등록완료",
-    "ageHours": 3257,
+    "ageHours": 3330,
     "parsed": false,
     "persons": null
    },
@@ -2123,7 +2153,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-27 14:33",
     "status": "등록완료",
-    "ageHours": 3283,
+    "ageHours": 3355,
     "parsed": false,
     "persons": null
    },
@@ -2136,7 +2166,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-24 18:49",
     "status": "등록완료",
-    "ageHours": 3352,
+    "ageHours": 3424,
     "parsed": false,
     "persons": null
    },
@@ -2149,7 +2179,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-24 18:49",
     "status": "등록완료",
-    "ageHours": 3356,
+    "ageHours": 3428,
     "parsed": false,
     "persons": null
    },
@@ -2162,7 +2192,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-21 14:24",
     "status": "등록완료",
-    "ageHours": 3451,
+    "ageHours": 3524,
     "parsed": false,
     "persons": null
    },
@@ -2175,7 +2205,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-09 14:36",
     "status": "회수완료",
-    "ageHours": 3719,
+    "ageHours": 3791,
     "parsed": false,
     "persons": null
    },
@@ -2188,7 +2218,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-08 13:31",
     "status": "등록완료",
-    "ageHours": 3739,
+    "ageHours": 3812,
     "parsed": false,
     "persons": null
    },
@@ -2201,7 +2231,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-08 10:40",
     "status": "등록완료",
-    "ageHours": 3743,
+    "ageHours": 3816,
     "parsed": false,
     "persons": null
    },
@@ -2214,7 +2244,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 3859,
+    "ageHours": 3932,
     "parsed": false,
     "persons": null
    },
@@ -2227,7 +2257,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-03 12:52",
     "status": "회신(확인중)",
-    "ageHours": 3863,
+    "ageHours": 3935,
     "parsed": false,
     "persons": null
    },
@@ -2240,7 +2270,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-02 16:28",
     "status": "회수완료",
-    "ageHours": 3881,
+    "ageHours": 3953,
     "parsed": false,
     "persons": null
    },
@@ -2253,7 +2283,7 @@
     "requester": "이*아",
     "replyDate": "2026-07-01 08:33",
     "status": "회수완료",
-    "ageHours": 3953,
+    "ageHours": 4026,
     "parsed": false,
     "persons": null
    },
@@ -2266,7 +2296,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-26 16:30",
     "status": "회신(확인중)",
-    "ageHours": 4025,
+    "ageHours": 4097,
     "parsed": false,
     "persons": null
    },
@@ -2279,7 +2309,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-26 13:14",
     "status": "회신(확인중)",
-    "ageHours": 4029,
+    "ageHours": 4102,
     "parsed": false,
     "persons": null
    },
@@ -2292,7 +2322,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-24 14:30",
     "status": "등록완료(예외있음)",
-    "ageHours": 4074,
+    "ageHours": 4147,
     "parsed": false,
     "persons": null
    },
@@ -2305,7 +2335,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-23 11:24",
     "status": "등록완료",
-    "ageHours": 4104,
+    "ageHours": 4176,
     "parsed": false,
     "persons": null
    },
@@ -2318,7 +2348,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-22 13:24",
     "status": "등록완료",
-    "ageHours": 4125,
+    "ageHours": 4197,
     "parsed": false,
     "persons": null
    },
@@ -2331,7 +2361,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-22 09:31",
     "status": "등록완료",
-    "ageHours": 4191,
+    "ageHours": 4264,
     "parsed": false,
     "persons": null
    },
@@ -2344,7 +2374,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4215,
+    "ageHours": 4288,
     "parsed": false,
     "persons": null
    },
@@ -2357,7 +2387,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4216,
+    "ageHours": 4288,
     "parsed": false,
     "persons": null
    },
@@ -2370,7 +2400,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4216,
+    "ageHours": 4289,
     "parsed": false,
     "persons": null
    },
@@ -2383,7 +2413,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4217,
+    "ageHours": 4289,
     "parsed": false,
     "persons": null
    },
@@ -2396,7 +2426,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-18 15:47",
     "status": "등록완료",
-    "ageHours": 4217,
+    "ageHours": 4290,
     "parsed": false,
     "persons": null
    },
@@ -2409,7 +2439,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-18 09:17",
     "status": "등록완료",
-    "ageHours": 4224,
+    "ageHours": 4296,
     "parsed": false,
     "persons": null
    },
@@ -2422,7 +2452,7 @@
     "requester": "이*아",
     "replyDate": "",
     "status": "미회신",
-    "ageHours": 4240,
+    "ageHours": 4313,
     "parsed": false,
     "persons": null
    },
@@ -2435,7 +2465,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-17 16:24",
     "status": "등록완료",
-    "ageHours": 4240,
+    "ageHours": 4313,
     "parsed": false,
     "persons": null
    },
@@ -2448,7 +2478,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-17 15:18",
     "status": "등록완료",
-    "ageHours": 4241,
+    "ageHours": 4314,
     "parsed": false,
     "persons": null
    },
@@ -2461,7 +2491,7 @@
     "requester": "김*민",
     "replyDate": "2026-06-16 11:11",
     "status": "등록완료",
-    "ageHours": 4270,
+    "ageHours": 4343,
     "parsed": false,
     "persons": null
    },
@@ -2474,7 +2504,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-15 16:48",
     "status": "등록완료",
-    "ageHours": 4288,
+    "ageHours": 4361,
     "parsed": false,
     "persons": null
    },
@@ -2487,7 +2517,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-12 15:51",
     "status": "등록완료",
-    "ageHours": 4362,
+    "ageHours": 4434,
     "parsed": false,
     "persons": null
    },
@@ -2500,7 +2530,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-11 13:44",
     "status": "등록완료(예외있음)",
-    "ageHours": 4387,
+    "ageHours": 4460,
     "parsed": false,
     "persons": null
    },
@@ -2513,7 +2543,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-11 08:59",
     "status": "등록완료",
-    "ageHours": 4392,
+    "ageHours": 4465,
     "parsed": false,
     "persons": null
    },
@@ -2526,7 +2556,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-10 09:36",
     "status": "등록완료",
-    "ageHours": 4415,
+    "ageHours": 4488,
     "parsed": false,
     "persons": null
    },
@@ -2539,7 +2569,7 @@
     "requester": "김*민",
     "replyDate": "2026-06-10 09:35",
     "status": "등록완료(예외있음)",
-    "ageHours": 4416,
+    "ageHours": 4488,
     "parsed": false,
     "persons": null
    },
@@ -2552,7 +2582,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-09 16:37",
     "status": "회신(확인중)",
-    "ageHours": 4432,
+    "ageHours": 4505,
     "parsed": false,
     "persons": null
    },
@@ -2565,7 +2595,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-09 15:00",
     "status": "등록완료",
-    "ageHours": 4435,
+    "ageHours": 4508,
     "parsed": false,
     "persons": null
    },
@@ -2578,7 +2608,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-04 16:54",
     "status": "등록완료",
-    "ageHours": 4555,
+    "ageHours": 4628,
     "parsed": false,
     "persons": null
    },
@@ -2591,7 +2621,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-02 17:43",
     "status": "등록완료",
-    "ageHours": 4599,
+    "ageHours": 4672,
     "parsed": false,
     "persons": null
    },
@@ -2604,7 +2634,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-02 17:43",
     "status": "등록완료",
-    "ageHours": 4608,
+    "ageHours": 4680,
     "parsed": false,
     "persons": null
    },
@@ -2617,7 +2647,7 @@
     "requester": "이*아",
     "replyDate": "2026-06-01 16:29",
     "status": "등록완료",
-    "ageHours": 4624,
+    "ageHours": 4697,
     "parsed": false,
     "persons": null
    },
@@ -2630,7 +2660,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-31 18:46",
     "status": "등록완료",
-    "ageHours": 4695,
+    "ageHours": 4768,
     "parsed": false,
     "persons": null
    },
@@ -2643,7 +2673,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-31 18:46",
     "status": "등록완료",
-    "ageHours": 4697,
+    "ageHours": 4770,
     "parsed": false,
     "persons": null
    },
@@ -2656,7 +2686,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-27 11:14",
     "status": "등록완료(예외있음)",
-    "ageHours": 4750,
+    "ageHours": 4823,
     "parsed": false,
     "persons": null
    },
@@ -2669,7 +2699,7 @@
     "requester": "이*아",
     "replyDate": "2026-05-22 15:33",
     "status": "등록완료(예외있음)",
-    "ageHours": 4866,
+    "ageHours": 4939,
     "parsed": false,
     "persons": null
    },
@@ -2682,12 +2712,144 @@
     "requester": "이*아",
     "replyDate": "2026-05-21 14:05",
     "status": "등록완료(예외있음)",
-    "ageHours": 4892,
+    "ageHours": 4964,
     "parsed": false,
     "persons": null
    }
   ],
   "persons": [
+   {
+    "consultId": "39",
+    "name": "이*희",
+    "email": "tjgmld***@naver.com",
+    "hospital": "아산연세베스트내과의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "신*선",
+    "email": "dbp***@naver.com",
+    "hospital": "풍동바른내과의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*만",
+    "email": "gyum***@naver.com",
+    "hospital": "풍동든든한365의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*규",
+    "email": "broq***@gmail.com",
+    "hospital": "풍동든든한365의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "고*훈",
+    "email": "kkt6***@naver.com",
+    "hospital": "파주서울의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "통합회원 검색 안 됨",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "이*현",
+    "email": "jhl***@naver.com",
+    "hospital": "류마성모신경과내과",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "임*철",
+    "email": "sclimc***@naver.com",
+    "hospital": "류마성모신경과내과",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "최*원",
+    "email": "cso178***@naver.com",
+    "hospital": "연풍의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "장*",
+    "email": "msjan***@naver.com",
+    "hospital": "더나은의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*영",
+    "email": "bike***@naver.com",
+    "hospital": "서울늘편한내과",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "오*필",
+    "email": "okfeel0***@naver.com",
+    "hospital": "정직한마디신경과의원",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "오*영",
+    "email": "ind***@hanmail.net",
+    "hospital": "서울늘편한내과",
+    "reqDate": "2026-12-11 09:50",
+    "regDate": "2026-12-11 12:31",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
    {
     "consultId": "41",
     "name": "이*아",
@@ -6988,17 +7150,270 @@
     "status": "등록완료",
     "note": "",
     "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "정*",
+    "email": "colak***@naver.com",
+    "hospital": "성빈센트병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "김*윤",
+    "email": "med***@gmail.com",
+    "hospital": "고대안산병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "비회원",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "박*선",
+    "email": "lola9***@naver.com",
+    "hospital": "부천세종병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "류*영",
+    "email": "0_ow***@naver.com",
+    "hospital": "인천성모병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "권*훈",
+    "email": "stephk***@yahoo.co.kr",
+    "hospital": "인천세종병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "",
+    "status": "등록불가",
+    "note": "비회원",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "이*원",
+    "email": "ljwcar***@yonsei.ac.kr",
+    "hospital": "원주세브란스기독병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "전*성",
+    "email": "nah***@yonsei.ac.kr",
+    "hospital": "원주세브란스기독병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "윤*진",
+    "email": "you***@yonsei.ac.kr",
+    "hospital": "원주세브란스기독병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "김*용",
+    "email": "ksyeca***@gmail.com",
+    "hospital": "원주세브란스기독병원",
+    "reqDate": "2026-10-22 15:22",
+    "regDate": "2026-10-22 17:30",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "양*훈",
+    "email": "newtur***@gmail.com",
+    "hospital": "서울대학교병원",
+    "reqDate": "2026-10-19 07:56",
+    "regDate": "2026-10-21 09:20",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "곽*구",
+    "email": "sgkwak***@gmal.com",
+    "hospital": "서울대학교병원",
+    "reqDate": "2026-10-19 07:56",
+    "regDate": "2026-10-21 09:20",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "한*문",
+    "email": "daniel4***@gmail.com",
+    "hospital": "서울대학교병원",
+    "reqDate": "2026-10-19 07:56",
+    "regDate": "2026-10-21 09:20",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "기*재",
+    "email": "bonds0***@naver.com",
+    "hospital": "조선대병원",
+    "reqDate": "2026-10-13 09:11",
+    "regDate": "2026-10-13 10:51",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "임*환",
+    "email": "kalmiar***@naver.com",
+    "hospital": "전남대병원",
+    "reqDate": "2026-10-13 09:11",
+    "regDate": "2026-10-13 10:51",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "임*홍",
+    "email": "umcme***@gmail.com",
+    "hospital": "군산의료원",
+    "reqDate": "2026-10-13 09:11",
+    "regDate": "2026-10-13 10:51",
+    "status": "등록완료",
+    "note": "요청 아이디와 다른 계정으로 등록",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "오*식",
+    "email": "hazeln***@naver.com",
+    "hospital": "예수병원",
+    "reqDate": "2026-10-13 09:11",
+    "regDate": "2026-10-13 10:51",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "41",
+    "name": "임*민",
+    "email": "perhapsl***@naver.com",
+    "hospital": "성가롤로병원",
+    "reqDate": "2026-10-13 09:11",
+    "regDate": "2026-10-13 10:51",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "김*준",
+    "email": "cardio***@gmail.com",
+    "hospital": "사랑의내과",
+    "reqDate": "2026-08-18 15:18",
+    "regDate": "2026-08-18 16:41",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "39",
+    "name": "박*준",
+    "email": "p262***@gmail.com",
+    "hospital": "삼송리더스내과",
+    "reqDate": "2026-08-18 15:18",
+    "regDate": "2026-08-18 16:41",
+    "status": "등록완료",
+    "note": "",
+    "type": "등록"
+   },
+   {
+    "consultId": "28",
+    "name": "박*종",
+    "email": "hjpark209***@gmail.com",
+    "hospital": "경북대벙원",
+    "reqDate": "2026-08-10 17:14",
+    "regDate": "2026-08-11 08:32",
+    "status": "등록완료",
+    "note": "",
+    "type": "배포·등록"
+   },
+   {
+    "consultId": "28",
+    "name": "은*연",
+    "email": "eunm***@gmail.com",
+    "hospital": "칠곡경북대병원",
+    "reqDate": "2026-08-10 17:14",
+    "regDate": "2026-08-11 08:32",
+    "status": "등록완료",
+    "note": "",
+    "type": "배포·등록"
+   },
+   {
+    "consultId": "28",
+    "name": "권*혁",
+    "email": "ksp***@naver.com",
+    "hospital": "영남대병원",
+    "reqDate": "2026-08-10 17:14",
+    "regDate": "2026-08-11 08:32",
+    "status": "등록완료",
+    "note": "",
+    "type": "배포·등록"
    }
   ],
   "byConsult": [
    {
+    "consultId": "39",
+    "title": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문",
+    "requests": 59,
+    "done": 46,
+    "pending": 13,
+    "persons": 293,
+    "personsDone": 281,
+    "firstDate": "2026-05-22",
+    "lastDate": "2026-12-11"
+   },
+   {
     "consultId": "41",
-    "title": "[세비카] 세비카 HCT 자문(SPOIILER 연구)",
+    "title": "[세비카] 세비카 HCT 자문(SPOIILER 연구)_6",
     "requests": 10,
     "done": 9,
     "pending": 1,
-    "persons": 25,
-    "personsDone": 21,
+    "persons": 39,
+    "personsDone": 33,
     "firstDate": "2026-08-14",
     "lastDate": "2026-12-09"
    },
@@ -7014,19 +7429,8 @@
     "lastDate": "2026-12-08"
    },
    {
-    "consultId": "39",
-    "title": "[바로에젯] 이상지질혈증 환자에 Pitavastatin+Ezetimibe 병용 처방 자문",
-    "requests": 58,
-    "done": 45,
-    "pending": 13,
-    "persons": 276,
-    "personsDone": 265,
-    "firstDate": "2026-05-22",
-    "lastDate": "2026-12-01"
-   },
-   {
     "consultId": "기타",
-    "title": "자문위원 닥터빌 계정 확인 요청",
+    "title": "세비카 HCT 자문(SPOIILER 연구) — 자문 배포 및 등록",
     "requests": 4,
     "done": 3,
     "pending": 1,
@@ -7048,23 +7452,18 @@
    }
   ],
   "coverage": {
-   "requests": 79,
-   "parsed": 21,
-   "remaining": 58,
+   "requests": 80,
+   "parsed": 27,
+   "remaining": 53,
    "oldest": "2026-05-21"
   },
   "unparsed": [
    6430,
-   5347,
    5276,
-   5199,
-   5023,
    4094,
    3511,
-   3497,
    3420,
    3349,
-   3290,
    3063,
    3026,
    2973,
