@@ -335,6 +335,75 @@ def advisor_section(search, det, t):
                          'oldest': reqs[0]['date'][:10] if reqs else ''},
             'unparsed': [r['mailId'] for r in sorted(reqs, key=lambda x: x['date'], reverse=True) if not r['parsed'] and r['type'] != '회수']}, csvrows
 
+
+# ---------- To-do (우선순위 분류) ----------
+import hashlib
+PRI = ['긴급', '높음', '보통', '낮음']
+
+def make_todos(D, t):
+    today = t.strftime('%Y-%m-%d')
+    out = []
+    def add(src, key, pri, area, title, detail='', due='', link=''):
+        tid = hashlib.sha1(f'{src}|{key}'.encode('utf-8')).hexdigest()[:12]
+        out.append({'id': tid, 'priority': pri, 'area': area, 'title': title, 'detail': detail, 'due': due, 'link': link})
+    def days_to(d):
+        try: return (datetime.fromisoformat(d[:10]).date() - t.date()).days
+        except Exception: return None
+    # 1) 예약 업무 경고
+    for a in D.get('alerts', []):
+        if a.get('area') == '예약업무':
+            add('alert', a['text'][:60], '긴급' if a['level'] == 'error' else '높음', '예약 업무', a['text'], '', '', '#tasks')
+    # 2) 미확인 메일
+    for m in D.get('mail', {}).get('unread', {}).get('items', []):
+        cat, act = m.get('category'), (m.get('action') or '').strip()
+        dl = m.get('deadline') or ''
+        dd = days_to(dl) if re.match(r'\d{4}-\d{2}-\d{2}', dl) else None
+        if cat == '즉시 대응':
+            pri = '긴급' if (dd is None or dd <= 1) else '높음'
+        elif cat == '협력사·외부':
+            pri = '높음' if (dd is not None and dd <= 3) else ('보통' if act not in ('', '참고') else '낮음')
+        elif cat == '내부 공유':
+            pri = '보통' if act not in ('', '참고') else '낮음'
+        elif cat == '팀원 진행':
+            if act in ('', '참고') and not dl: continue
+            pri = '보통'
+        else:
+            continue
+        title = (act if act not in ('', '참고') else '확인') + ' — ' + m.get('subject', '')
+        add('mail', m.get('subject', '') + m.get('received', ''), pri, '메일·' + cat, title, m.get('summary', ''), dl, '#mail')
+    # 3) 마감 일정(오늘~7일)
+    for e in D.get('calendar', {}).get('events', []):
+        if not e['title'].startswith('[마감]'): continue
+        end = (e.get('end') or e['start'])[:10]
+        if end < today: continue
+        dd = days_to(e['start'])
+        if dd is None or dd > 7: continue
+        pri = '긴급' if dd <= 0 else ('높음' if dd <= 2 else '보통')
+        add('cal', e['title'] + e['start'], pri, '마감 일정', e['title'].replace('[마감] ', ''), e.get('location', ''), e['start'][:10], '#calendar')
+    # 4) 남도처
+    N = D.get('namdo', {})
+    for p in N.get('pending', []):
+        add('namdo', p['date'] + p['subject'], '긴급' if p.get('hours', 0) > 24 else '높음', '남도처',
+            '회신 필요 — ' + p['subject'], p.get('summary', ''), p['date'][:10], '#namdo')
+    for u in N.get('unsynced', []):
+        add('namdo-sync', u['date'] + u['subject'], '보통', '남도처', '관리대장 반영 확인 — ' + u['subject'], '', u['date'][:10], '#namdo')
+    # 5) 자문위원
+    for r in D.get('advisors', {}).get('requests', []):
+        age = r.get('ageHours', 99999)
+        if r['status'] in ('미회신', '회신(확인중)') and age < 24 * 14:
+            add('adv', str(r['mailId']), '긴급' if age > 24 else '높음', '자문위원',
+                f"ID:{r.get('consultId') or '-'} {r['type']} 요청 처리 — {r['status']}", r['date'], r['date'][:10], '#advisor')
+        elif '(예외있음)' in r['status'] and age < 24 * 14:
+            add('adv-exc', str(r['mailId']), '보통', '자문위원', f"ID:{r.get('consultId') or '-'} 등록 예외 대상 후속 확인",
+                '회신에 등록 불가·확인 필요 대상이 있음', r['date'][:10], '#advisor')
+    # 6) 심사청구 콘텐츠
+    lw = D.get('hira', {}).get('latest') or {}
+    if lw.get('status') == '미저장':
+        add('hira', lw['date'], '높음', '심사청구', f"{lw['date']} 주차 콘텐츠 생성 확인", 'Drive 결과 폴더 없음', lw['date'], '#hira')
+    out.sort(key=lambda x: (PRI.index(x['priority']), x['due'] or '9999'))
+    cnt = {p: sum(1 for x in out if x['priority'] == p) for p in PRI}
+    return {'items': out, 'counts': cnt}
+
 # ---------- main ----------
 def main():
     raw, out = sys.argv[1], sys.argv[2]
@@ -406,6 +475,7 @@ def main():
 
     data = {'generatedAt': t.strftime('%Y-%m-%d %H:%M'), 'tasks': tasks, 'alerts': alerts, 'mail': mail, 'calendar': cal,
             'namdo': namdo, 'hira': hira, 'advisors': adv}
+    data['todos'] = make_todos(data, t)
     json.dump(data, open(os.path.join(out, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with open(os.path.join(out, '자문위원_등록로그.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f); w.writerow(['자문ID', '자문명', '이름', '메일주소', '근무처', '요청일', '요청메일ID', '요청자', '등록일(회신)', '상태', '비고']); w.writerows(acsv)
