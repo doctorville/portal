@@ -145,7 +145,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
     <button type="button" data-svc="dv" aria-pressed="true">닥터빌</button>
     <button type="button" data-svc="pv" aria-pressed="false">팜빌</button>
   </div>
-  <span class="sub">디자인 아카이브(dv-pv-design-archive) 지면 규격·템플릿 기준</span>
+  <span class="sub">디자인 아카이브 지면 규격·템플릿 + 닥터빌 UI 시스템(컬러·Pretendard) 기준</span>
   <span class="sp"></span>
   <span class="engine" id="engineBadge">엔진 확인 중…</span>
 </header>
@@ -249,7 +249,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
       <div id="bgProps" class="small">시안을 생성하면 표시됩니다.</div>
     </section>
     <section class="card">
-      <h2>규칙 검수</h2>
+      <h2>규칙 검수<span class="opt"><button type="button" class="btn ghost sm" id="snapDS" title="글자·버튼 색을 가장 가까운 UI 시스템 팔레트 색으로 바꾸고 대비를 다시 맞춥니다">UI 색으로 맞추기</button></span></h2>
       <ul class="checks" id="checks"><li class="info"><i>·</i>시안 생성 후 아카이브 규칙으로 자동 검수합니다.</li></ul>
     </section>
     <section class="card">
@@ -274,6 +274,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
   </div>
 </div>
 
+<datalist id="dsColors"></datalist>
 <script>
 'use strict';
 /* =====================================================================
@@ -284,13 +285,30 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
    ===================================================================== */
 const SVC = {dv:{name:'닥터빌'}, pv:{name:'팜빌'}};
 
+/* ---- 닥터빌 UI 시스템 (Figma doctorvill_UI_system · SYSTEM 페이지, 2026-12-18 화면 확인) ---- */
+const DS={
+  font:'Pretendard Variable', lh:1.5, lsPx:-0.5,           // 서체 Pretendard 단일 · 줄간격 150% · 자간 -0.5px
+  radius:[2,4,6,10,16,100],                               // 2 라벨·배지 / 4 인풋·작은버튼 / 6 버튼·팝업버튼 / 10 카드·배너·박스 / 16 모달 / 100 필 버튼·칩
+  colors:[
+    ['#2979FF','Primary Main','대표 컬러·주요 버튼'],['#4DA1FF','Primary Light','보조 버튼·확인 버튼'],['#6B93DA','Primary Sub','공지 라벨·보조 강조'],
+    ['#FF471C','Live','LIVE 라벨·에러·필수'],['#FF550C','Orange','이벤트·프로모션 강조'],['#EB8214','Point','포인트·경고'],['#6F13E6','Quiz','브랜드존 퀴즈'],['#F1E7FD','Quiz BG','퀴즈 배경'],
+    ['#1E1E1E','Gray 900','본문 타이틀·기본 텍스트'],['#333333','Gray 800','본문 텍스트'],['#555555','Gray 700','서브 텍스트'],['#666666','Gray 600','보조 텍스트'],['#8A8A8E','Gray 500','캡션·플레이스홀더'],
+    ['#ABABAB','Gray 400','라인 버튼 보더'],['#DDDDDD','Gray 300','버튼 라인'],['#E5E5E5','Gray 200','인풋 보더·구분선'],['#EDEDED','Gray 150','디바이더'],['#F4F4F4','Gray 100','박스 배경'],['#F8F9FB','Gray 50','페이지 배경'],['#FFFFFF','White','카드·팝업 배경']],
+  gradient:['#1771FF','#8634F7'],                          // Gra_1 메인 배너/프로모션 배경 (화면 색 추출 근사값, 가로 방향)
+  // 사용 지양 컬러 → 대체 컬러
+  legacy:{'#2729D9':'#2979FF','#17A5FB':'#2979FF','#4EA1FF':'#4DA1FF','#019CFD':'#2979FF','#01C2FD':'#2979FF','#0EBCED':'#2979FF','#059CE5':'#2979FF','#626EE6':'#2979FF','#45C1A2':'#2979FF','#92A0B5':'#8A8A8E','#FC5F5F':'#FF471C','#484848':'#333333','#4A4A4A':'#333333','#E1E1E1':'#E5E5E5','#E2E2E2':'#E5E5E5','#E6E6E6':'#E5E5E5','#DCDCDC':'#E5E5E5'}
+};
+DS.set=new Set(DS.colors.map(c=>c[0]));
+function dsNearest(h){if(!isHex(h))return h;h=h.toUpperCase();if(DS.legacy[h])return DS.legacy[h];if(DS.set.has(h))return h;const A=hexRgb(h);let best=h,bd=1e9;for(const [c] of DS.colors){const B=hexRgb(c),d=(A[0]-B[0])**2*.3+(A[1]-B[1])**2*.59+(A[2]-B[2])**2*.11;if(d<bd){bd=d;best=c}}return best}
+const DS_RULES=['서체는 Pretendard 단일 사용 (나눔스퀘어네오·스포카한산스·돋움 등 레거시 서체 사용 안 함)','줄간격 150%, 자간 -0.5px 기본','글자·버튼 색은 UI 시스템 팔레트(Primary #2979FF·#4DA1FF·#6B93DA / Point #FF471C·#FF550C·#EB8214·#6F13E6 / Gray 900~White) 사용, 사용 지양 컬러(#2729D9·#17A5FB 등 비슷한 파랑)는 대체 컬러로','라운드는 2·4·6·10·16·100px 6단계 (라벨·배지 2px, 배너 10px, 필 버튼 100px)','메인 배너·프로모션 배경 그라디언트는 Gra_1 (블루 #1771FF → 퍼플 #8634F7)'];
 const COMMON_RULES = [
-  '폰트는 최대 2가지(영문·로고 제외). Pretendard·고딕 계열 권장, 손글씨체는 가독성을 해치지 않는 범위에서만',
+  '폰트는 최대 2가지(영문·로고 제외). 닥터빌 UI 시스템 기준 Pretendard 단일 권장, 손글씨체는 가독성을 해치지 않는 범위에서만',
   '타이틀·본문·버튼은 기본 왼쪽 정렬',
   '타이틀이 길면 폰트 크기를 줄이고, 짧으면 범위 안에서 키워도 됨',
   '버튼 문구는 2줄 이내, 소형(288) 지면은 버튼 위치 고정',
   '닥터빌 762×96 상단 띠배너는 타이틀 1줄 권장, 팜빌 882×150은 2줄까지',
-  '이미지는 원본 비율 유지'
+  '이미지는 원본 비율 유지',
+  ...DS_RULES
 ];
 
 // expo: roll=리스트형(롤링, 최대 6개) · fix=고정형(랜덤노출) · ref=참고 규격
@@ -358,6 +376,12 @@ const TPLS = [
  {id:'pv5',svc:'pv',name:'범용 다크',when:'대비가 필요한 일반 공지',bg:sol('#1A1D24'),fg:'#FFFFFF',sub:'#C4C8D2',accent:'#2EE6B0',btnBg:'#FFFFFF',btnFg:'#1A1D24',art:'greenglass'},
  {id:'pv6a',svc:'pv',name:'포인트 지급',when:'설문 참여 포인트, 적립 이벤트',bg:{type:'radial',cx:.8,cy:.6,r:1,stops:[['#1A1290',0],['#0A0640',.6]]},fg:'#FFFFFF',sub:'#D2CDF8',accent:'#26E0C0',btnBg:'#FFFFFF',btnFg:'#1A1290',art:'pointHands'},
  {id:'pv6b',svc:'pv',name:'설문 참여',when:'설문조사 참여 독려',bg:lin(160,['#5B30D0',0],['#3A12A8',1]),fg:'#FFFFFF',sub:'#DCD2FA',accent:'#F7B8FF',btnBg:'#FFFFFF',btnFg:'#3A12A8',art:'coin'},
+ {id:'ds-grad',svc:'*',ds:true,name:'UI · 메인 그라디언트',when:'UI 시스템 Gra_1 — 메인 배너·프로모션',bg:lin(90,[DS.gradient[0],0],[DS.gradient[1],1]),fg:'#FFFFFF',sub:'#F1E7FD',accent:'#F1E7FD',btnBg:'#FFFFFF',btnFg:'#2979FF',art:'glass'},
+ {id:'ds-main',svc:'*',ds:true,name:'UI · 프라이머리',when:'UI 시스템 Primary Main — 일반 공지·기능 소개',bg:sol('#2979FF'),fg:'#FFFFFF',sub:'#F4F4F4',accent:'#F1E7FD',btnBg:'#FFFFFF',btnFg:'#2979FF',art:'update'},
+ {id:'ds-light',svc:'*',ds:true,name:'UI · 라이트',when:'UI 시스템 Gray 50 배경 — 밝은 안내·제품',bg:sol('#F8F9FB'),fg:'#1E1E1E',sub:'#555555',accent:'#2979FF',btnBg:'#2979FF',btnFg:'#FFFFFF',btnLine:null,art:'molecule'},
+ {id:'ds-dark',svc:'*',ds:true,name:'UI · 다크',when:'UI 시스템 Gray 900 — 무게감 있는 공지',bg:sol('#1E1E1E'),fg:'#FFFFFF',sub:'#DDDDDD',accent:'#4DA1FF',btnBg:'#2979FF',btnFg:'#FFFFFF',art:'blobs'},
+ {id:'ds-orange',svc:'*',ds:true,name:'UI · 이벤트',when:'UI 시스템 Orange — 이벤트·프로모션 강조',bg:sol('#FF550C'),fg:'#FFFFFF',sub:'#FFFFFF',accent:'#1E1E1E',btnBg:'#FFFFFF',btnFg:'#FF550C',art:'megaphoneY'},
+ {id:'ds-quiz',svc:'*',ds:true,name:'UI · 퀴즈',when:'UI 시스템 Quiz — 브랜드존 퀴즈',bg:sol('#6F13E6'),fg:'#FFFFFF',sub:'#F1E7FD',accent:'#F1E7FD',btnBg:'#FFFFFF',btnFg:'#6F13E6',art:'coin'},
  {id:'cm-navy',svc:'*',name:'네이비 (운영 B안)',when:'학술·지원사업·기관 공지',bg:lin(100,['#0E2A6B',0],['#1F45B5',1]),fg:'#FFFFFF',sub:'#D5E0FA',accent:'#5CCBFF',btnBg:'#3EC5FF',btnFg:'#0E2A6B',art:'molecule'},
  {id:'cm-green',svc:'*',name:'그린 (운영 A안)',when:'학술·연구·건강 캠페인',bg:lin(100,['#0B6B52',0],['#16A77A',1]),fg:'#FFFFFF',sub:'#D4F3E7',accent:'#B8FFD9',btnBg:'#FFFFFF',btnFg:'#0B6B52',art:'molecule'},
  {id:'cm-light',svc:'*',name:'라이트 (운영 C안)',when:'제품·브랜드존, 밝은 톤',bg:sol('#EEF4FF'),fg:'#0F1E3D',sub:'#45506A',accent:'#2F6BFF',btnBg:'#173F84',btnFg:'#FFFFFF',art:'molecule'}
@@ -384,7 +408,7 @@ const ART = {
 };
 const ART_NAMES={megaphone:'확성기',megaphoneY:'옐로 확성기',worker:'작업자',coin:'P 코인',glass:'글래스 링',blobs:'컬러 블롭',update:'업데이트',shapes:'파스텔 도형',xglass:'글래스 X',greenglass:'민트 글래스',pointHands:'손 위 코인',molecule:'분자 구조'};
 
-const FONTS=[['Pretendard Variable','Pretendard'],['Noto Sans KR','Noto Sans KR'],['Gowun Dodum','고운돋움'],['Black Han Sans','검은고딕(강조용)'],['Nanum Pen Script','나눔손글씨 펜(손글씨)']];
+const FONTS=[['Pretendard Variable','Pretendard (UI 시스템)'],['Noto Sans KR','Noto Sans KR (비권장)'],['Gowun Dodum','고운돋움 (비권장)'],['Black Han Sans','검은고딕 (비권장)'],['Nanum Pen Script','나눔손글씨 펜 (비권장)']];
 const DEF_TEXT={campaign:'신규회원이벤트',title:'안과 선생님 신규 회원\n{500P 추가 지급!}',body:'가입하고 웰컴 포인트 더 받기',btn:'자세히 보기',tag:''};
 
 /* ===================== 유틸 ===================== */
@@ -428,7 +452,7 @@ const CLS_NAME={strip:'띠배너형',mini:'소형',wide:'가로형',box:'박스�
 /* ===================== 텍스트 측정·줄바꿈 ===================== */
 const MC=document.createElement('canvas').getContext('2d');
 function fontStr(l){return `${l.weight||400} ${l.size}px "${l.font}", "Pretendard Variable", "Noto Sans KR", sans-serif`}
-function setFont(ctx,l){ctx.font=fontStr(l);if('letterSpacing' in ctx) ctx.letterSpacing=((l.ls==null?-.02:l.ls)*l.size).toFixed(2)+'px'}
+function setFont(ctx,l){ctx.font=fontStr(l);if('letterSpacing' in ctx) ctx.letterSpacing=(l.lsPx!=null?+l.lsPx:(l.ls==null?-.02:l.ls)*l.size).toFixed(2)+'px'}
 function parseHL(text){const chars=[],mask=[];let on=false;for(const ch of String(text||'')){if(ch==='{'){on=true;continue}if(ch==='}'){on=false;continue}chars.push(ch);mask.push(on)}return {chars,mask}}
 function wrap(ctx,chars,maxW){
   const lines=[],n=chars.length,wd=(a,b)=>ctx.measureText(chars.slice(a,b).join('')).width;
@@ -505,9 +529,9 @@ function buildDesign(sl,o){
 
   // ---- 버튼·라벨
   const btnSize=clamp(Math.round(box?(H>=300?14:12):ts0*.6),11,30);
-  const btn={id:'btn',type:'button',name:'버튼',text:T.btn||'자세히 보기',font,size:btnSize,weight:700,bg:C.btnBg,fg:C.btnFg,line:C.btnLine,x:0,y:0,padX:Math.round(btnSize*1.05),padY:Math.round(btnSize*.5),radius:999,arrow:true,visible:showBtn};
+  const btn={id:'btn',type:'button',name:'버튼',text:T.btn||'자세히 보기',font,size:btnSize,weight:700,bg:C.btnBg,fg:C.btnFg,line:C.btnLine,x:0,y:0,padX:Math.round(btnSize*1.05),padY:Math.round(btnSize*.5),radius:100,lsPx:DS.lsPx,arrow:true,visible:showBtn};
   const chipSize=clamp(Math.round(bs*.95),10,28);
-  const chip={id:'tag',type:'chip',name:'라벨',text:T.tag||'',font,size:chipSize,weight:700,bg:darkBg?'rgba(255,255,255,0.18)':rgba(C.accent,.12),fg:darkBg?(C.accent||'#fff'):C.accent,x:0,y:0,padX:Math.round(chipSize*.7),padY:Math.round(chipSize*.3),radius:999,arrow:false,visible:showTag};
+  const chip={id:'tag',type:'chip',name:'라벨',text:T.tag||'',font,size:chipSize,weight:700,bg:darkBg?'rgba(255,255,255,0.18)':rgba(C.accent,.12),fg:darkBg?(C.accent||'#fff'):C.accent,x:0,y:0,padX:Math.round(chipSize*.7),padY:Math.round(chipSize*.3),radius:2,lsPx:DS.lsPx,arrow:false,visible:showTag};
   const bm=measurePill(btn),cm=measurePill(chip);
 
   // ---- 오른쪽 경계 (버튼·오브젝트·이미지가 차지하는 영역 제외)
@@ -548,8 +572,8 @@ function buildDesign(sl,o){
 
   // ---- 텍스트
   const maxW=Math.max(60,Math.round(box?W-pad*2:rightEdge-tx));
-  const title={id:'title',type:'text',role:'title',name:'타이틀',text:titleText,font,size:ts0,weight:700,color:C.fg,accent:C.accent,x:tx,y:0,maxW:box&&showArt?Math.round(maxW*.92):maxW,lh:1.3,align:'left',ls:-.02,visible:true};
-  const body={id:'body',type:'text',role:'body',name:'본문',text:T.body||'',font,size:bs,weight:500,color:C.sub,accent:C.accent,x:tx,y:0,maxW,lh:1.45,align:'left',ls:-.01,visible:showBody};
+  const title={id:'title',type:'text',role:'title',name:'타이틀',text:titleText,font,size:ts0,weight:700,color:C.fg,accent:C.accent,x:tx,y:0,maxW:box&&showArt?Math.round(maxW*.92):maxW,lh:DS.lh,align:'left',ls:-.02,lsPx:DS.lsPx,visible:true};
+  const body={id:'body',type:'text',role:'body',name:'본문',text:T.body||'',font,size:bs,weight:500,color:C.sub,accent:C.accent,x:tx,y:0,maxW,lh:DS.lh,align:'left',ls:-.01,lsPx:DS.lsPx,visible:showBody};
   const reserveImgBox=hasImg&&box&&place==='right'&&H>=300?Math.round(H*.2):0;
   function layoutText(){
     const tm=measureText(title),bmm=body.visible?measureText(body):{h:0};
@@ -780,7 +804,7 @@ $('#layerList').addEventListener('click',e=>{
 });
 function fld(lab,html,full){return `<div class="${full?'full':''}"><label>${lab}</label>${html}</div>`}
 const num=(k,v,step=1,min=-9999)=>`<input type="number" data-k="${k}" value="${Math.round(v*100)/100}" step="${step}" min="${min}">`;
-const col=(k,v)=>`<input type="color" data-k="${k}" value="${isHex(v)?v:'#ffffff'}">`;
+const col=(k,v)=>`<input type="color" list="dsColors" data-k="${k}" value="${isHex(v)?v:'#ffffff'}" title="UI 시스템 팔레트가 추천 색으로 표시됩니다">`;
 function renderProps(){
   const d=cur(),el=$('#props'),l=d&&d.layers.find(x=>x.id===S.sel);
   if(!l){el.className='small';el.innerHTML='캔버스나 레이어 목록에서 요소를 선택하세요. 방향키로 1px(Shift 10px) 이동, 드래그 중 Alt를 누르면 스냅 해제.';$('#propTitle').textContent='선택한 요소';return}
@@ -791,7 +815,7 @@ function renderProps(){
     h+=fld('문구 (강조 {중괄호})',`<textarea data-k="text" rows="2">${esc(l.text)}</textarea>`,1);
     h+=fld('폰트',fontSel,1)+fld('크기(px)',num('size',l.size,1,6))+fld('굵기',`<select data-k="weight">${[400,500,600,700,800,900].map(w=>`<option ${w==l.weight?'selected':''}>${w}</option>`).join('')}</select>`);
     h+=fld('X',num('x',l.x))+fld('Y',num('y',l.y))+fld('최대 폭',num('maxW',l.maxW,1,20))+fld('줄 간격',num('lh',l.lh,.05,.8));
-    h+=fld('정렬',`<select data-k="align">${[['left','왼쪽(기본)'],['center','가운데'],['right','오른쪽']].map(([v,n])=>`<option value="${v}" ${v===l.align?'selected':''}>${n}</option>`).join('')}</select>`)+fld('자간(em)',num('ls',l.ls,.01,-.2));
+    h+=fld('정렬',`<select data-k="align">${[['left','왼쪽(기본)'],['center','가운데'],['right','오른쪽']].map(([v,n])=>`<option value="${v}" ${v===l.align?'selected':''}>${n}</option>`).join('')}</select>`)+fld('자간(px)',num('lsPx',l.lsPx!=null?l.lsPx:(l.ls||0)*l.size,.1,-5));
     h+=fld('글자색',col('color',l.color))+fld('강조색',col('accent',l.accent));
   } else if(l.type==='button'||l.type==='chip'){
     h+=fld('문구',`<input type="text" data-k="text" value="${esc(l.text)}">`,1);
@@ -815,7 +839,7 @@ $('#props').addEventListener('input',e=>{
   const k=e.target.dataset.k;if(!k)return;const d=cur(),l=d.layers.find(x=>x.id===S.sel);if(!l)return;
   if(!propEditing){pushHist();propEditing=true}
   let v=e.target.value;
-  if(['size','x','y','maxW','lh','ls','padX','padY','radius','opacity','from','to','w','h'].includes(k)){v=parseFloat(v);if(isNaN(v))return}
+  if(['size','x','y','maxW','lh','ls','lsPx','padX','padY','radius','opacity','from','to','w','h'].includes(k)){v=parseFloat(v);if(isNaN(v))return}
   if(k==='weight')v=+v;if(k==='arrow')v=v==='1';
   if((l.type==='image'||l.type==='art')&&(k==='w'||k==='h')){const r=l.w/l.h;if(k==='w'){l.w=v;l.h=Math.round(v/r)}else{l.h=v;l.w=Math.round(v*r)}const o=$('#props [data-k='+(k==='w'?'h':'w')+']');if(o)o.value=k==='w'?l.h:l.w}
   else l[k]=v;
@@ -835,7 +859,7 @@ function renderBgProps(){
   const b=d.bg;el.className='props';
   el.innerHTML=fld('형식',`<select data-b="type"><option value="solid" ${b.type==='solid'?'selected':''}>단색</option><option value="linear" ${b.type==='linear'?'selected':''}>선형 그라디언트</option><option value="radial" ${b.type==='radial'?'selected':''}>원형 그라디언트</option></select>`)+
     (b.type==='linear'?fld('각도',`<input type="number" data-b="angle" value="${b.angle||90}" step="5">`):'<div></div>')+
-    b.stops.map((s,i)=>fld(i===0?'색 1':`색 ${i+1}`,`<input type="color" data-stop="${i}" value="${isHex(s[0])?s[0]:'#ffffff'}">`)).join('')+
+    b.stops.map((s,i)=>fld(i===0?'색 1':`색 ${i+1}`,`<input type="color" list="dsColors" data-stop="${i}" value="${isHex(s[0])?s[0]:'#ffffff'}">`)).join('')+
     `<div class="full small">템플릿: ${esc(d.tplName)}</div>`;
 }
 $('#bgProps').addEventListener('input',e=>{
@@ -868,6 +892,19 @@ function renderChecks(){
   const fonts=new Set(vis.filter(l=>['text','button','chip'].includes(l.type)).map(l=>l.font));
   add(fonts.size<=2?'ok':'err',fonts.size<=2?`폰트 ${fonts.size}종 (최대 2종)`:`폰트 ${fonts.size}종 사용 — 아카이브 규칙은 최대 2종`);
   if([...fonts].includes('Nanum Pen Script')) add('warn','손글씨체는 가독성을 해치지 않는 범위에서만 사용하세요');
+  { // 닥터빌 UI 시스템 기준
+    const nonP=[...fonts].filter(f=>f!==DS.font);add(nonP.length?'warn':'ok',nonP.length?`UI 시스템 서체는 Pretendard 단일 — ${nonP.join(', ')} 사용 중`:'UI 시스템 서체 Pretendard');
+    const used=[];vis.forEach(l=>{if(l.type==='text'){used.push([l.name+' 글자',l.color]);if(/[{}]/.test(l.text))used.push([l.name+' 강조',l.accent])}else if(l.type==='button'){used.push(['버튼 배경',l.bg],['버튼 글자',l.fg])}else if(l.type==='chip')used.push(['라벨 글자',l.fg])});
+    const leg=used.filter(([,c])=>isHex(c)&&DS.legacy[c.toUpperCase()]),off=used.filter(([,c])=>isHex(c)&&!DS.set.has(c.toUpperCase())&&!DS.legacy[c.toUpperCase()]);
+    if(leg.length) add('warn','사용 지양 컬러: '+leg.map(([n,c])=>`${n} ${c.toUpperCase()}→${DS.legacy[c.toUpperCase()]}`).join(', '));
+    const archT=tplById(d.tplId)&&!tplById(d.tplId).ds&&!tplById(d.tplId).ai;
+    if(off.length) add(sl.svc==='dv'&&!archT?'warn':'info',`UI 시스템 팔레트 밖 색상${archT?'(아카이브 템플릿 고유색)':''}: ${off.map(([n,c])=>n+' '+c.toUpperCase()).join(', ')} — 'UI 색으로 맞추기'로 정리할 수 있습니다`);
+    if(!leg.length&&!off.length) add('ok','글자·버튼 색 모두 UI 시스템 팔레트');
+    const rr=vis.filter(l=>(l.type==='button'||l.type==='chip')&&!DS.radius.includes(Math.min(100,Math.round(l.radius))));
+    if(rr.length) add('warn','라운드는 2·4·6·10·16·100px 6단계: '+rr.map(l=>`${l.name} ${l.radius}px`).join(', '));
+    const typ=vis.filter(l=>l.type==='text'&&(Math.abs((l.lh||1.5)-DS.lh)>.01||Math.abs((l.lsPx!=null?l.lsPx:(l.ls||0)*l.size)-DS.lsPx)>.05));
+    if(typ.length) add('info','UI 시스템 기본은 줄간격 150%·자간 -0.5px: '+typ.map(l=>l.name).join(', ')+' 조정됨');
+  }
   const al=vis.filter(l=>l.type==='text'&&l.align!=='left');add(al.length?'warn':'ok',al.length?`왼쪽 정렬이 기본입니다 (${al.map(l=>l.name).join(', ')} 정렬 변경됨)`:'텍스트 왼쪽 정렬');
   const t=d.layers.find(l=>l.id==='title');
   if(t&&t.visible){const m=measureText(t);
@@ -903,6 +940,17 @@ function renderChecks(){
   const ic={ok:'✓',warn:'!',err:'✕',info:'i'};
   el.innerHTML=out.map(([lv,m])=>`<li class="${lv}"><i>${ic[lv]}</i><span>${esc(m)}</span></li>`).join('');
 }
+
+function snapDS(d){
+  for(const l of d.layers){
+    if(l.type==='text'){l.color=dsNearest(l.color);l.accent=dsNearest(l.accent);l.font=DS.font;l.lh=DS.lh;l.lsPx=DS.lsPx}
+    else if(l.type==='button'){l.bg=dsNearest(l.bg);l.fg=dsNearest(l.fg);l.font=DS.font;l.lsPx=DS.lsPx;if(!DS.radius.includes(Math.min(100,l.radius)))l.radius=100;if(contrast(hexRgb(l.fg),hexRgb(l.bg))<3)l.fg=isDark(l.bg)?'#FFFFFF':'#1E1E1E'}
+    else if(l.type==='chip'){if(isHex(l.fg))l.fg=dsNearest(l.fg);l.font=DS.font;l.radius=2;l.lsPx=DS.lsPx}
+  }
+  autoContrast(d);
+}
+$('#snapDS').onclick=()=>{const d=cur();if(!d){status('먼저 시안을 생성하세요.',true);return}pushHist();snapDS(d);requestRender();renderSide(true);renderThumbs();status('글자·버튼 색과 서체를 UI 시스템 기준으로 맞췄습니다.',false,true)};
+$('#dsColors').innerHTML=DS.colors.map(([c,n])=>`<option value="${c.toLowerCase()}">${n}</option>`).join('');
 
 /* ===================== 썸네일·시안 탭 ===================== */
 function renderThumbs(quick){
@@ -1001,7 +1049,7 @@ function recommendTpl(text,svc){
   if(/포인트|설문|적립|지급|\dP\b|P 지급/.test(t)) return svc==='dv'?'dv3':(/설문/.test(t)?'pv6b':'pv6a');
   if(/업데이트|오픈|개편|신규 기능|새로운 기능|NEW/i.test(t)) return svc==='dv'?'dv6':'pv3';
   if(/연구|학술|지원사업|재단|학회|심포지움/.test(t)) return 'cm-navy';
-  return svc==='dv'?'dv4':'pv3';
+  return svc==='dv'?'ds-grad':'pv3';
 }
 function parseIntent(focus,imgPrompt){
   const f=focus||'',p=imgPrompt||'',o={why:[]};
@@ -1028,13 +1076,13 @@ function ruleVariants(){
   const it=parseIntent(S.focus,S.imgPrompt);
   const picked=S.tplId!=='auto'&&S.tplId!=='ai'&&tplById(S.tplId);
   let base=picked?S.tplId:recommendTpl(txt,S.svc);
-  if(it.tone==='dark'&&!picked) base=S.svc==='dv'?'dv5':'pv5';
-  if(it.tone==='light'&&!picked) base=S.svc==='dv'?'dv6':'cm-light';
+  if(it.tone==='dark'&&!picked) base=S.svc==='dv'?'ds-dark':'pv5';
+  if(it.tone==='light'&&!picked) base=S.svc==='dv'?'ds-light':'cm-light';
   const ts=Math.round(R.ts*(it.titleBoost||1));
   const common={titleSize:ts,padMul:it.padMul,showBtn:it.showBtn,imgScale:it.imgScale,imgRound:it.imgRound};
   const hasImg=!!S.img,place=it.imgPlace||'right';
   const an=S.img&&S.img.an;
-  const alt=S.svc==='dv'?(base==='dv5'?'dv4':'dv5'):(base==='pv5'?'pv4':'pv5');
+  const alt=S.svc==='dv'?(base==='ds-dark'?'ds-main':'ds-dark'):(base==='pv5'?'pv4':'pv5');
   const v=[];
   v.push({...common,label:'A',tplId:base,imgPlace:hasImg?place:'none',tpl:hasImg&&it.imgTone?imageTemplate(an,it.tone==='dark'):null,
     concept:`${(tplById(base)||{}).name||''} 템플릿 기본형${hasImg?' + 추가 이미지':''}`,why:['아카이브 템플릿 색·오브젝트·패딩 그대로 적용',...it.why]});
@@ -1049,9 +1097,9 @@ function ruleVariants(){
     v.push({...common,label:'C',tplId:it.tone==='light'?'cm-light':alt,tpl:toneA&&it.tone!=='light'?imageTemplate(an,true):null,imgPlace:pC,
       concept:pC==='bg'?'이미지 배경 + 가독성 그라디언트':pC===place?'다크 톤 대안':(R.cls==='box'&&pC==='left'?'이미지 상단 배치형':pC==='left'?'이미지 왼쪽 배치형':'이미지 오른쪽 배치형'),why:['다른 구도·톤 비교용',...it.why]});
   } else {
-    const b2=picked?base:(base===S.svc+'4'?(S.svc==='dv'?'dv3':'pv4'):S.svc+'4');
+    const b2=picked?base:S.svc==='dv'?(base==='ds-grad'?'ds-main':'ds-grad'):(base===S.svc+'4'?'pv4':S.svc+'4');
     v.push({...common,label:'B',tplId:b2,showBtn:R.cls==='strip'?!!T.btn:(it.showBtn!=null?it.showBtn:R.btn),showTag:true,titleSize:Math.round(ts*1.08),concept:`${(tplById(b2)||{}).name} · ${R.cls==='strip'&&T.btn?'오른쪽 버튼':'타이틀 강조'}형`,why:[R.cls==='strip'&&T.btn?'띠배너 오른쪽에 버튼을 붙여 클릭 유도':'타이틀을 권장 범위 안에서 키워 주목도 강화',...it.why]});
-    const c3=it.tone==='light'?'cm-light':(base.startsWith('cm')?(S.svc+'4'):(it.tone==='dark'?alt:'cm-navy'));
+    const c3=S.svc==='dv'?(it.tone==='dark'?'ds-dark':(base==='ds-light'?'ds-dark':'ds-light')):(it.tone==='light'?'cm-light':(base.startsWith('cm')?(S.svc+'4'):(it.tone==='dark'?alt:'cm-navy')));
     v.push({...common,label:'C',tplId:c3,concept:`대안 톤 — ${(tplById(c3)||{}).name}`,why:['톤 비교용 대안 템플릿',...it.why]});
   }
   return v;
@@ -1106,6 +1154,7 @@ function bgBrief(){
 [공통 제작 규칙]
 ${COMMON_RULES.map(r=>'- '+r).join('\n')}
 [플랫폼] ${sl.svc==='dv'?'닥터빌 — 의사 회원 대상':'팜빌 — 약사 회원 대상'}
+[UI 시스템 팔레트] ${DS.colors.map(c=>c[0]+' '+c[1]).join(', ')} — 글자·버튼 색(title·accent·body·btnBg·btnFg)은 이 팔레트에서 고르고, 배경 색감도 Primary 블루·Gra_1(${DS.gradient.join('→')}) 톤과 어울리게${sl.svc==='dv'?'':' (팜빌은 참고 수준)'}
 [문구] (중괄호 {}는 강조 표시)
 - 타이틀: ${JSON.stringify(T.title)}
 - 본문: ${JSON.stringify(T.body||'')}
@@ -1117,17 +1166,19 @@ ${COMMON_RULES.map(r=>'- '+r).join('\n')}
 titleSize 는 ${R.tsMin}~${R.tsMax} 정수, imageScale 0.6~1.6, 추가 이미지가 없으면 imagePlacement none.`;
 }
 function bgPlanToOpts(v,i){
+  v={...v};if(slot().svc==='dv'){for(const k of ['title','accent','body','btnBg','btnFg'])if(isHex(v[k]))v[k]=dsNearest(v[k])} // 닥터빌: 글자·버튼 색을 UI 팔레트로
   const base=isHex(v.baseColor)?v.baseColor.toUpperCase():'#1F45B5',M=hexRgb(base),dark=isDark(base);
   const ovc=isHex(v.overlay)?v.overlay.toUpperCase():base,ovs=clamp(+v.overlayStrength||0,0,.9);
   const ref=mix(base,ovc,ovs),RF=hexRgb(ref),dk=isDark(ref);
   const fix=(c,need,alt)=>isHex(c)&&contrast(hexRgb(c),RF)>=need?c.toUpperCase():alt;
-  const fg=fix(v.title,3,dk?'#FFFFFF':'#14213D');
+  const fg=fix(v.title,3,dk?'#FFFFFF':'#1E1E1E');
   const btnBg=isHex(v.btnBg)?v.btnBg.toUpperCase():(dk?'#FFFFFF':'#173F84');
-  const btnFg=isHex(v.btnFg)&&contrast(hexRgb(v.btnFg),hexRgb(btnBg))>=3?v.btnFg.toUpperCase():(isDark(btnBg)?'#FFFFFF':'#14213D');
+  const btnFg=isHex(v.btnFg)&&contrast(hexRgb(v.btnFg),hexRgb(btnBg))>=3?v.btnFg.toUpperCase():(isDark(btnBg)?'#FFFFFF':'#1E1E1E');
   const concept=String(v.concept||'AI 배경').slice(0,40);
-  const tpl={id:'aibg-'+Date.now().toString(36)+i,svc:'*',ai:true,bgAi:true,name:'AI 배경 · '+concept,short:concept,when:String(v.bgConcept||'').slice(0,80),bg:sol(base),fg,sub:fix(v.body,4.5,dk?mix(fg,ref,.18):mix('#14213D',ref,.25)),accent:fix(v.accent,3,fg),btnBg,btnFg,art:'molecule'};
+  const tpl={id:'aibg-'+Date.now().toString(36)+i,svc:'*',ai:true,bgAi:true,name:'AI 배경 · '+concept,short:concept,when:String(v.bgConcept||'').slice(0,80),bg:sol(base),fg,sub:fix(v.body,4.5,dk?mix(fg,ref,.18):mix('#1E1E1E',ref,.25)),accent:fix(v.accent,3,fg),btnBg,btnFg,art:'molecule'};
   const o=aiToOpts({label:v.label,concept:v.concept,why:[v.bgConcept?'배경: '+v.bgConcept:'',...(Array.isArray(v.why)?v.why:[])].filter(Boolean),template:'ai',aiTemplate:null,imagePlacement:v.imagePlacement,imageScale:v.imageScale,imageRound:v.imageRound,showArt:false,showButton:v.showButton,showBody:v.showBody,showTag:v.showTag,titleSize:v.titleSize,titleBreak:v.titleBreak,highlight:v.highlight},i);
   delete o.tplId;o.tpl=tpl;o.showArt=false;o.colors={};
+  if(slot().svc==='dv'){for(const k of ['fg','sub','accent','btnBg','btnFg']){const n=dsNearest(tpl[k]);const need=k==='sub'?4.5:3;const vs=k==='btnFg'?hexRgb(tpl.btnBg):RF;tpl[k]=k==='btnBg'||contrast(hexRgb(n),vs)>=need?n:(isDark(k==='btnFg'?tpl.btnBg:ref)?'#FFFFFF':'#1E1E1E')}}
   o.bgPrompt=String(v.bgPrompt||v.bgConcept||'').slice(0,1500);o.bgConcept=String(v.bgConcept||'').slice(0,80);
   o.overlay={color:ovc,strength:ovs};o.key='k'+Date.now().toString(36)+i;o.bgState='pending';
   return o;
@@ -1152,10 +1203,10 @@ function autoContrast(d){
     const need=(l.size>=24||(l.size>=19&&l.weight>=700))?3:4.5;
     for(let k=0;k<5;k++){const c=bgSample(d,sl,layerBox(l));if(!c)break;
       if(contrast(hexRgb(l.color),c)>=need)break;
-      const w=contrast(hexRgb('#FFFFFF'),c),b=contrast(hexRgb('#14213D'),c);
-      if(Math.max(w,b)>=need){l.color=w>=b?'#FFFFFF':'#14213D';if(contrast(hexRgb(l.accent||l.color),c)<3)l.accent=w>=b?'#FFE08A':'#1C5CC8';break}
-      const sh=d.layers.find(x=>x.id==='bgshade');if(!sh){l.color=w>=b?'#FFFFFF':'#14213D';break}
-      sh.color=w>=b?'#0B1530':'#FFFFFF';sh.from=clamp(sh.from+.15,0,.92);sh.to=clamp(sh.to+.15,0,.9);d.gen.overlay={color:sh.color,strength:sh.from};l.color=w>=b?'#FFFFFF':'#14213D'}
+      const w=contrast(hexRgb('#FFFFFF'),c),b=contrast(hexRgb('#1E1E1E'),c);
+      if(Math.max(w,b)>=need){l.color=w>=b?'#FFFFFF':'#1E1E1E';if(contrast(hexRgb(l.accent||l.color),c)<3)l.accent=w>=b?'#F1E7FD':'#2979FF';break}
+      const sh=d.layers.find(x=>x.id==='bgshade');if(!sh){l.color=w>=b?'#FFFFFF':'#1E1E1E';break}
+      sh.color=w>=b?'#1E1E1E':'#FFFFFF';sh.from=clamp(sh.from+.15,0,.92);sh.to=clamp(sh.to+.15,0,.9);d.gen.overlay={color:sh.color,strength:sh.from};l.color=w>=b?'#FFFFFF':'#1E1E1E'}
   }
 }
 function attachBg(d,ref){
@@ -1193,6 +1244,7 @@ ${COMMON_RULES.map(r=>'- '+r).join('\n')}
 ${tpls}
 - image: 추가 이미지 톤에서 배경색을 뽑는 자동 배색 (이미지가 있을 때만)
 [선택된 템플릿] ${S.tplId==='auto'?'자동 추천 (위 목록에서 문구 성격에 맞게 고르세요)':S.tplId+' (최소 1개 시안은 이 템플릿 사용)'}
+[UI 시스템 팔레트] ${DS.colors.map(c=>c[0]+' '+c[1]).join(', ')} — colors 값은 이 팔레트에서 고르세요
 [문구] (중괄호 {}는 강조 표시)
 - 타이틀: ${JSON.stringify(T.title)}
 - 본문: ${JSON.stringify(T.body||'')}
@@ -1237,11 +1289,11 @@ function makeAiTpl(a,i){
   const bg=type==='solid'||bgs.length<2?sol(bgs[0]):type==='radial'?{type:'radial',cx:.8,cy:.6,r:1,stops:bgs.map((h,j)=>[h,j/(bgs.length-1)*.85])}:lin(clamp(Math.round(+a.angle||110),0,360),...bgs.map((h,j)=>[h,j/(bgs.length-1)]));
   const mid=bgs.length>1?mix(bgs[0],bgs[bgs.length-1],.5):bgs[0],M=hexRgb(mid),dark=isDark(mid);
   const fix=(c,need,alt)=>isHex(c)&&contrast(hexRgb(c),M)>=need?c.toUpperCase():alt;
-  const fg=fix(a.title,3,dark?'#FFFFFF':'#14213D');
+  const fg=fix(a.title,3,dark?'#FFFFFF':'#1E1E1E');
   const btnBg=isHex(a.btnBg)?a.btnBg.toUpperCase():(dark?'#FFFFFF':'#173F84');
-  const btnFg=isHex(a.btnFg)&&contrast(hexRgb(a.btnFg),hexRgb(btnBg))>=3?a.btnFg.toUpperCase():(isDark(btnBg)?'#FFFFFF':'#14213D');
+  const btnFg=isHex(a.btnFg)&&contrast(hexRgb(a.btnFg),hexRgb(btnBg))>=3?a.btnFg.toUpperCase():(isDark(btnBg)?'#FFFFFF':'#1E1E1E');
   const name=String(a.name||'AI 템플릿').slice(0,16);
-  return {id:'ai-'+Date.now().toString(36)+i,svc:'*',ai:true,name:'AI 추천 · '+name,short:name,when:String(a.mood||'AI 추천 템플릿').slice(0,60),bg,fg,sub:fix(a.body,4.5,dark?mix(fg,mid,.18):mix('#14213D',mid,.25)),accent:fix(a.accent,3,fg),btnBg,btnFg,art:ART[a.art]?a.art:'molecule'};
+  return {id:'ai-'+Date.now().toString(36)+i,svc:'*',ai:true,name:'AI 추천 · '+name,short:name,when:String(a.mood||'AI 추천 템플릿').slice(0,60),bg,fg,sub:fix(a.body,4.5,dark?mix(fg,mid,.18):mix('#1E1E1E',mid,.25)),accent:fix(a.accent,3,fg),btnBg,btnFg,art:ART[a.art]?a.art:'molecule'};
 }
 function aiToOpts(v,i){
   const T=S.texts,o={label:String(v.label||String.fromCharCode(65+i)).slice(0,2),concept:String(v.concept||'').slice(0,60),why:(Array.isArray(v.why)?v.why:[]).map(String).slice(0,5)};
@@ -1333,7 +1385,7 @@ function renderTpls(){
   const tile=(t,mine)=>`<button type="button" class="tpl${mine?' mine':''}" data-t="${t.id}" aria-pressed="${S.tplId===t.id}" title="${esc(t.when)}"><div class="sw" style="background:${bgCss(t.bg)}">${artSvgInline(t.art)}</div><span class="nm">${esc(mine?t.short||t.name:t.name)}</span>${mine?`<span class="del" data-del="${t.id}" role="button" aria-label="${esc(t.name)} 삭제" title="삭제">×</span>`:''}</button>`;
   $('#tplGrid').innerHTML=`<button type="button" class="tpl auto" data-t="auto" aria-pressed="${S.tplId==='auto'}"><div class="sw">AUTO</div><span class="nm">자동 추천</span></button>`+
     `<button type="button" class="tpl ai" data-t="ai" aria-pressed="${S.tplId==='ai'}" title="GPT가 요구사항을 분석해 배경을 새로 구성·생성"><div class="sw">✦ AI 배경</div><span class="nm">AI 배경 생성 (GPT)</span></button>`+
-    list.map(t=>tile(t,false)).join('')+(MYTPL.length?`<div class="tpl-sec">내 AI 템플릿</div>`+MYTPL.map(t=>tile(t,true)).join(''):'');
+    `<div class="tpl-sec">닥터빌 UI 시스템</div>`+list.filter(t=>t.ds).map(t=>tile(t,false)).join('')+`<div class="tpl-sec">디자인 아카이브</div>`+list.filter(t=>!t.ds).map(t=>tile(t,false)).join('')+(MYTPL.length?`<div class="tpl-sec">내 AI 템플릿</div>`+MYTPL.map(t=>tile(t,true)).join(''):'');
   const t=tplById(S.tplId);
   $('#tplHint').textContent=S.tplId==='ai'?'AI 배경 생성: GPT가 아래 요구사항을 분석해 배경을 새로 구성합니다.':t?`${t.name}: ${t.when}`:'문구·고려사항을 보고 템플릿을 고릅니다.';
   $('#aiReqBox').hidden=S.tplId!=='ai';
