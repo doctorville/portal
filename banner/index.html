@@ -1295,18 +1295,18 @@ async function aiCall(prompt,signal,onProgress){
 // GPT (Nhost 함수 portal/banner-ai — 서버의 OPENAI_API_KEY 사용, 키는 브라우저로 내려오지 않음)
 const GPT={ready:false,model:''};
 const sleep=(ms,signal)=>new Promise((res,rej)=>{const t=setTimeout(res,ms);signal&&signal.addEventListener('abort',()=>{clearTimeout(t);rej(errC('cancelled'))},{once:true})});
-async function gptCall(brief,signal,onProgress){
+async function gptCall(brief,signal,onProgress,skip){
   const P=window.PortalSession;if(!P)throw errC('portal_login');
   const call=async body=>{let r;try{r=await P.call('banner-ai',body)}catch(x){if(x&&/expired|unauth|login/i.test(String(x.message||x.code||'')))throw errC('portal_login');throw errC('network')}
     if(signal&&signal.aborted)throw errC('cancelled');
     if(r.status===401){P.goLogin(location.pathname);throw errC('portal_login')}
-    if(!r.ok&&r.status!==202){const e=errC((r.json&&r.json.code)||'api_error');e.msg=r.json&&r.json.error;throw e}
+    if(!r.ok&&r.status!==202){const e=errC((r.json&&r.json.code)||'api_error');e.msg=r.json&&r.json.error;e.retry=!!(r.json&&r.json.retry);e.model=r.json&&r.json.model;throw e}
     return r;};
-  let r=await call({action:'start',brief});const ticket=r.json&&r.json.ticket;if(!ticket)throw errC('api_error');
+  let r=await call(skip?{action:'start',brief,skip}:{action:'start',brief});const startModel=r.json&&r.json.model;const ticket=r.json&&r.json.ticket;if(!ticket)throw errC('api_error');
   const t0=Date.now();
   for(let k=0;k<80;k++){
     await sleep(k<2?1500:2500,signal);onProgress&&onProgress(Math.round((Date.now()-t0)/1000));
-    r=await call({action:'poll',ticket});
+    try{r=await call({action:'poll',ticket})}catch(e){if(!e.model)e.model=startModel;throw e}
     if(r.status===200)return r.json;
   }
   throw errC('timeout');
@@ -1423,7 +1423,7 @@ async function runBg(key,gid){
     attachBg(d,ref);requestRender();renderSide(true);renderThumbs();
     if($('#aiReview').checked&&!d.gen.review) await runReview(key,gid);
   }
-  catch(e){const d=variantByKey(key);if(d){d.gen.bgState='error';d.gen.bgError=AI_ERR[e.code]||e.msg||e.code}renderThumbs()}
+  catch(e){const d=variantByKey(key);if(d){d.gen.bgState='error';d.gen.bgError=e.msg||AI_ERR[e.code]||e.code}renderThumbs()}
   bgProgress();
 }
 
@@ -1473,10 +1473,10 @@ async function runReview(key,gid){
     if(d.edited){d.gen.review={score:Math.round(+j.review.score||0),issues:(j.review.issues||[]).slice(0,5),praise:j.review.praise||''};d.gen.reviewState='done';d.gen.reviewSkipped=true}
     else{const i=S.variants.indexOf(d);S.variants[i]=applyReview(d,j.review)}
     requestRender();renderSide(true);renderThumbs();
-  }catch(e){const d=variantByKey(key);if(d){d.gen.reviewState='error';d.gen.reviewError=AI_ERR[e.code]||e.msg||e.code}renderThumbs()}
+  }catch(e){const d=variantByKey(key);if(d){d.gen.reviewState='error';d.gen.reviewError=e.msg||AI_ERR[e.code]||e.code}renderThumbs()}
   bgProgress();
 }
-const AI_ERR={image_error:'배경 이미지 생성 실패',timeout:'응답 시간 초과',expired:'작업 만료',forbidden:'포털 사용 권한 없음',server:'서버 오류',network:'AI 서버에 연결하지 못했습니다',parse:'AI 응답을 읽지 못했습니다',rate_limited:'요청이 많습니다',portal_login:'업무 포털 로그인이 필요합니다',portal_unavailable:'포털 확인 서버 오류',not_configured:'AI 서버 키 미등록',forbidden_origin:'허용되지 않은 주소',api_error:'AI 서버 오류',bad_request:'요청 형식 오류',cancelled:'중단됨',overloaded:'AI 서버 혼잡'};
+const AI_ERR={plan_failed:'GPT 설계 실패',review_error:'GPT 검수 실패',image_error:'배경 이미지 생성 실패',timeout:'응답 시간 초과',expired:'작업 만료',forbidden:'포털 사용 권한 없음',server:'서버 오류',network:'AI 서버에 연결하지 못했습니다',parse:'AI 응답을 읽지 못했습니다',rate_limited:'요청이 많습니다',portal_login:'업무 포털 로그인이 필요합니다',portal_unavailable:'포털 확인 서버 오류',not_configured:'AI 서버 키 미등록',forbidden_origin:'허용되지 않은 주소',api_error:'AI 서버 오류',bad_request:'요청 형식 오류',cancelled:'중단됨',overloaded:'AI 서버 혼잡'};
 function aiPrompt(){
   const sl=slot(),R=rulesFor(sl),T=S.texts;
   const tpls=TPLS.filter(t=>t.svc===sl.svc||t.svc==='*').map(t=>`- ${t.id}: ${t.name} — ${t.when}. 배경 ${t.bg.stops.map(s=>s[0]).join('→')}, 글자 ${t.fg}, 강조 ${t.accent}, 버튼 ${t.btnBg}/${t.btnFg}, 오브젝트 ${ART_NAMES[t.art]}`).join('\n');
@@ -1580,11 +1580,15 @@ async function generate(){
   if(useGPT||useClaude){
     genCtl=new AbortController();btn.textContent='생성 중지';
     const who=useGPT?'GPT':'AI';status(useGPT?'GPT가 배경 구성 요구사항을 분석하고 있습니다…':'AI가 지면 규격과 고려사항을 해석하고 있습니다…');
-    try{const j=useGPT?await gptCall(bgBrief(),genCtl.signal,sec=>status(`GPT가 배경 구성을 설계하고 있습니다… (${sec}초)`))
+    const planGPT=async()=>{try{return await gptCall(bgBrief(),genCtl.signal,sec=>status(`GPT가 배경 구성을 설계하고 있습니다… (${sec}초)`))}
+      catch(e){if(e.code==='cancelled'||!(e.retry||e.code==='timeout'))throw e;
+        status(`GPT 설계가 실패해 다른 모델로 다시 시도합니다… (${e.msg||AI_ERR[e.code]||e.code})`,true);
+        return await gptCall(bgBrief(),genCtl.signal,sec=>status(`GPT가 다른 모델로 배경 구성을 설계하고 있습니다… (${sec}초)`),e.model||'gpt-5')}};
+    try{const j=useGPT?await planGPT()
                       :await aiCall(aiPrompt(),genCtl.signal,n=>status(`AI가 시안을 설계하고 있습니다… (${n.toLocaleString()}자 수신)`));
       const vs=(j&&Array.isArray(j.variants)?j.variants:[]).slice(0,3);if(!vs.length)throw errC('parse');opts=useGPT?vs.map(bgPlanToOpts):vs.map(aiToOpts);engine=useGPT?'GPT':'AI'}
     catch(e){if(e.code==='cancelled'){status('생성을 멈췄습니다.',true);genCtl=null;btn.textContent='시안 생성';return}
-      status(`${who} 생성 실패(${AI_ERR[e.code]||e.msg||e.code}) — 규칙 기반으로 생성했습니다.`,true)}
+      status(`${who} 생성 실패(${e.msg||AI_ERR[e.code]||e.code}) — 규칙 기반으로 생성했습니다.`,true);console.warn('[banner] GPT 실패',e.code,e.msg)}
     genCtl=null;btn.textContent='시안 생성';
   }
   if(!opts) opts=ruleVariants();
